@@ -551,10 +551,10 @@ function conferirCurtas(falas, saida, Z) { // aqui o fim da legenda não é conf
   const ritmo = saida.map((s, i) => s.motivo ? 0 : letras[i] / (s.b - s.a)), normal = meio(ritmo.filter(Boolean));
   const achadas = saida.map((s, i) => {
     if (s.motivo) return;
-    const antes = livre(s.i0 - 1) && Z[s.i0 - 1][1] <= s.a + .05 ? s.a - Z[s.i0 - 1][1] : 9, depois = livre(s.f0 + 1) && Z[s.f0 + 1][0] >= s.b - .05 ? Z[s.f0 + 1][0] - s.b : 9, /* o que acontece ao mesmo tempo é outra voz, não continuação */ rapida = ritmo[i] > 2.5 * normal, limite = rapida ? 1.7 : .12;
-    if (rapida || Math.min(antes, depois) <= limite) return { rapida, junta: Math.min(antes, depois) > limite ? undefined : depois <= antes ? [s.a, Z[s.f0 + 1][1]] : [Z[s.i0 - 1][0], s.b] };
+    const antes = livre(s.i0 - 1) && Z[s.i0 - 1][1] <= s.a + .05 ? s.a - Z[s.i0 - 1][1] : 9, depois = livre(s.f0 + 1) && Z[s.f0 + 1][0] >= s.b - .05 ? Z[s.f0 + 1][0] - s.b : 9, /* o que acontece ao mesmo tempo é outra voz, não continuação */ rapida = ritmo[i] > 2.5 * normal, curta = s.b - s.a < .7 && Math.min(antes, depois) <= 1.7, limite = rapida || curta ? 1.7 : .12;
+    if (rapida || Math.min(antes, depois) <= limite) return { rapida, curta, junta: Math.min(antes, depois) > limite ? undefined : depois <= antes ? [s.a, Z[s.f0 + 1][1]] : [Z[s.i0 - 1][0], s.b] };
   });
-  achadas.forEach((q, i) => { if (q) Object.assign(saida[i], { junta: q.junta, i0: -1, f0: -1, motivo: q.rapida ? 'O tempo ficou curto demais para o texto dela.' : 'O chinês continua colado nela. Veja se ainda é a mesma fala.' }); });
+  achadas.forEach((q, i) => { if (q) Object.assign(saida[i], { junta: q.junta, i0: -1, f0: -1, motivo: q.rapida ? 'O tempo ficou curto demais para o texto dela.' : q.curta ? 'Ela ficou muito curta e sobrou chinês do lado. Veja se ainda é a mesma fala.' : 'O chinês continua colado nela. Veja se ainda é a mesma fala.' }); });
 }
 
 function trajeto(L, opcoes, custo) { // qual atraso vale em cada fala
@@ -710,7 +710,8 @@ function estimarPlaca(tempo, ordem, ajuste, placas, eixo) {
   const grade = perto.length >= 16 && dispersao > .02 && dispersao <= .12 &&
     perto.every(item => Math.abs(item.alvo * 50 - Math.round(item.alvo * 50)) < .025);
   const lado = passo => { for (let i = passo < 0 ? anterior : proximo; ajuste.saida[i]; i += passo) if (!ajuste.saida[i].motivo) return ajuste.saida[i].x; };
-  const firme = dispersao <= .02 && Math.abs(lado(-1) - lado(1)) < .05; // as falas dos dois lados andaram juntas, sem corte no meio
+  const andou = i => ajuste.saida[i] && Math.abs(ajuste.saida[i].a - ordem[i].a * ajuste.escala - delta) < .06; // as duas falas vizinhas andaram isso mesmo, e não só a média
+  const firme = andou(anterior) && andou(proximo) && dispersao <= .02 && Math.abs(lado(-1) - lado(1)) < .05; // as falas dos dois lados andaram juntas, sem corte no meio
   return { delta: dispersao > .25 ? base : delta, fraco: longe || dispersao > .12, grade, firme };
 }
 
@@ -718,14 +719,14 @@ function prepararPlacas(eventos, ordem, ajuste, referencias = []) {
   const placas = eventos.filter(item => item.placa).sort((esq, dir) => esq.a - dir.a);
   const alvos = referencias.filter(item => item.placa);
   const eixo = ordem.map(item => item.a);
-  return placas.map((evento, numero) => {
-    const estimativa = ajuste.fraca ? { delta: 0 } : estimarPlaca(evento.a, ordem, ajuste, placas, eixo);
-    const duracao = (evento.b - evento.a) * ajuste.escala;
-    const previsto = evento.a * ajuste.escala + estimativa.delta;
-    const possiveis = ajuste.fraca ? [] : alvos.filter(item =>
-      Math.abs(item.a - previsto) <= .7 && Math.abs(item.b - previsto - duracao) <= .7 &&
-      Math.abs(item.b - item.a - duracao) <= .35 &&
-      (!evento.pos || !item.pos || Math.hypot(evento.pos.x - item.pos.x, evento.pos.y - item.pos.y) < .25));
+  const contas = placas.map(evento => { const estimativa = ajuste.fraca ? { delta: 0 } : estimarPlaca(evento.a, ordem, ajuste, placas, eixo); return { evento, estimativa, duracao: (evento.b - evento.a) * ajuste.escala, previsto: evento.a * ajuste.escala + estimativa.delta }; });
+  const serve = (item, { evento, previsto, duracao }) => Math.abs(item.a - previsto) <= .7 && Math.abs(item.b - previsto - duracao) <= .7 && Math.abs(item.b - item.a - duracao) <= .35 &&
+    (!evento.pos || !item.pos || Math.hypot(evento.pos.x - item.pos.x, evento.pos.y - item.pos.y) < .25);
+  return contas.map((conta, numero) => {
+    const { evento, estimativa, duracao, previsto } = conta, servem = ajuste.fraca ? [] : alvos.filter(item => serve(item, conta));
+    // dois nomes seguidos podem querer a mesma placa, porque falta uma lá: fica com o que mais combina, e os dois pedem conferência. Camadas da mesma placa entram juntas e não disputam
+    const rivais = item => contas.filter(c => Math.abs(c.evento.a - evento.a) > .1 && serve(item, c)), disputa = servem.some(item => rivais(item).length);
+    const possiveis = servem.filter(item => !rivais(item).some(c => Math.abs(c.previsto - item.a) < Math.abs(previsto - item.a)));
     const unico = possiveis.length && possiveis.every(item => item.a === possiveis[0].a && item.b === possiveis[0].b);
     const precisao = estimativa.grade && Math.abs(duracao * 50 - Math.round(duracao * 50)) < .025 ? 50 : 100;
     const inicio = unico ? possiveis[0].a : Math.max(0, Math.round(previsto * precisao) / precisao);
@@ -734,6 +735,7 @@ function prepararPlacas(eventos, ordem, ajuste, referencias = []) {
     const sozinha = !alvos.some(q => q.a !== inicio && Math.abs(q.a - inicio) < 30 && perto(q, evento, .1)); // nomes em sequência caem todos no mesmo lugar: aí a posição não prova nada
     const provas = [!estimativa.fraco, Math.abs(inicio - previsto) <= .1 && Math.abs(fim - previsto - duracao) <= .1, mesmoLugar].filter(Boolean).length;
     const motivo = ajuste.fraca ? 'Sem referência confiável. Mantive o horário original.' :
+      disputa ? 'Tem dois letreiros seus para a mesma placa da outra legenda. Confira na imagem.' :
       unico ? provas > 1 || mesmoLugar && sozinha ? '' : 'Usei o tempo de uma placa da outra legenda. Confira na imagem.' :
       possiveis.length ? 'A outra legenda tem mais de uma placa nesse horário. Confira na imagem.' :
       estimativa.firme ? '' :
@@ -883,6 +885,7 @@ class Trechos { // recebe todos os quadros em ordem e segue os pontos que nascem
       if (!z.fora++) { z.b = t; z.clarao = z.traco.reduce((n, i) => n + m.cinza[i], 0) > 185 * z.conta; } // primeiro quadro sem ela; até 3 seguidos pode ser só um clarão
       return z.fora <= 3 || !this.lista.push(z);
     });
+    for (const z of [...this.vivos.filter(z => z.fora), ...this.lista.slice(-12)]) if (t - z.b < 2) z.piso = Math.min(z.fora > 1 ? z.piso : 9, this.desenho(z, m.cinza)); // o quanto a letra sumiu depois que a perdi
     this.passado.push({ t, m }); if (this.passado.length > 25) this.passado.shift();
     const [q4, q3, q2, q1] = this.passado.slice(-5).map(q => q.m.bits); if (this.passado.length < 5) return;
     // acesos agora e nos dois quadros anteriores, apagados antes; fora o que já é de um trecho vivo
@@ -892,7 +895,7 @@ class Trechos { // recebe todos os quadros em ordem e segue os pontos que nascem
     const a = this.passado.at(comum(logo, logo) >= .4 * conta ? -3 : -4).t;
     const velho = this.lista.findLastIndex(z => z.clarao && a - z.b < .45 && comum(z.bits, bits) >= .6 * Math.max(z.conta, conta));
     if (velho >= 0) { const [z] = this.lista.splice(velho, 1); z.fora = 0; this.vivos.push(z); return; } // voltou depois de um clarão
-    this.vivos.push(this.novo(a, bits, conta, m));
+    const nova = this.novo(a, bits, conta, m); nova.mesma = this.lista.findLast(z => a - z.b < 2 && z.b - z.a >= .28 && z.piso > .25 && this.desenho(z, m.cinza) >= .42); this.vivos.push(nova); // medido: textos diferentes voltam com até 0,32; a mesma fala dita duas vezes volta com 0,80, mas no meio some (0,02), e no brilho não some (0,41)
   }
   novo(a, bits, conta, m) {
     const { w, claro, cinza } = m, z = { a, b: 0, bits, conta, fora: 0, traco: [], perto: bits.slice() }, volta = new Set(); let sx = 0, sy = 0;
@@ -918,7 +921,9 @@ class Trechos { // recebe todos os quadros em ordem e segue os pontos que nascem
     const bons = this.lista.filter(z => z.b - z.a >= .28 && Math.abs(z.x - .5) <= .12).sort((p, q) => q.conta - p.conta); if (!bons.length) return [];
     const y = meio(bons.slice(0, Math.ceil(bons.length / 2)).map(z => z.y)), fica = [];
     for (const z of bons) if (Math.abs(z.y - y) <= 5 && !fica.some(q => Math.min(z.b, q.b) - Math.max(z.a, q.a) > .06)) fica.push(z);
-    return fica.sort((p, q) => p.a - q.a).map(z => [z.a, z.b]);
+    const junto = []; // a cena encheu de brilho e a letra se perdeu no meio: se o texto que voltou é o mesmo, é a mesma legenda
+    for (const z of fica.sort((p, q) => p.a - q.a)) { const v = junto.at(-1); if (v && z.mesma === v.z) { v.b = z.b; v.z = z; } else junto.push({ a: z.a, b: z.b, z }); }
+    return junto.map(z => [z.a, z.b]);
   }
 }
 
@@ -1220,7 +1225,7 @@ function desenharTextos(tempo) {
   const [tx, ty] = legenda.tela, sx = largura / tx, sy = altura / ty;
   if (chave !== desenhado) {
     desenhado = chave; Object.assign(camada.style, { left: esquerda + 'px', top: topo + 'px', width: largura + 'px', height: altura + 'px' });
-    const pilhas = new Map(), px = n => n.toFixed(2) + 'px'; if (moldura) for (let k = valem.length; k--;) if (eLetreiro(valem[k].item) && valem[k].item !== selecionada) valem.splice(k, 1);
+    const pilhas = new Map(), px = n => n.toFixed(2) + 'px'; if (moldura) for (let k = valem.length; k--;) if (valem[k].item !== selecionada) valem.splice(k, 1);
     camada.replaceChildren();
     for (const v of valem) {
       const base = legenda.estilos[v.evento.estilo] || legenda.estilos.default || PADRAO, a = aparencia(v.evento.cru ?? v.evento.texto, base, legenda.estilos), lado = (a.an - 1) % 3, andar = Math.floor((a.an - 1) / 3); // andar 0 embaixo, 2 em cima
