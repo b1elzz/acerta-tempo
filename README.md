@@ -6,24 +6,30 @@ Põe a legenda traduzida no tempo certo do vídeo.
 
 ## Como usar
 
-1. Abra a página no Chrome ou no Edge.
+1. Abra a página no Chrome, no Edge ou no Brave.
 2. Arraste a legenda (.ass ou .srt) e o vídeo com o chinês na tela (.mp4 ou .mkv).
 3. Veja se a faixa amarela está em cima do chinês e clique em **Acertar o tempo**. Um episódio de 25 minutos leva de 1 a 3 minutos. Em PC fraco, mais.
-4. Passe pela aba **Conferir**. Na régua, clique no bloco branco certo e a fala vai para ele.
-5. Veja a aba **Sem tradução**: é o chinês que aparece na tela e ficou sem fala. Escreva a tradução ali mesmo e clique em **Criar fala**. Música não precisa.
-6. Clique em **Baixar legenda**.
+4. Em **Falas**, passe pelo filtro **Conferir**. Se não bater, **Encaixar no chinês** leva a fala para o bloco livre mais perto.
+5. Em **Letreiros**, confira do mesmo jeito. **Medir pela imagem** acha quando o letreiro chinês entra e sai.
+6. Veja **Sem tradução**: é o chinês que aparece na tela e ficou sem fala. Escreva ali e clique em **Criar fala**, ou **Ignorar** se for música.
+7. Clique em **Baixar legenda**.
 
-## O MKV já vem com legenda dentro?
+## O vídeo não tem chinês na tela, ou o MKV já vem com legenda?
 
-Escolha **De outra legenda que já está no tempo** e arraste o próprio .mkv. Sai em segundos, e **Baixar essa legenda** salva a legenda de dentro. Também vale uma legenda solta, de qualquer língua, que já esteja no tempo. Legenda em imagem (PGS) não serve.
+Escolha **Outra legenda** e arraste o próprio .mkv. Sai em segundos, e **Baixar essa legenda** salva a legenda de dentro. Também vale uma legenda solta, de qualquer língua, que já esteja no tempo. Legenda em imagem (PGS) não serve.
 
-Para usar sem internet, baixe o `index.html` e abra com dois cliques.
+## O que ele conserta
+
+- Legenda atrasada ou adiantada, fps de outra versão e propaganda ou corte diferente no meio.
+- Tempos que a IA arredondou, fim esticado e falas todas com a mesma duração.
+- Legenda de outro episódio ele recusa e não mexe.
 
 ## Bom saber
 
-- Só muda os tempos. Texto, estilos e efeitos ficam como estavam.
+- Só muda os tempos. Texto, estilos, posições e efeitos ficam como estavam.
 - O vídeo e a legenda não saem do seu computador. Tudo roda no navegador.
 - Não traduz e não lê o chinês. Só vê quando o texto aparece e some da tela.
 - Funciona melhor com legenda chinesa branca, centralizada e embaixo.
-- Letreiro acompanha as falas em volta. Quando não dá para ter certeza, ele cai em **Conferir**.
 - Pode errar uma fala ou outra sem avisar. Assista antes de publicar.
+
+Para usar sem internet, baixe o `index.html` e abra com dois cliques.

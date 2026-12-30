@@ -4,93 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acerta Tempo</title>
+<meta name="theme-color" content="#0b2f3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2f3b'/%3E%3Cpath fill='%23f2e5c7' d='M8 8h16v6H8z'/%3E%3Cpath fill='%23ffd64d' d='M8 18h16v6H8z'/%3E%3Cpath fill='%23fff' d='M6 5h2v22H6z'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme:dark; --fundo:#16232e; --painel:#1f303d; --linha:#3a5262; --texto:#eaf1f4; --fraco:#a9bfcb; --amarelo:#ffd95a; --chines:#dfe9ee; --conferir:#ff9f7d; --revisada:#9cc7ff; --tinta:#1c1a0c;
-    --titulo:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif }
+  /* cor diz o que é: seda = chinês na tela, amarelo = fala, lilás = letreiro. Coral é só para o que pede atenção */
+  :root { color-scheme:dark; --fundo:#0b2f3b; --poco:#07222b; --painel:#124252; --linha:#2f6070; --texto:#f7f2e6; --fraco:#acc8cf; --chines:#f2e5c7; --fala:#ffd64d; --letreiro:#cbb0ff; --alerta:#ff9478; --tinta:#0c2028;
+    --titulo:Bahnschrift,"DIN Condensed","Roboto Condensed","Segoe UI",system-ui,sans-serif; --corpo:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; --cor:var(--fala) }
   * { box-sizing:border-box }
   [hidden] { display:none !important }
-  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif }
-  main { max-width:980px; margin:0 auto; padding:40px 20px 64px }
-  h1 { margin:0; font:600 2.4rem/1.1 var(--titulo) }
-  h2 { margin:0; font:600 1.15rem/1.3 var(--titulo) }
-  p { margin:0 } .fraco { color:var(--fraco); font-size:.92rem } .conferir { color:var(--conferir) } .revisada { color:var(--revisada) }
-  button, ::file-selector-button { font:600 .95rem/1.2 var(--titulo); padding:10px 16px; border:1px solid var(--linha); border-radius:4px; background:none; color:var(--texto); cursor:pointer }
-  button:hover:not(:disabled), ::file-selector-button:hover { border-color:var(--fraco) }
-  button:disabled { opacity:.5; cursor:not-allowed }
-  .forte { background:var(--amarelo); border-color:var(--amarelo); color:var(--tinta) } .forte:hover:not(:disabled) { background:#ffe58c }
-  input[type=file]:disabled { opacity:.5 } input[type=file]:disabled::file-selector-button { cursor:not-allowed }
-  :focus-visible { outline:3px solid var(--revisada); outline-offset:2px }
-  input[type=range] { width:100%; accent-color:var(--amarelo) } input[type=file] { width:100%; color:var(--fraco); font-size:.92rem } ::file-selector-button { margin-right:12px }
-  .linha { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px } .espaco { justify-content:space-between }
-  .grupo { display:inline-flex; border:1px solid var(--linha); border-radius:4px; overflow:hidden } .grupo button { border:0; border-radius:0; padding:9px 13px }
-  .grupo button[aria-pressed=true] { background:var(--texto); color:var(--fundo) } .grupo :focus-visible { outline-offset:-3px } .grupo [aria-pressed=true]:focus-visible { outline-color:var(--fundo) }
+  html { background:var(--fundo) } body { margin:0; color:var(--texto); font:16px/1.5 var(--corpo) }
+  h1, h2, p, ol { margin:0 } h2 { font:600 1.15rem/1.25 var(--titulo) }
+  .fraco { color:var(--fraco); font-size:.92rem } .conferir { color:var(--alerta) } .linha { display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px }
+  button, ::file-selector-button { font:600 .95rem/1.2 var(--titulo); min-height:40px; padding:9px 15px; border:1px solid var(--linha); border-radius:8px; background:none; color:inherit; cursor:pointer }
+  button:hover:not(:disabled) { border-color:var(--fraco); background:#ffffff0f }
+  button:disabled { opacity:.45; cursor:not-allowed }
+  .forte { background:var(--cor); border-color:var(--cor); color:var(--tinta) } .forte:hover:not(:disabled) { background:color-mix(in srgb,var(--cor) 82%,#fff); border-color:transparent }
+  :focus-visible { outline:3px solid #fff; outline-offset:2px }
+  input[type=range] { width:100%; accent-color:var(--fala) }
+  svg { display:block; fill:currentColor }
+  .icone { display:grid; place-items:center; width:40px; min-width:40px; padding:0 }
+  .grupo { display:inline-flex; padding:3px; gap:2px; border-radius:10px; background:var(--poco) } .grupo button { min-height:34px; padding:6px 12px; border:0; border-radius:7px; color:var(--fraco) }
+  .grupo button[aria-pressed=true] { background:var(--texto); color:var(--tinta) }
 
-  /* escolher arquivos */
-  .abertura { display:grid; grid-template-columns:1fr minmax(260px,380px); gap:24px 40px; align-items:center; margin-bottom:32px } .abertura p { margin-top:10px; max-width:46ch }
-  .exemplo { display:grid; gap:6px } .exemplo div { display:flex; gap:7px; height:15px } .exemplo i { border-radius:2px; background:var(--chines) } .exemplo div + div i { background:var(--amarelo) }
-  @media (prefers-reduced-motion:no-preference) { .exemplo div + div { animation:encaixa 1s .5s cubic-bezier(.3,1.3,.5,1) backwards } @keyframes encaixa { from { transform:translateX(44px) } } }
-  .arquivos { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch }
-  .solta { display:flex; flex-direction:column; gap:12px; padding:20px; border:2px dashed var(--linha); border-radius:6px; background:var(--painel) } .solta.cheia { border-style:solid } .solta.sobre { border-color:var(--amarelo) }
-  .solta label { display:block } .modo label { display:flex; gap:8px; align-items:baseline } .modo input { accent-color:var(--amarelo) }
-  #ajuste { margin-top:16px; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr); gap:20px; align-items:center }
-  #tela { position:relative; line-height:0; background:#000; border-radius:4px; overflow:hidden } #tela video { width:100% }
-  #marca { position:absolute; left:0; right:0; border:solid var(--amarelo); border-width:2px 0; background:#ffd95a2b; cursor:ns-resize; touch-action:none }
-  #ajuste label { display:block; margin-top:12px } details { margin-top:14px } summary { cursor:pointer }
-  .rodar { margin-top:24px; display:grid; gap:12px; justify-items:start } #ir { font-size:1.1rem; padding:13px 26px } #andamento { width:100% } progress { width:100%; height:12px; margin-top:6px; accent-color:var(--amarelo) } #erro:not(:empty) { color:var(--conferir) }
+  /* começo: a tela é uma linha do tempo, e os dois arquivos são as barras dela */
+  main { max-width:1120px; margin:0 auto; padding:clamp(28px,7vh,76px) clamp(16px,4vw,40px) 56px }
+  .abertura { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:12px 48px; margin-bottom:clamp(22px,4vh,40px) }
+  h1 { font:700 clamp(3.2rem,9.4vw,6.6rem)/.86 var(--titulo); font-stretch:75%; letter-spacing:-.015em } .abertura p { max-width:36ch; font-size:1.1rem; line-height:1.45 }
+  .pista { --atraso:clamp(16px,7vw,84px); position:relative; display:grid; gap:12px; padding:44px var(--atraso) 26px 0; border-radius:14px; background:linear-gradient(#ffffff26,#ffffff26) 0 30px/100% 1px no-repeat, repeating-linear-gradient(90deg,#ffffff40 0 1px,transparent 1px 20%) 0 16px/100% 14px no-repeat, repeating-linear-gradient(90deg,#ffffff1f 0 1px,transparent 1px 4%) 0 23px/100% 7px no-repeat }
+  .pista::before { content:""; position:absolute; left:0; top:8px; bottom:0; width:2px; background:#fff } .pista::after { content:""; position:absolute; left:-6px; top:2px; border:7px solid transparent; border-top:9px solid #fff }
+  .solta { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:10px 28px; align-items:center; min-height:132px; padding:20px 24px; border:2px dashed var(--barra); border-radius:0 12px 12px 0; transition:background .25s,color .25s,transform .7s cubic-bezier(.3,1.25,.45,1) }
+  .solta[data-para=fonte] { --barra:var(--chines) } .solta[data-para=legenda] { --barra:var(--fala); border-radius:12px; transform:translateX(var(--atraso)) }
+  .pista.pronta .solta[data-para=legenda] { transform:none; border-radius:0 12px 12px 0 }
+  .solta h2 { font-size:clamp(1.35rem,2.6vw,1.75rem); line-height:1.1; color:var(--barra) } .solta h2 + p { margin-top:4px; color:var(--fraco); font-size:.95rem }
+  .solta.cheia { color-scheme:light; border-style:solid; background:var(--barra); color:var(--tinta) } .solta.cheia :is(h2,h2 + p,.fraco,input[type=file]) { color:var(--tinta) } .solta.cheia button, .solta.cheia ::file-selector-button { border-color:#0c202873 } .solta.cheia :focus-visible { outline-color:var(--tinta) }
+  .solta.sobre { background:color-mix(in srgb,var(--barra) 28%,var(--fundo)); border-style:solid } .solta.cheia.sobre { background:color-mix(in srgb,var(--barra) 80%,#fff) }
+  .escolha { display:grid; gap:12px } input[type=file] { width:100%; color:var(--fraco); font:600 .95rem var(--corpo) } ::file-selector-button { margin-right:12px } input[type=file]:disabled { opacity:.55 }
+  .modo { display:flex; flex-wrap:wrap; gap:4px 18px } .modo label { display:flex; gap:7px; align-items:center; min-height:28px; cursor:pointer } .modo input { width:17px; height:17px; margin:0; accent-color:var(--fala) } .cheia .modo input { accent-color:var(--tinta) }
+  select { min-height:40px; max-width:100%; padding:8px 10px; border:1px solid currentColor; border-radius:8px; background:transparent; color:inherit; font:600 .95rem var(--corpo) } option { background:var(--fundo); color:var(--texto) }
+  #ajuste { margin-top:28px; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr); gap:18px 28px; align-items:center }
+  #tela { position:relative; line-height:0; background:#000; border-radius:12px; overflow:hidden } #tela video { width:100% }
+  #marca { position:absolute; left:0; right:0; border:solid var(--fala); border-width:2px 0; background:#ffd64d2e; cursor:ns-resize; touch-action:none } #marca::after { content:""; position:absolute; left:50%; top:-7px; width:44px; height:12px; margin-left:-22px; border-radius:6px; background:var(--fala) }
+  #ajuste p { margin-top:4px } #ajuste label { display:block; margin-top:14px } details { margin-top:12px } summary { cursor:pointer; padding:6px 0 }
+  .rodar { margin-top:28px; display:grid; gap:12px } #ir { min-height:58px; padding:14px 32px; border-radius:12px; font-size:1.3rem } #andamento { width:100% } #erro:not(:empty) { color:var(--alerta); font-size:1.05rem }
+  progress { appearance:none; display:block; width:100%; height:14px; margin-top:8px; border:0; border-radius:7px; background:var(--poco); overflow:hidden } progress::-webkit-progress-bar { background:var(--poco) } progress::-webkit-progress-value { background:var(--fala) }
 
-  /* conferir o resultado */
-  main.revisando { max-width:1320px; padding:16px 20px 32px } .revisando > :not(#resultado) { display:none }
-  #nomeArquivo { flex:1; min-width:0; overflow-wrap:anywhere } #resumo { margin:10px 0 16px; max-width:100ch }
-  .revisao { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr); gap:24px; align-items:start }
-  #visor { position:relative; container-type:inline-size; background:#000; border-radius:4px; overflow:hidden } #previa { display:block; width:100%; max-height:clamp(200px,calc(100vh - 500px),62vh) }
-  #sobreposta { position:absolute; left:3%; right:3%; bottom:19%; white-space:pre-line; pointer-events:none; text-align:center; font:bold clamp(14px,3.3cqw,30px)/1.15 Arial,sans-serif; color:#fff; text-shadow:0 1px 4px #000; -webkit-text-stroke:.15em #080808; paint-order:stroke fill; overflow-wrap:anywhere }
-  #placaPrevia { position:absolute; max-width:46%; width:max-content; transform:translate(-50%, -50%); white-space:pre-line; pointer-events:none; text-align:center; font:700 clamp(12px,2.45cqw,26px)/1.2 Georgia,serif; color:#fff4cd; text-shadow:0 1px 3px #000; -webkit-text-stroke:.13em #101214; paint-order:stroke fill }
-  #filtros { display:flex; flex-wrap:wrap; width:100%; gap:1px; background:var(--linha) }
-  #filtros button { flex:1 0 auto; padding:8px 10px; background:var(--fundo) } #filtros button[aria-pressed=true] { background:var(--texto) }
-  #novaFala, select { padding:9px; border:1px solid var(--linha); border-radius:4px; background:var(--painel); color:var(--texto); font:1.05rem/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif } #novaFala { display:block; width:100%; margin-top:4px; resize:vertical } .criando #previa { max-height:clamp(200px,calc(100vh - 560px),62vh) } select { max-width:100%; font-size:.95rem }
-  #zonaPlaca { position:absolute; border:2px solid var(--amarelo); background:#ffd95a18; pointer-events:none }
-  #visor.marcando { cursor:crosshair; touch-action:none }
-  #visor.marcando:hover #placaPrevia { opacity:.1 }
-  #painelPlaca { margin:8px 0 } #estadoPlaca { flex:1; min-width:180px }
-  #transporte { margin:10px 0; flex-wrap:nowrap } #reproduzir { min-width:112px } #relogio { font:1rem var(--titulo); font-variant-numeric:tabular-nums; min-width:84px }
-  .mapa { position:relative; flex:1; min-width:80px; height:30px; background:var(--painel); border-radius:3px } .mapa canvas { position:absolute; inset:0; width:100%; height:100% }
-  #progresso { position:absolute; inset:0; height:100%; margin:0; appearance:none; background:none; cursor:pointer } #progresso::-webkit-slider-thumb { appearance:none; width:4px; height:30px; background:#fff; box-shadow:0 0 0 2px var(--fundo) }
-  #regua { display:block; width:100%; height:112px; background:var(--painel); border-radius:4px; touch-action:none }
-  #editor { margin-top:14px } #falaAtual { margin:4px 0 2px; font-size:1.15rem; white-space:pre-line; overflow-wrap:anywhere } #motivo:not(:empty) { margin-bottom:4px }
-  .campos { display:flex; flex-wrap:wrap; align-items:end; gap:10px 18px; margin:10px 0 4px } .campos .linha { gap:8px } .campos label { color:var(--fraco); font-size:.92rem } .campos input { width:7.6em; padding:9px; border:1px solid var(--linha); border-radius:4px; background:var(--painel); color:var(--texto); font:1.05rem var(--titulo); font-variant-numeric:tabular-nums }
-  #avisoEdicao { color:var(--conferir); min-height:1.4em; font-size:.92rem } kbd { font:600 .85rem var(--titulo); padding:1px 6px; border:1px solid var(--linha); border-radius:3px; color:var(--texto) }
-  ol { list-style:none; margin:12px 0 0; padding:0; max-height:calc(100vh - 220px); min-height:240px; overflow:auto } li + li { border-top:1px solid #2b404e }
-  li button { display:grid; grid-template-columns:44px 1fr; gap:0 12px; width:100%; padding:9px 10px; border:0; border-radius:0; text-align:left; font:400 .97rem/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; overflow-wrap:anywhere }
-  li time { font:1rem/1.4 var(--titulo); font-variant-numeric:tabular-nums; color:var(--fraco) } li small { grid-column:2; font-size:.85rem } li button:hover { background:#ffffff0a } li button[aria-current=true] { background:#ffd95a1f; box-shadow:inset 4px 0 var(--amarelo) } li button:focus-visible { outline-offset:-3px }
-  #vazia { padding:20px 0 }
-  @media (max-width:860px) { .abertura, .arquivos, #ajuste, .revisao { grid-template-columns:minmax(0,1fr) } .exemplo { display:none } main { padding:24px 14px 48px } main.revisando { padding:12px 10px 32px } #transporte { flex-wrap:wrap } .mapa { order:-1; flex-basis:100% } #baixar { width:100% } ol { max-height:60vh } .atalhos { display:none } }
+  /* conferir: cabe tudo na janela, vídeo de um lado e lista do outro */
+  main.revisando { max-width:none; height:100dvh; min-height:660px; padding:12px clamp(12px,1.4vw,28px) 14px } .revisando > :not(#resultado) { display:none } .revisando #resultado { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr); gap:12px }
+  .topo { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:6px 16px; align-items:center } .marca { color:var(--fala) } #nomeArquivo { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } #resumo { line-height:1.35 }
+  .revisao { display:grid; grid-template-columns:minmax(0,1fr) clamp(388px,29vw,540px); gap:clamp(12px,1.4vw,24px); min-height:0 }
+  .palco { display:flex; flex-direction:column; gap:10px; min-width:0; min-height:0; overflow:auto } #comparar { flex:1 1 0; min-height:210px; display:flex; flex-direction:column; gap:8px } .palco:has(#comparar[hidden]) { justify-content:start }
+  #abrindo { flex:1 1 0; min-height:210px; display:grid; place-items:center; border-radius:12px; background:#000; color:var(--fraco) }
+  #visor.marcando { overflow:visible }
+  #visor { position:relative; flex:1; min-height:0; background:#000; border-radius:12px; overflow:hidden } #previa { position:absolute; inset:0; width:100%; height:100% }
+  #sobreposta { position:absolute; overflow:hidden; pointer-events:none } .bloco { position:absolute; display:flex; flex-direction:column } .texto { white-space:pre; font-size:0; line-height:0; paint-order:stroke fill; -webkit-text-stroke-color:transparent } .texto.quebra { white-space:pre-wrap } .texto.igual { text-wrap:balance } .texto span { paint-order:stroke fill; -webkit-box-decoration-break:clone; box-decoration-break:clone }
+  .texto.meu { outline:2px dashed var(--letreiro); outline-offset:5px }
+  #zonaPlaca { position:absolute; border:2px solid var(--letreiro); border-radius:3px; background:#cbb0ff2e; pointer-events:none } .marcando { cursor:crosshair; touch-action:none } .marcando #sobreposta { display:none }
+  #instrucao { position:absolute; z-index:3; left:50%; top:calc(100% + 6px); transform:translateX(-50%); display:flex; align-items:center; gap:14px; width:max-content; max-width:calc(100% - 24px); padding:8px 8px 8px 16px; border-radius:12px; background:var(--letreiro); color:var(--tinta); font-weight:600; line-height:1.3 } #instrucao button { border-color:#0c202873 }
+  #transporte { display:flex; align-items:center; gap:10px } #relogio { font:600 1rem var(--titulo); font-variant-numeric:tabular-nums; min-width:84px; text-align:center } #reproduzir { border-color:transparent; background:var(--texto); color:var(--tinta); border-radius:50% } .toca, .tocando .pausa, .com-som .mudo { display:block } .pausa, .tocando .toca, .som, .com-som .mudo { display:none } .com-som .som { display:block }
+  .mapa { position:relative; flex:1; min-width:80px; height:34px; background:var(--poco); border-radius:8px; overflow:hidden } .mapa canvas { position:absolute; inset:0; width:100%; height:100% }
+  #progresso:focus-visible { outline-offset:-3px } #progresso { position:absolute; inset:0; height:100%; margin:0; appearance:none; background:none; cursor:pointer } #progresso::-webkit-slider-thumb { appearance:none; width:3px; height:34px; background:#fff; box-shadow:0 0 0 2px var(--poco) } #progresso::-moz-range-thumb { width:3px; height:34px; border:0; border-radius:0; background:#fff }
+  .pistas { position:relative; flex:none } #regua { display:block; width:100%; height:112px; background:var(--poco); border-radius:12px; touch-action:pan-y }
+  #irAoItem { position:absolute; bottom:8px; min-height:34px; padding:6px 12px; border:0; background:var(--cor); color:var(--tinta); box-shadow:0 2px 10px #0008 } #irAoItem.antes { left:92px } #irAoItem.depois { right:10px }
+  #editor { flex:none; max-height:62%; overflow:auto; padding:14px; border-radius:12px; background:var(--painel) } .letreiro { --cor:var(--letreiro) }
+  .etiqueta { display:inline-block; padding:4px 11px; border-radius:7px; background:var(--cor); color:var(--tinta); font:600 .95rem/1.3 var(--titulo) } #confianca { font:600 .95rem var(--titulo) } .espaco { margin-left:auto }
+  #falaAtual { margin-top:8px; max-height:5.4em; overflow:auto; font-size:1.2rem; line-height:1.35; white-space:pre-line; overflow-wrap:anywhere } #falaAtual:empty { display:none } #motivo { margin-top:2px } #motivo:empty { display:none }
+  #novaFala::placeholder { color:var(--fraco); opacity:1 } #novaFala { display:block; width:100%; margin-top:8px; padding:10px 12px; resize:vertical; font:1.1rem/1.4 var(--corpo) } #novaFala, .campos input { border:1px solid var(--linha); border-radius:8px; background:var(--poco); color:var(--texto) }
+  .acoes { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px } .acoes > button { flex:1 1 auto } .acoes:not(#opcoesCorte):not(:has(> button:not([hidden]))) { display:none } .campos { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; margin-top:8px } .campos .linha { flex-wrap:nowrap; gap:5px } .campos label { color:var(--fraco); font-size:.9rem } .campos button { padding:9px 10px; font-size:.9rem } .campos input { flex:1; width:100%; min-width:0; min-height:40px; padding:7px 8px; font:600 1.05rem var(--titulo); font-variant-numeric:tabular-nums }
+  #avisoEdicao { color:var(--alerta); font-size:.94rem } #avisoEdicao:not(:empty) { margin-top:8px } .atalhos { margin-top:8px; font-size:.88rem } .atalhos summary { padding:2px 0; width:max-content } kbd { font:600 .82rem var(--titulo); padding:1px 6px; border:1px solid var(--linha); border-radius:5px; color:var(--texto) }
+
+  .lateral { display:flex; flex-direction:column; gap:10px; min-height:0 } .lista { flex:1; min-height:0; display:flex; flex-direction:column; border-radius:12px; background:var(--poco); overflow:hidden } #tipos { display:flex; gap:4px; padding:8px 8px 0 }
+  #tipos [data-tipo=falas] { --cor:var(--fala) } #tipos button { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:8px 10px; border:0; border-radius:10px 10px 0 0; font-size:1.15rem; color:var(--cor) } #tipos button[aria-pressed=true] { background:var(--cor); color:var(--tinta) }
+  .aviso { min-width:22px; padding:1px 6px; border-radius:11px; background:var(--alerta); color:var(--tinta); font:700 .82rem/20px var(--titulo) } #tipos .aviso { box-shadow:0 0 0 2px #0c202833 }
+  #filtros { display:flex; flex-wrap:wrap; gap:6px; padding:10px; border-top:3px solid var(--cor) } #filtros button { min-height:34px; padding:6px 12px; border-radius:17px; font-size:.92rem } #filtros button[aria-pressed=true] { background:var(--texto); border-color:var(--texto); color:var(--tinta) }
+  ol { list-style:none; padding:0 6px 8px; flex:1; min-height:0; overflow:auto } #verIgnorados { flex:none; margin:0 10px 10px; align-self:flex-start } #vazia { padding:22px 18px } #vazia button { margin-top:12px }
+  li button { display:grid; grid-template-columns:46px 1fr auto; gap:0 10px; width:100%; min-height:44px; padding:9px 10px; border:0; border-radius:8px; text-align:left; font:400 .98rem/1.4 var(--corpo); overflow-wrap:anywhere } li time { font:600 .98rem/1.45 var(--titulo); font-variant-numeric:tabular-nums; color:var(--fraco) } li small { grid-column:2; font-size:.86rem; color:var(--fraco) } li b { font:700 .9rem/1.5 var(--titulo) }
+  li b { display:grid; place-items:center; width:22px; height:22px; border-radius:50% } li b.falta { background:var(--alerta); color:var(--tinta) } li b.feito { border:1.5px solid var(--cor); color:var(--cor) }
+  li button[aria-current=true] { background:var(--painel); box-shadow:inset 5px 0 var(--cor) } li button:focus-visible, .grupo :focus-visible, #tipos :focus-visible { outline-offset:-3px }
+
+  @media (min-width:1800px) { body { font-size:17.5px } }
+  @media (max-width:900px) {
+    main.revisando { height:auto; min-height:0; padding:8px 10px 28px } .revisando #resultado { display:block } .topo { grid-template-columns:auto minmax(0,1fr) auto } .topo > div { order:3; grid-column:1 / -1 } #resumo { font-size:.86rem }
+    .palco, #comparar { display:contents } .revisao { margin-top:10px } .lista { order:2 } #editor { scroll-margin-top:calc(min(56.25vw, 42dvh) + 10px) } #visor { position:sticky; top:0; z-index:2; flex:none; aspect-ratio:16 / 9; max-height:42dvh } .revisao { display:flex; flex-direction:column; gap:10px } .lateral { display:contents } #editor { max-height:none } .lista { flex:none } ol { max-height:70dvh }
+  }
+  @media (max-width:700px) {
+    .solta { grid-template-columns:minmax(0,1fr); padding:16px } #ajuste { grid-template-columns:minmax(0,1fr) } #ir, #parar { width:100% }
+    #transporte { flex-wrap:wrap } .mapa { order:-1; flex-basis:100% } #versoes { margin-left:auto } .atalhos { display:none } #irAoItem.antes { left:70px }
+  }
+  @media (max-width:480px) { .campos { grid-template-columns:1fr } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important } }
 </style>
 </head>
 <body>
 <main>
   <header class="abertura">
-    <div><h1>Acerta Tempo</h1><p>Põe a legenda traduzida no tempo certo do vídeo. Tudo roda no seu navegador, nada é enviado.</p></div>
-    <div class="exemplo" aria-hidden="true">
-      <div><i style="flex:3"></i><i style="flex:5"></i><i style="flex:2"></i><i style="flex:6"></i><i style="flex:3"></i></div>
-      <div><i style="flex:3"></i><i style="flex:5"></i><i style="flex:2"></i><i style="flex:6"></i><i style="flex:3"></i></div>
-    </div>
+    <h1>Acerta Tempo</h1>
+    <p>Põe a legenda traduzida no tempo certo do vídeo. Tudo roda no seu navegador, nada é enviado.</p>
   </header>
 
-  <div class="arquivos">
-    <section class="solta" data-para="legenda">
-      <h2>Legenda fora do tempo</h2>
-      <label><span class="fraco">Arraste o arquivo .ass ou .srt para cá, ou escolha:</span><br><input type="file" id="legenda" accept=".ass,.ssa,.srt"></label>
-    </section>
+  <div class="pista" id="pista">
     <section class="solta" data-para="fonte">
-      <h2>De onde tirar o tempo certo</h2>
-      <div class="modo">
-        <label><input type="radio" name="modo" value="video" checked> Do vídeo com legenda chinesa na tela</label>
-        <label><input type="radio" name="modo" value="texto"> De outra legenda que já está no tempo</label>
+      <div><h2>De onde tirar o tempo certo</h2><p>O vídeo com o chinês na tela, ou uma legenda que já está no tempo.</p></div>
+      <div class="escolha">
+        <div class="modo">
+          <label><input type="radio" name="modo" value="video" checked> Vídeo</label>
+          <label><input type="radio" name="modo" value="texto"> Outra legenda</label>
+        </div>
+        <label id="doVideo"><span class="fraco">Arraste o .mp4 ou .mkv para cá, ou escolha:</span><br><input type="file" id="arquivoVideo" accept="video/*,.mkv"></label>
+        <div id="sugestao" class="linha" hidden><span>Esse MKV já vem com legenda dentro. Dá para usar o tempo dela, que é bem mais rápido.</span> <button id="usarDentro">Usar a legenda de dentro</button></div>
+        <label id="doTexto" hidden><span class="fraco">Arraste a legenda certa, em qualquer língua, ou o .mkv que já vem com ela dentro:</span><br><input type="file" id="referencia" accept=".ass,.ssa,.srt,.vtt,.mkv"></label>
+        <div id="dentro" class="linha" hidden><select id="faixas" aria-label="Legenda de dentro do MKV"></select> <button id="extrair">Baixar essa legenda</button></div>
       </div>
-      <label id="doVideo"><span class="fraco">Arraste o vídeo .mp4 ou .mkv para cá, ou escolha:</span><br><input type="file" id="arquivoVideo" accept="video/*,.mkv"></label>
-      <div id="sugestao" class="linha" hidden><span>Esse MKV já vem com legenda dentro. Dá para usar o tempo dela, que é bem mais rápido.</span> <button id="usarDentro">Usar a legenda de dentro</button></div>
-      <label id="doTexto" hidden><span class="fraco">Arraste a legenda certa para cá, em qualquer língua, ou o .mkv que já vem com ela dentro:</span><br><input type="file" id="referencia" accept=".ass,.ssa,.srt,.vtt,.mkv"></label>
-      <div id="dentro" class="linha" hidden><select id="faixas" aria-label="Legenda de dentro do MKV"></select> <button id="extrair">Baixar essa legenda</button></div>
+    </section>
+    <section class="solta" data-para="legenda">
+      <div><h2>Legenda fora do tempo</h2><p>A sua tradução. Só o tempo dela muda.</p></div>
+      <div class="escolha"><label><span class="fraco">Arraste o .ass ou .srt para cá, ou escolha:</span><br><input type="file" id="legenda" accept=".ass,.ssa,.srt"></label></div>
     </section>
   </div>
 
@@ -114,62 +141,62 @@
   </div>
 
   <section id="resultado" hidden>
-    <div class="linha">
+    <header class="topo">
       <button id="voltar">Trocar arquivos</button>
-      <h2 id="nomeArquivo"></h2>
+      <div><h2 id="nomeArquivo"></h2><p id="resumo" role="status"></p></div>
       <button id="baixar" class="forte">Baixar legenda</button>
-    </div>
-    <p id="resumo" role="status"></p>
+    </header>
     <div class="revisao">
-      <div>
+      <div class="palco">
         <label id="escolherPrevia" hidden>Abra o vídeo se quiser conferir vendo a cena:<br><input type="file" id="arquivoPrevia" accept="video/*,.mkv"></label>
         <p id="erroPrevia" role="alert" class="conferir"></p>
+        <p id="abrindo" role="status" hidden>Abrindo o vídeo…</p>
         <div id="comparar" hidden>
-          <div id="visor"><video id="previa" muted playsinline preload="auto"></video><div id="sobreposta"></div><div id="placaPrevia"></div><div id="zonaPlaca" hidden></div></div>
-          <div class="linha" id="transporte">
-            <button id="reproduzir">Reproduzir</button>
+          <div id="visor"><video id="previa" muted playsinline preload="auto"></video><div id="sobreposta"></div><div id="zonaPlaca" hidden></div>
+            <div id="instrucao" hidden><span id="textoInstrucao" role="status"></span><button type="button" id="cancelarMedida">Cancelar</button></div></div>
+          <div id="transporte">
+            <button id="reproduzir" class="icone" aria-label="Reproduzir" title="Reproduzir (espaço)"><svg class="toca" width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z"/></svg><svg class="pausa" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM10 3h4v12h-4z"/></svg></button>
             <div class="mapa"><canvas id="mapa"></canvas><input id="progresso" type="range" min="0" step="0.01" value="0" aria-label="Posição no vídeo"></div>
             <span id="relogio"></span>
-            <button id="som">Ativar áudio</button>
+            <button id="som" class="icone" aria-label="Ativar áudio" title="Ativar áudio"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 8v6h4l5 4V4L7 8z"/><path class="som" d="M14 7.5a5 5 0 0 1 0 7M16.5 5a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mudo" d="m14.500 8.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <div class="grupo" id="versoes" role="group" aria-label="Legenda mostrada no vídeo" hidden><button type="button" id="antes" aria-pressed="false">Antes</button><button type="button" id="depois" aria-pressed="true">Depois</button></div>
           </div>
         </div>
-        <div class="linha" id="painelPlaca" hidden>
-          <button id="medirPlaca">Medir placa</button><button id="limparZona">Limpar área</button>
-          <span id="estadoPlaca" role="status" class="fraco">Arraste sobre o chinês na imagem e clique em Medir placa.</span>
+        <div class="pistas"><canvas id="regua" role="img" aria-label="Linha do tempo com o chinês na tela, as falas e os letreiros. Os mesmos tempos podem ser digitados logo abaixo."></canvas><button type="button" id="irAoItem" hidden></button></div>
+      </div>
+      <aside class="lateral">
+        <div class="lista">
+        <div id="tipos" role="group" aria-label="O que conferir"><button type="button" data-tipo="falas">Falas <span id="nFalas"></span><span id="nDuvida" class="aviso" title="Para conferir"></span></button><button type="button" data-tipo="letreiros" class="letreiro">Letreiros <span id="nPlacas"></span><span id="nDuvidaPlaca" class="aviso" title="Para conferir"></span></button></div>
+        <div id="filtros" role="group" aria-label="Filtrar a lista">
+          <button data-filtro="pendentes">Conferir <b id="nPendentes"></b></button><button data-filtro="faltas">Sem tradução <b id="nFaltas"></b></button><button data-filtro="todas" id="todasDoTipo">Todas</button><button data-filtro="manuais">Revisadas <b id="nManual"></b></button>
         </div>
-        <canvas id="regua" role="img" aria-label="Régua com o chinês na tela, a legenda antes e a legenda agora. Os mesmos tempos podem ser digitados logo abaixo."></canvas>
+        <div id="vazia" hidden><p id="textoVazia"></p><button type="button" id="irOutro" class="forte" hidden></button></div>
+        <ol id="listaFalas" aria-label="Lista"></ol>
+        <button type="button" id="verIgnorados" hidden></button>
+        </div>
         <form id="editor">
-          <div class="linha espaco"><p><span id="numeroFala" class="fraco"></span> <strong id="confianca"></strong></p>
-            <div class="linha">
-              <button type="button" id="repetir" hidden>Ver trecho</button>
-              <div class="grupo" id="versoes" role="group" aria-label="Legenda mostrada no vídeo" hidden><button type="button" id="antes" aria-pressed="false">Antes</button><button type="button" id="depois" aria-pressed="true">Depois</button></div>
-            </div>
+          <div class="linha">
+            <span id="numeroFala" class="etiqueta"></span> <strong id="confianca"></strong>
+            <span class="espaco linha"><button type="button" id="anterior" class="icone" aria-label="Anterior" title="Anterior (↑)"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M11 2 5 8l6 6" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button><button type="button" id="proxima" class="icone" aria-label="Próximo" title="Próximo (↓)"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></button></span>
           </div>
           <p id="falaAtual"></p>
-          <p id="motivo" class="conferir"></p>
+          <p id="motivo" class="fraco"></p>
           <textarea id="novaFala" rows="2" autocomplete="off" placeholder="Escreva a tradução dessa fala" aria-label="Tradução dessa fala" hidden></textarea>
-          <div id="opcoesCorte" class="linha" hidden>
+          <div id="opcoesCorte" class="linha acoes" hidden>
             <button type="button" id="verVolta">Ver após o corte</button>
             <button type="button" id="dividir">Dividir no corte</button>
             <span id="infoCorte" class="fraco"></span>
           </div>
           <div class="campos">
-            <div><label for="entrada">Início</label><div class="linha"><input id="entrada" type="text" required autocomplete="off"><button type="button" id="marcarInicio" hidden>Marcar</button></div></div>
-            <div><label for="saida">Fim</label><div class="linha"><input id="saida" type="text" required autocomplete="off"><button type="button" id="marcarFim" hidden>Marcar</button></div></div>
-            <button type="submit" id="confirmar" class="forte">Está certo</button><button type="button" id="restaurar">Desfazer</button>
+            <div><label for="entrada">Início</label><div class="linha"><input id="entrada" type="text" required autocomplete="off"><button type="button" id="marcarInicio" title="Usa o quadro que está na tela (I)" hidden>Marcar</button></div></div>
+            <div><label for="saida">Fim</label><div class="linha"><input id="saida" type="text" required autocomplete="off"><button type="button" id="marcarFim" title="Usa o quadro que está na tela (F)" hidden>Marcar</button></div></div>
           </div>
+          <div class="acoes"><button type="button" id="repetir" hidden>Ver trecho</button><button type="button" id="encaixar" title="Leva a fala para o bloco livre mais perto (E)" hidden></button><button type="button" id="verEntrada" hidden>Ver entrada</button><button type="button" id="verSaida" hidden>Ver saída</button><button type="button" id="medirPlaca" hidden>Medir pela imagem</button><button type="button" id="outroAtraso" hidden></button></div>
+          <div class="acoes"><button type="submit" id="confirmar" class="forte">Está certo</button><button type="button" id="ignorar" hidden>Ignorar</button><button type="button" id="restaurar">Desfazer</button></div>
           <p id="avisoEdicao" role="status"></p>
-          <p class="fraco atalhos">Na régua, clique no bloco branco certo e a fala vai para ele, ou arraste as pontas da fala. Atalhos: <kbd>↑</kbd> <kbd>↓</kbd> trocam de fala, <kbd>Enter</kbd> confirma. Com o vídeo aberto, <kbd>espaço</kbd> toca, <kbd>I</kbd> marca o início e <kbd>F</kbd> marca o fim.</p>
+          <details class="fraco atalhos"><summary>Atalhos e dicas</summary>Na linha do tempo, clique no bloco do chinês e a fala vai para ele, ou arraste as pontas. <kbd>↑</kbd> <kbd>↓</kbd> trocam de item, <kbd>E</kbd> encaixa no bloco livre mais perto, <kbd>Enter</kbd> confirma, <kbd>espaço</kbd> toca, <kbd>I</kbd> marca o início e <kbd>F</kbd> marca o fim.</details>
         </form>
-      </div>
-      <div>
-        <div class="grupo" id="filtros" role="group" aria-label="Filtrar falas e letreiros">
-          <button data-filtro="pendentes">Conferir <b id="nDuvida"></b></button><button data-filtro="faltas">Sem tradução <b id="nFaltas"></b></button>
-          <button data-filtro="todas">Falas <b id="nTodas"></b></button><button data-filtro="placas">Letreiros <b id="nPlacas"></b></button><button data-filtro="manuais">Revisados <b id="nManual"></b></button>
-        </div>
-        <p id="vazia" hidden></p>
-        <ol id="listaFalas" aria-label="Falas"></ol>
-      </div>
+      </aside>
     </div>
   </section>
 </main>
@@ -183,6 +210,56 @@ function escrever(t, ass) {
   const s = Math.floor(n / u), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
   return ass ? `${h}:${d(m, 2)}:${d(s % 60, 2)}.${d(n % u, 2)}` : `${d(h, 2)}:${d(m, 2)}:${d(s % 60, 2)},${d(n % u, 3)}`;
 }
+// ---------- aparência: o que está escrito no .ass, para a prévia ficar igual ao vídeo pronto ----------
+function corASS(valor) { // &HAABBGGRR, ou o mesmo número em decimal
+  const n = /h/i.test(valor || '') ? parseInt(valor.replace(/[^0-9a-f]/gi, '').slice(-8) || '0', 16) : Number(valor) >>> 0;
+  return `rgb(${n & 255} ${n >>> 8 & 255} ${n >>> 16 & 255} / ${(1 - (n >>> 24) / 255).toFixed(2)})`;
+}
+const ancoraAntiga = n => n > 8 ? n - 5 : n > 4 ? n + 2 : n || 2; // \\a e os estilos do SSA contam de outro jeito
+const PADRAO = { fn: 'Arial', fs: 16, cor: '#fff', borda: '#000', fundo: '#0008', ex: 100, ey: 100, vao: 0, b: false, i: false, bord: 1, shad: 0, caixa: false, an: 2, margens: [10, 10, 12] };
+function lerEstilos(texto) {
+  const estilos = {}; let campos = null, dentro = false, velho = false;
+  for (const linha of texto.split(/\r?\n/)) {
+    if (/^\s*\[/.test(linha)) { dentro = /^\s*\[v4\+? styles/i.test(linha); velho = !linha.includes('+'); }
+    else if (dentro && /^format:/i.test(linha)) campos = linha.slice(7).split(',').map(c => c.trim().toLowerCase());
+    else if (dentro && campos && /^style:/i.test(linha)) {
+      const v = linha.slice(6).split(','), e = Object.fromEntries(campos.map((c, i) => [c, (v[i] ?? '').trim()])), n = (c, padrao) => Number.isFinite(parseFloat(e[c])) ? parseFloat(e[c]) : padrao;
+      estilos[e.name.replace(/^\*/, '').toLowerCase()] = { fn: e.fontname || 'Arial', fs: n('fontsize', 16), cor: corASS(e.primarycolour), borda: corASS(e.outlinecolour ?? e.tertiarycolour), fundo: corASS(e.backcolour), ex: n('scalex', 100), ey: n('scaley', 100), vao: n('spacing', 0),
+        b: !!n('bold', 0), i: !!n('italic', 0), bord: n('outline', 1), shad: n('shadow', 0), caixa: n('borderstyle', 1) === 3, an: velho ? ancoraAntiga(n('alignment', 2)) : n('alignment', 2), margens: [n('marginl', 10), n('marginr', 10), n('marginv', 10)] };
+    }
+  }
+  return estilos;
+}
+function aparencia(cru, base, estilos = {}) { // \\t e recortes ficam de fora: é uma imagem parada
+  const r = { an: 0, pos: null, mover: null, fad: null, giro: 0, quebra: null, parcial: /\\t\s*\(/.test(cru), linhas: [[]] }; let s = { ...base };
+  for (const parte of cru.split(/(\{[^}]*\})/)) {
+    if (!/^\{.*\}$/s.test(parte)) {
+      parte.split(/\\[Nn]|\n/).forEach((texto, i) => { if (i) r.linhas.push([]); if (texto) r.linhas.at(-1).push({ ...s, texto: texto.replace(/\\h/g, '\u00a0') }); });
+      continue;
+    }
+    for (const [, comando] of parte.replace(/\\t\s*\((?:[^()]|\([^()]*\))*\)/g, '').matchAll(/\\([^\\{}]+)/g)) {
+      const c = comando.trim(), n = c.match(/\(([^)]*)/)?.[1].split(',').map(Number) ?? [], v = parseFloat(c.replace(/^[1-4]?[a-z]+/i, '')); let m;
+      if (/^pos\(/.test(c)) { if (!r.pos && !r.mover) r.pos = n; } // vale o primeiro, como nos players
+      else if (/^move\(/.test(c)) { if (!r.pos && !r.mover) r.mover = n; }
+      else if (/^fad\(/.test(c)) r.fad ??= n;
+      else if (/^an\d/.test(c)) r.an ||= v;
+      else if (/^a\d/.test(c)) r.an ||= ancoraAntiga(v);
+      else if (/^frz?-?[\d.]/.test(c)) r.giro = v;
+      else if (/^fs[\d.]/.test(c)) s.fs = v;
+      else if (m = /^fs(cx|cy|p)/.exec(c)) { const q = { cx: 'ex', cy: 'ey', p: 'vao' }[m[1]]; s[q] = Number.isNaN(v) ? base[q] : v; }
+      else if (/^q\d/.test(c)) r.quebra = v;
+      else if (/^(i?clip|org|[1-4]?a(lpha)?(?=&|h)|frx|fry|fax|fay|blur|be|p[1-9]|k)/i.test(c)) r.parcial = true; // o que a prévia não desenha
+      else if (/^fn/.test(c)) s.fn = c.slice(2).trim() || base.fn;
+      else if (m = /^([134]?)c(?!lip)(&?h?.*)$/i.exec(c)) s[{ 3: 'borda', 4: 'fundo' }[m[1]] || 'cor'] = m[2] ? corASS('&H' + m[2]) : base[{ 3: 'borda', 4: 'fundo' }[m[1]] || 'cor'];
+      else if (/^bord/.test(c)) s.bord = Number.isNaN(v) ? base.bord : v;
+      else if (/^shad/.test(c)) s.shad = Number.isNaN(v) ? base.shad : v;
+      else if (/^b\d*$/.test(c)) s.b = c === 'b' ? base.b : v === 1 || v > 500;
+      else if (/^i\d*$/.test(c)) s.i = c === 'i' ? base.i : !!v;
+      else if (/^r/.test(c)) s = { ...estilos[c.slice(1).trim().toLowerCase()] || base };
+    }
+  }
+  r.an ||= base.an; if (r.giro && !r.pos && !r.mover) r.parcial = true; return r;
+}
 function lerLegenda(texto) {
   const linhas = texto.split('\n'), eventos = [], novas = []; let ignoradas = 0, ultima = 0; // com tempo que não deu para entender
   const cr = /\r\n/.test(texto) ? '\r' : '';
@@ -192,6 +269,7 @@ function lerLegenda(texto) {
     let campos = null, dentro = false;
     const largura = Number(texto.match(/^PlayResX:\s*(\d+)/im)?.[1]) || 384;
     const altura = Number(texto.match(/^PlayResY:\s*(\d+)/im)?.[1]) || 288;
+    const estilos = lerEstilos(texto), quebra = Number(texto.match(/^WrapStyle:\s*(\d)/im)?.[1]) || 0;
     linhas.forEach((linha, i) => {
       if (/^\s*\[/.test(linha)) dentro = /^\s*\[events\]/i.test(linha);
       else if (dentro && /^format:/i.test(linha)) campos = linha.slice(7).split(',').map(c => c.trim().toLowerCase());
@@ -208,8 +286,9 @@ function lerLegenda(texto) {
         const lugar = cru.match(/\\(?:pos|move)\s*\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/i);
         const pos = lugar && { x: Number(lugar[1]) / largura, y: Number(lugar[2]) / altura };
         const placa = dita && (posta || nomePlaca);
+        const lugarFixo = posta ? (cru.match(/\\(?:an?\d+|pos\s*\([^)]*\))/gi) || []).join('') : '';
         ultima = i;
-        eventos.push({ a, b, texto: cru.replace(/\{[^}]*\}/g, '').replace(/\\[Nn]/g, '\n').replace(/\\h/g, ' ').trim(),
+        eventos.push({ a, b, cru, estilo: estilo.replace(/^\*/, '').toLowerCase(), margens: ['marginl', 'marginr', 'marginv'].map(c => Number(p[campos.indexOf(c)]) || 0), lugar: lugarFixo && `{${lugarFixo}}`, texto: cru.replace(/\{[^}]*\}/g, '').replace(/\\[Nn]/g, '\n').replace(/\\h/g, ' ').trim(),
           posta, pos, comentario, nomePlaca, placa, fala: dita && !placa,
           divisivel: dita && !placa && !/\\(?:t|move|fad|fade)\s*\(/i.test(cru),
           gravar(inicio, fim, outra) {
@@ -222,10 +301,9 @@ function lerLegenda(texto) {
             if (outra) linhas[i] += '\n' + renderizar(...outra);
           },
           copiar(inicio, fim, dito) { // mesma camada, estilo, margens e lugar na tela, sem os efeitos
-            const lugar = posta ? (cru.match(/\\(?:an?\d+|pos\s*\([^)]*\))/gi) || []).join('') : '';
             const q = p.slice(0, n - 1); q[iA] = escrever(inicio, true); q[iB] = escrever(fim, true);
             for (const c of ['name', 'actor', 'effect']) if (campos.includes(c)) q[campos.indexOf(c)] = '';
-            return 'Dialogue:' + [...q, (lugar && `{${lugar}}`) + dito.replace(/\r?\n/g, '\\N')].join(',') + cr;
+            return 'Dialogue:' + [...q, (lugarFixo && `{${lugarFixo}}`) + dito.replace(/\r?\n/g, '\\N')].join(',') + cr;
           } });
       }
     });
@@ -235,8 +313,8 @@ function lerLegenda(texto) {
       item.fala = true;
       item.placa = false;
     }
-    return { tipo: 'ass', eventos, ignoradas, apagar,
-      criar(inicio, fim, dito, modelo) { const nova = guardar(dito, (x, y) => { nova.linha = nova.copiar(x, y, dito); }); nova.copiar = modelo.copiar; nova.gravar(inicio, fim); return nova; }, // a criada também serve de modelo para a próxima
+    return { tipo: 'ass', eventos, ignoradas, apagar, estilos, quebra, tela: [largura, altura],
+      criar(inicio, fim, dito, modelo) { const nova = guardar(dito, (x, y) => { nova.linha = nova.copiar(x, y, dito); }); Object.assign(nova, { copiar: modelo.copiar, estilo: modelo.estilo, margens: modelo.margens, lugar: modelo.lugar, cru: (modelo.lugar || '') + dito }); nova.gravar(inicio, fim); return nova; }, // a criada também serve de modelo para a próxima
       texto: () => [...linhas.slice(0, ultima + 1), ...novas.map(nova => nova.linha), ...linhas.slice(ultima + 1)].join('\n') };
   }
   const hora = '(?:\\d+\\s*:\\s*)?\\d+\\s*:\\s*\\d+(?:\\s*[.,]\\s*\\d+)?', tempo = new RegExp(`^(\\s*${hora})(\\s*--?>\\s*)(${hora})`);
@@ -245,10 +323,11 @@ function lerLegenda(texto) {
     if (!m) { ignoradas += /^[\s\d:.,]+-+>/.test(linha); return; }
     let fim = i + 1; while (fim < linhas.length && linhas[fim].trim()) fim++;
     const a = segundos(m[1]), b = segundos(m[3]);
-    if (b < a) ignoradas++; else eventos.push({ a, b, texto: linhas.slice(i + 1, fim).join('\n').replace(/<[^>]*>|\{[^}]*\}/g, '').trim(), fala: b > a, i, agora: a,
-      gravar(x, y) { this.agora = x; linhas[i] = linha.replace(tempo, () => escrever(x, false) + (m[2].includes('-->') ? m[2] : ' --> ') + escrever(y, false)); } });
+    if (b < a) ignoradas++; else { const dito = linhas.slice(i + 1, fim).join('\n').trim(); eventos.push({ a, b, texto: dito.replace(/<[^>]*>|\{[^}]*\}/g, '').trim(),
+      cru: dito.replace(/\{(?!\\)[^}]*\}/g, '').replace(/<(\/?)([bi])>/gi, (_, sai, l) => `{\\${l.toLowerCase()}${sai ? 0 : 1}}`).replace(/<font[^>]*color\s*=\s*["']?#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})["']?[^>]*>/gi, '{\\c&H$3$2$1&}').replace(/<\/font>/gi, '{\\c}').replace(/<[^>]*>/g, ''), fala: b > a, i, agora: a,
+      gravar(x, y) { this.agora = x; linhas[i] = linha.replace(tempo, () => escrever(x, false) + (m[2].includes('-->') ? m[2] : ' --> ') + escrever(y, false)); } }); }
   });
-  return { tipo: 'srt', eventos, ignoradas, apagar,
+  return { tipo: 'srt', eventos, ignoradas, apagar, estilos: {}, quebra: 0, tela: [384, 288],
     criar(inicio, fim, dito) { const nova = guardar(dito, (x, y) => { nova.agora = x; nova.bloco = [escrever(x, false) + ' --> ' + escrever(y, false), ...dito.split(/\r?\n/)]; }); nova.gravar(inicio, fim); return nova; },
     texto() {
       if (!novas.length) return linhas.join('\n');
@@ -277,15 +356,15 @@ function proximos(lista, x) { // os dois índices mais perto de x numa lista em 
   return [a - 2, a - 1, a, a + 1].filter(i => i >= 0 && i < lista.length).sort((i, j) => Math.abs(lista[i] - x) - Math.abs(lista[j] - x)).slice(0, 2);
 }
 const longe = (lista, x) => Math.abs(lista[proximos(lista, x)[0]] - x);
-function deslocamento(L, ini) { // o que faz mais começos baterem
+function deslocamento(L, ini, largo = 1) { // o que faz mais começos baterem
   const caixas = new Map();
   for (const l of L) for (const z of ini) { const k = Math.round((z - l.a) / .2); caixas.set(k, (caixas.get(k) || 0) + 1); }
   let melhor = 0, votos = -1;
   for (const k of caixas.keys()) {
-    const v = (caixas.get(k - 1) || 0) + caixas.get(k) + (caixas.get(k + 1) || 0);
+    let v = 0; for (let q = k - largo; q <= k + largo; q++) v += caixas.get(q) || 0;
     if (v > votos || v === votos && Math.abs(k) < Math.abs(melhor)) { votos = v; melhor = k; }
   }
-  const perto = []; for (const l of L) for (const z of ini) if (Math.abs(z - l.a - melhor * .2) <= .4) perto.push(z - l.a);
+  const perto = []; for (const l of L) for (const z of ini) if (Math.abs(z - l.a - melhor * .2) <= .2 + .2 * largo + 1e-9) perto.push(z - l.a);
   return meio(perto);
 }
 function revisarSequencia(falas, base, inicio, fim, saida) {
@@ -407,6 +486,60 @@ function evitarSobreposicoes(base, saida) {
   }
 }
 
+// começo ou fim estragado (IA que arredonda, fim esticado): encaixa pela ordem das falas, com o erro típico de cada ponta medido na própria legenda
+function porOrdem(L, X, Z) {
+  const { abs, min, max } = Math, INF = 1e9, PULA = .5, SEM = 5, m = Z.length, ini = Z.map(z => z[0]), fim = Z.map(z => z[1]);
+  const u = L.map((l, i) => i).filter(i => !i || L[i].a !== L[i - 1].a || L[i].b !== L[i - 1].b), n = u.length, linha = () => new Float64Array(m + 1).fill(INF);
+  const rodar = (desvio, erro) => {
+    const pares = u.map(i => { // só os blocos perto: [primeiro, último, custo]
+      const a = L[i].a + X[i] + desvio + erro.a, b = L[i].b + X[i] + desvio + erro.b, lista = [];
+      let j = 0, z = m; while (j < z) { const c = (j + z) >> 1; if (ini[c] < a - 1.6) j = c + 1; else z = c; }
+      for (; j < m && ini[j] <= a + 1.6; j++) for (let k = j; k < min(m, j + 5) && (k === j || ini[k] - fim[k - 1] <= .7); k++) lista.push([j, k, min(6, abs(ini[j] - a) / erro.da) + min(4, abs(fim[k] - b) / erro.db) + (k - j) * .7]);
+      return lista;
+    });
+    const F = Array.from({ length: n + 1 }, linha), T = Array.from({ length: n + 1 }, linha); F[0][0] = T[n][m] = 0;
+    for (let i = 0; i <= n; i++) {
+      const f = F[i]; if (i) { const antes = F[i - 1]; for (let j = 0; j <= m; j++) f[j] = antes[j] + SEM; for (const [j, k, c] of pares[i - 1]) f[k + 1] = min(f[k + 1], antes[j] + c); }
+      for (let j = 1; j <= m; j++) f[j] = min(f[j], f[j - 1] + PULA);
+    }
+    for (let i = n; i >= 0; i--) {
+      const t = T[i]; if (i < n) { const depois = T[i + 1]; for (let j = 0; j <= m; j++) t[j] = depois[j] + SEM; for (const [j, k, c] of pares[i]) t[j] = min(t[j], depois[k + 1] + c); }
+      for (let j = m - 1; j >= 0; j--) t[j] = min(t[j], t[j + 1] + PULA);
+    }
+    return { total: F[n][m], escolhas: pares.map((lista, i) => { // folga: quanto a segunda melhor escolha custa a mais
+      let onde = null, segundo = INF, melhor = INF; for (let j = 0; j <= m; j++) melhor = min(melhor, F[i][j] + SEM + T[i + 1][j]);
+      for (const [j, k, custo] of lista) { const c = F[i][j] + custo + T[i + 1][k + 1]; if (c < melhor) { segundo = melhor; melhor = c; onde = [j, k]; } else segundo = min(segundo, c); }
+      return { onde, folga: segundo - melhor };
+    }) };
+  };
+  const ajustar = (desvio, vezes) => {
+    let erro = { a: 0, b: 0, da: .3, db: .5 }, r;
+    for (let v = 0; v < vezes; v++) {
+      r = rodar(desvio, erro); if (v === vezes - 1) break;
+      const bons = r.escolhas.flatMap((p, i) => p.onde ? [[ini[p.onde[0]] - L[u[i]].a - X[u[i]] - desvio, fim[p.onde[1]] - L[u[i]].b - X[u[i]] - desvio]] : []); if (bons.length < 5) break;
+      const [a, b] = [0, 1].map(q => meio(bons.map(p => p[q]))), largura = (q, c) => { const d = bons.map(p => abs(p[q] - c)).sort((x, y) => x - y); return max(.05, 1.2 * d[d.length >> 1], .6 * d[Math.floor(d.length * .9)]); };
+      erro = { a, b, da: largura(0, a), db: largura(1, b) };
+    }
+    return { ...r, erro };
+  };
+  const certo = ajustar(0, 5), acaso = [-17.3, -9.1, 8.3, 15.7].map(d => ajustar(d, 3).total);
+  return { u, ...certo, combina: certo.total / min(...acaso) < .75 }; // em 1440 trocas de episódio a errada nunca ficou abaixo de 0,80, e a certa mais estragada deu 0,70
+}
+
+function trajeto(L, opcoes, custo) { // qual atraso vale em cada fala
+  const TROCA = 3, volta = []; let conta = opcoes.map(x => custo(L[0], x));
+  for (let i = 1; i < L.length; i++) {
+    const de = [], vao = L[i].a - L[i - 1].a;
+    conta = opcoes.map((x, j) => { // só troca se a fala continuar depois da anterior: música sem chinês na tela não pode ir parar longe
+      let k = j, c = conta[j]; opcoes.forEach((y, q) => { if (y - x <= vao && conta[q] + TROCA < c) { k = q; c = conta[q] + TROCA; } });
+      de.push(k); return c + custo(L[i], x);
+    });
+    volta.push(de);
+  }
+  const qual = [conta.indexOf(Math.min(...conta))]; for (let i = volta.length - 1; i >= 0; i--) qual.unshift(volta[i][qual[0]]);
+  return qual;
+}
+
 function encaixar(falas, Z) {
   Z = Z.filter((z, i) => !i || z[0] !== Z[i - 1][0] || z[1] !== Z[i - 1][1]); // legenda bilíngue ou em camadas repete o tempo
   const ini = Z.map(z => z[0]), fim = Z.map(z => z[1]);
@@ -422,17 +555,29 @@ function encaixar(falas, Z) {
     const x = deslocamento(L.slice(Math.max(0, i - 9), i + 10), ini);
     if (!opcoes.some(o => Math.abs(o - x) < .15)) opcoes.push(x);
   }
-  const TROCA = 3, volta = []; let conta = opcoes.map(x => custo(L[0], x));
-  for (let i = 1; i < L.length; i++) {
-    const de = [], vao = L[i].a - L[i - 1].a;
-    conta = opcoes.map((x, j) => { // só troca se a fala continuar depois da anterior: música sem chinês na tela não pode ir parar longe
-      let k = j, c = conta[j]; opcoes.forEach((y, q) => { if (y - x <= vao && conta[q] + TROCA < c) { k = q; c = conta[q] + TROCA; } });
-      de.push(k); return c + custo(L[i], x);
-    });
-    volta.push(de);
-  }
-  const qual = [conta.indexOf(Math.min(...conta))]; for (let i = volta.length - 1; i >= 0; i--) qual.unshift(volta[i][qual[0]]);
+  const qual = trajeto(L, opcoes, custo);
 
+  const repete = i => i > 0 && L[i].a === L[i - 1].a && L[i].b === L[i - 1].b;
+  const pelaOrdem = feito => { // feito: o encaixe comum, quando deu para aproveitar
+    const amplas = [deslocamento(L, ini, 2)]; // tempo impreciso: janela mais larga e só o começo
+    for (let i = 0; i < L.length; i += 8) { const x = deslocamento(L.slice(Math.max(0, i - 14), i + 15), ini, 2); if (!amplas.some(o => Math.abs(o - x) < .4)) amplas.push(x); }
+    const qual = trajeto(L, amplas, (l, x) => Math.min(longe(ini, l.a + x), .8)), X = qual.map(q => amplas[q]), r = porOrdem(L, X, Z); if (!r.combina) return null;
+    const solto = L.map(() => false); // cada pedaço entre dois cortes também tem de ganhar do acaso sozinho
+    for (let i = 0, j; i < L.length; i = j) {
+      for (j = i + 1; j < L.length && qual[j] === qual[i]; j++); if (j - i === L.length) break;
+      const parte = L.slice(i, j), de = L[i].a + X[i] - 20, ate = L[j - 1].b + X[i] + 20;
+      if (!porOrdem(parte, parte.map(() => X[i]), Z.filter(z => z[1] > de && z[0] < ate)).combina) solto.fill(true, i, j);
+    }
+    const nova = [], numero = new Map(r.u.map((i, k) => [i, k]));
+    L.forEach((l, i) => {
+      if (repete(i)) return nova.push({ ...nova[i - 1] });
+      const { onde, folga } = r.escolhas[numero.get(i)], x = X[i], velho = feito?.[i], igual = onde && velho && !velho.motivo && velho.i0 === onde[0] && velho.f0 === onde[1];
+      const certa = onde && !solto[i] && (folga >= 2 || igual);
+      nova.push({ x, motivo: certa ? '' : solto[i] ? 'Não sei o atraso deste pedaço.' : onde ? 'Pode ser este trecho ou o vizinho.' : 'Não achei o texto dela por aqui.', a: onde ? ini[onde[0]] : l.a + x + r.erro.a, b: onde ? fim[onde[1]] : Math.max(l.a + x + r.erro.a + .3, l.b + x + r.erro.b), i0: certa ? onde[0] : -1, f0: certa ? onde[1] : -1 });
+    });
+    evitarSobreposicoes(L, nova);
+    return { saida: nova, escala, pelaOrdem: true, recuperadas: 0, trocas: qual.filter((q, i) => i && q !== qual[i - 1]).length };
+  };
   const saida = [], usados = new Set();
   const claro = (lista, alvo, limite = .7) => { // o mais perto, só se o segundo colocado estiver bem mais longe
     const [p, q] = proximos(lista, alvo); if (p === undefined) return -1;
@@ -455,14 +600,15 @@ function encaixar(falas, Z) {
     if (s.b > saida[j].a + .05) { s.b = fim[s.i0]; s.f0 = s.i0; }
     if (s.b > saida[j].a + .05) Object.assign(s, { motivo: 'O fim cai em cima da próxima fala.', a: l.a + s.x, b: l.b + s.x, i0: -1, f0: -1 });
   });
-  const desvios = saida.flatMap((item, indice) => item.motivo ? [] : [{
+  const unicas = L.filter((l, i) => !repete(i)).length;
+  const desvios = saida.flatMap((item, indice) => item.motivo || repete(indice) ? [] : [{
     item, base: L[indice],
     inicio: Math.abs(item.a - L[indice].a - item.x),
     fim: Math.abs(item.b - L[indice].b - item.x)
   }]);
   const apoio = desvios.filter(par => Math.max(par.inicio, par.fim) <= .4 || Math.min(par.inicio, par.fim) <= .2);
-  if (apoio.length < falas.length * .5) {
-    return { fraca: true, escala: 1, trocas: 0, saida: falas.map(fala => ({
+  if (unicas < 5 || apoio.length < unicas * .5) {
+    return unicas > 4 && pelaOrdem() || { fraca: true, escala: 1, trocas: 0, saida: falas.map(fala => ({
       a: fala.a, b: fala.b, x: 0, motivo: 'Poucos tempos coincidem. Mantive o horário original.'
     })) };
   }
@@ -477,6 +623,7 @@ function encaixar(falas, Z) {
   revisarSequencia(falas, L, ini, fim, saida);
   conferirLimites(L, saida, ini, fim, limiteInicio, limiteFim);
   evitarSobreposicoes(L, saida);
+  if (saida.filter(item => item.motivo).length > saida.length * .12) { const outro = pelaOrdem(saida); if (outro) return outro; }
   const recuperadas = saida.filter(item => item.recuperada && !item.motivo).length;
   return { saida, escala, recuperadas, trocas: qual.filter((q, i) => i && q !== qual[i - 1]).length };
 }
@@ -559,7 +706,15 @@ function prepararPlacas(eventos, ordem, ajuste, referencias = []) {
       estimativa.fraco ? 'Poucas falas próximas. Confira o começo e o fim.' :
       'Tempo estimado pelas falas próximas. Confira na imagem.';
     if (!ajuste.fraca) evento.gravar(inicio, fim);
-    return { evento, indice: ordem.length + numero, numero: numero + 1, inicio, fim, motivo,
+    const depoisDele = eixo.findIndex(a => a > evento.a), meioDele = depoisDele < 0 ? ordem.length : depoisDele, certo = s => !s.motivo; let outra; // perto de um corte há dois atrasos possíveis: guarda o que não foi usado
+    if (!ajuste.fraca && !unico) {
+      const lados = [['antes', ajuste.saida.slice(0, meioDele).findLast(certo)], ['depois', ajuste.saida.slice(meioDele).find(certo)]];
+      if (lados.every(l => l[1]) && Math.abs(lados[0][1].x - lados[1][1].x) > .5) {
+        const [qual, { x }] = lados.sort((e, d) => Math.abs(d[1].x - estimativa.delta) - Math.abs(e[1].x - estimativa.delta))[0], de = Math.round((evento.a * ajuste.escala + x) * 100) / 100;
+        if (de >= 0) outra = { inicio: de, fim: Math.round((de + duracao) * 100) / 100, qual };
+      }
+    }
+    return { evento, outra, indice: ordem.length + numero, numero: numero + 1, inicio, fim, motivo,
       manual: false, fonte: unico ? 'referência' : ajuste.fraca ? 'original' : 'estimativa', automatico: { inicio, fim } };
   });
 }
@@ -614,6 +769,16 @@ function semFala(Z, itens) { // chinês na tela sem nenhuma fala em cima
   return grupos.flatMap(g => g.partes.length > 4 ? [g] : g.partes.map(parte => ({ inicio: parte[0], fim: parte[1], partes: [parte] }))); // muitos seguidos: música
 }
 
+function semDona(faltas, Z, itens) { // chinês livre que deve ser de uma fala ainda em dúvida ali perto: não é tradução faltando
+  const certa = f => f.manual || !f.motivo, certas = itens.filter(certa), junto = (a, b, c, d) => Math.max(0, Math.min(b, d) - Math.max(a, c));
+  const livres = Z.filter(([a, b]) => certas.reduce((soma, f) => soma + junto(a, b, f.inicio, f.fim), 0) <= .3 * (b - a));
+  const perdidas = itens.filter(f => !certa(f) && !livres.some(([a, b]) => junto(a, b, f.inicio, f.fim) >= .5 * (f.fim - f.inicio))); // a que já está em cima de um chinês não procura outro
+  return faltas.filter(falta => {
+    const de = certas.findLast(f => f.fim <= falta.inicio + .1)?.fim ?? -Infinity, ate = certas.find(f => f.inicio >= falta.fim - .1)?.inicio ?? Infinity, entre = x => x.inicio > Math.max(de, falta.inicio - 3) - .1 && x.fim < Math.min(ate, falta.fim + 3) + .1;
+    return falta.partes.length > 4 || perdidas.filter(entre).length < faltas.filter(entre).length;
+  });
+}
+
 function dividirNoCorte(item) {
   if (!item.partes || !item.evento.divisivel) return;
   const [primeira, segunda] = item.partes;
@@ -625,8 +790,9 @@ function dividirNoCorte(item) {
 
 function prepararFalas(ordem, ajuste, ass) {
   const normalizar = tempo => ass ? Math.max(0, Math.round(tempo * 100 + 1e-7) / 100) : segundos(escrever(tempo, false));
+  const juntas = new Map(); for (const e of ordem) { const k = e.a + '|' + e.b; juntas.set(k, (juntas.get(k) || new Set()).add(e.texto)); }
   return ordem.map((evento, indice) => {
-    const proposta = ajuste.saida[indice];
+    const proposta = ajuste.saida[indice]; if (juntas.get(evento.a + '|' + evento.b).size > 4) proposta.motivo ||= 'Várias falas diferentes no mesmo horário.';
     const inicio = normalizar(proposta.a);
     const fim = normalizar(ajuste.fraca ? proposta.b : Math.max(proposta.b, inicio + .04));
     const motivo = proposta.a < 0 ? 'O deslocamento começa antes do vídeo.' : proposta.motivo;
@@ -836,7 +1002,7 @@ async function abrirMKV(arquivo) {
 async function legendasDoMKV(arquivo) { // as faixas de legenda em texto; ler() monta o .ass ou .srt
   const { trilhas, blocos, numero, dentro, cortado } = await lerMKV(arquivo), escrito = d => new TextDecoder().decode(d ?? new Uint8Array()).replace(/\0/g, '');
   const todas = trilhas.filter(t => t[0x83]?.[0] === 17), faixas = todas.filter(t => /^S_TEXT\/(ASS|SSA|UTF8|WEBVTT)|^S_(ASS|SSA)|^D_WEBVTT/.test(escrito(t[0x86])));
-  if (!faixas.length) throw new Error(todas.length ? 'A legenda desse MKV é imagem, não texto. Essa eu não consigo usar.' : 'Esse MKV não tem legenda dentro. Se o chinês aparece na tela, escolha "Do vídeo com legenda chinesa na tela".');
+  if (!faixas.length) throw new Error(todas.length ? 'A legenda desse MKV é imagem, não texto. Essa eu não consigo usar.' : 'Esse MKV não tem legenda dentro. Se o chinês aparece na tela, escolha "Vídeo".');
   return faixas.map(t => {
     const ass = /(ASS|SSA)$/.test(escrito(t[0x86])), comprimido = t[0x6D80] && dentro(dentro(t[0x6D80])[0x6240]), jeito = comprimido?.[0x5034], modo = jeito && dentro(jeito), algoritmo = modo && numero(modo[0x4254] ?? [0]);
     const abrir = async d => !modo ? d : algoritmo === 3 ? new Uint8Array([...modo[0x4255] ?? [], ...d]) : new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
@@ -948,6 +1114,7 @@ async function peloVideo(falas) {
 async function acertar() {
   const falas = legenda.eventos.filter(e => e.fala);
   if (falas.length < 5) throw new Error('A legenda tem menos de 5 falas, não dá para comparar.');
+  if (new Set(falas.map(e => e.a)).size < 5) throw new Error('As falas dessa legenda estão todas no mesmo horário, então não dá para acertar. Exporte de novo com os tempos.');
   const ordem = [...falas].sort((a, b) => a.a - b.a), modo = document.querySelector('[name=modo]:checked').value;
   let r;
   if (modo === 'video') r = await peloVideo(ordem);
@@ -969,36 +1136,91 @@ async function acertar() {
 }
 
 const previa = $('previa');
-let letreiros = [], faltas = [], combina = true;
+let letreiros = [], faltas = [], combina = true, tipo = 'falas';
 const todos = () => [...revisao, ...letreiros];
-const itensNaRegua = () => selecionada?.evento.placa ? letreiros : revisao;
+const eLetreiro = item => !!item?.evento.placa;
 let revisao = [], trechos = [], selecionada = null, antes = false, rascunho = false, filtro = 'todas', limiteTrecho = null, quadro = 0, quadroPendente = null;
 const pendente = fala => !fala.manual && !!fala.motivo;
 const horario = tempo => escrever(tempo, legenda.tipo === 'ass');
-const statusFala = fala => { const fim = fala.evento.placa ? 'o' : 'a'; return fala.evento.falta ? 'Sem tradução' : fala.dividida ? 'Dividida no corte' : fala.nova ? 'Criada' : fala.manual ? 'Revisad' + fim : pendente(fala) ? 'Para conferir' : 'Encaixad' + fim; };
-const corFala = fala => fala.evento.falta ? 'conferir' : fala.manual ? 'revisada' : pendente(fala) ? 'conferir' : 'fraco';
+const minuto = t => `${Math.floor(t / 60)}:${String(Math.floor(t) % 60).padStart(2, '0')}`;
+const statusFala = fala => { const fim = eLetreiro(fala) ? 'o' : 'a'; return fala.evento.falta ? 'Sem tradução' : fala.dividida ? 'Dividida no corte' : fala.nova ? 'Criada' : fala.manual ? 'Revisad' + fim : pendente(fala) ? 'Para conferir' : 'No tempo'; };
 const comVideo = () => !$('comparar').hidden;
 
 const naTela = () => previa.requestVideoFrameCallback && Math.abs(quadro - previa.currentTime) < .1 ? quadro : previa.currentTime; // tempo do quadro visível
+
+// ---------- a legenda em cima do vídeo, com o tamanho, a fonte e o lugar que estão no arquivo ----------
+const regua1 = document.createElement('canvas').getContext('2d'), alturas = new Map();
+function escalaFonte(fn, b, i) { // no .ass o tamanho é a altura da linha; no navegador é a do corpo da letra
+  const jeito = `${i ? 'italic ' : ''}${b ? 700 : 400} 100px "${fn.replace(/["\\@]/g, '')}",Arial,sans-serif`;
+  if (!alturas.has(jeito)) { regua1.font = jeito; const m = regua1.measureText('Ág'); alturas.set(jeito, 100 / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)); }
+  return alturas.get(jeito);
+}
+const temFonte = fn => ['monospace', 'serif'].some(base => { const largura = nome => { regua1.font = `80px ${nome}`; return regua1.measureText('Acerta Tempo 170').width; }; return largura(`"${fn.replace(/["\\@]/g, '')}",${base}`) !== largura(base); });
+let desenhado = '';
+function noTempo(tempo) { // o que está em cima do vídeo agora: falas e letreiros
+  const valem = [];
+  for (const item of todos()) {
+    for (const [i, f] of antes ? [[item.evento.a, item.evento.b]] : pedacos(item)) if (i <= tempo && tempo < f) valem.push({ item, i, f, evento: item.evento });
+  }
+  if (selecionada?.evento.falta && !antes && $('novaFala').value) { // a tradução que está sendo escrita, com a cara da fala vizinha
+    const [i, f] = temposDe(selecionada), m = revisao.findLast(x => x.inicio <= i)?.evento || revisao[0].evento;
+    if (i <= tempo && tempo < f) valem.push({ item: selecionada, i, f, evento: { ...m, cru: (m.lugar || '') + $('novaFala').value } });
+  }
+  return valem;
+}
+function desenharTextos(tempo) {
+  const camada = $('sobreposta'), { largura, altura, esquerda, topo } = areaVideo(), valem = noTempo(tempo);
+  const chave = [largura, altura, antes, selecionada?.indice, ...valem.map(v => v.item.indice + (v.evento.cru ?? v.evento.texto))].join('|');
+  const [tx, ty] = legenda.tela, sx = largura / tx, sy = altura / ty;
+  if (chave !== desenhado) {
+    desenhado = chave; Object.assign(camada.style, { left: esquerda + 'px', top: topo + 'px', width: largura + 'px', height: altura + 'px' });
+    const pilhas = new Map(), px = n => n.toFixed(2) + 'px';
+    camada.replaceChildren();
+    for (const v of valem) {
+      const base = legenda.estilos[v.evento.estilo] || legenda.estilos.default || PADRAO, a = aparencia(v.evento.cru ?? v.evento.texto, base, legenda.estilos), lado = (a.an - 1) % 3, andar = Math.floor((a.an - 1) / 3); // andar 0 embaixo, 2 em cima
+      const caixa = document.createElement('div'), margens = base.margens.map((m, i) => v.evento.margens?.[i] || m); v.a = a; v.caixa = caixa;
+      const jeito = a.quebra ?? legenda.quebra; caixa.className = 'texto' + (jeito === 2 ? '' : jeito === 1 ? ' quebra' : ' quebra igual') + (v.item === selecionada && eLetreiro(v.item) ? ' meu' : '');
+      caixa.style.textAlign = ['left', 'center', 'right'][lado]; const esticar = [];
+      for (const linha of a.linhas) {
+        const div = document.createElement('div'); if (!linha.length) div.style.height = px(base.fs / 2 * sy); // linha vazia vale meia altura
+        for (const r of linha) {
+          const s = document.createElement('span'), corpo = r.fs * r.ey / 100; s.textContent = r.texto; if (r.ex !== r.ey) esticar.push([s, r.ex / r.ey]);
+          s.style.cssText = `font:${r.i ? 'italic ' : ''}${r.b ? 700 : 400} ${px(corpo * sy * escalaFonte(r.fn, r.b, r.i))} "${r.fn.replace(/["\\;@]/g, '')}",Arial,sans-serif;line-height:${px(corpo * sy)};color:${r.cor};` + (r.vao ? `letter-spacing:${px(r.vao * r.ey / 100 * sy)};` : '') +
+            (r.caixa ? `background:${r.borda};box-shadow:0 0 0 ${px(r.bord * sy)} ${r.borda};` : r.bord ? `-webkit-text-stroke:${px(r.bord * 2 * sy)} ${r.borda};` : '') + (r.shad && !r.caixa ? `text-shadow:${px(r.shad * sy)} ${px(r.shad * sy)} 0 ${r.fundo};` : '');
+          div.append(s);
+        }
+        caixa.append(div);
+      }
+      if (a.pos || a.mover) { caixa.style.position = 'absolute'; caixa.style.width = 'max-content'; if (jeito !== 2) caixa.style.maxWidth = px((tx - margens[0] - margens[1]) * sx); caixa.style.transformOrigin = '0 0'; caixa.style.transform = `rotate(${-a.giro}deg) translate(${-50 * lado}%,${-50 * (2 - andar)}%)`; camada.append(caixa); }
+      else { // sem lugar marcado: vale a margem do estilo, e as que coincidem empilham
+        const onde = [a.an, ...margens].join(); let pilha = pilhas.get(onde);
+        if (!pilha) {
+          pilhas.set(onde, pilha = document.createElement('div')); pilha.className = 'bloco'; camada.append(pilha);
+          Object.assign(pilha.style, { left: px(margens[0] * sx), right: px(margens[1] * sx), alignItems: ['flex-start', 'center', 'flex-end'][lado], flexDirection: andar ? 'column' : 'column-reverse', gap: px(base.bord * 2 * sy) });
+          if (andar === 1) { pilha.style.top = '50%'; pilha.style.transform = 'translateY(-50%)'; } else pilha.style[andar ? 'top' : 'bottom'] = px(margens[2] * sy);
+        }
+        pilha.append(caixa);
+      }
+      for (const [s, q] of esticar) { s.style.display = 'inline-block'; s.style.transformOrigin = '0 50%'; s.style.marginRight = px(s.offsetWidth * (q - 1)); s.style.transform = `scaleX(${q})`; }
+    }
+    const postas = []; for (const [onde, pilha] of pilhas) { // estilos com margens diferentes ao mesmo tempo: a segunda desvia da primeira
+      const cima = +onde.split(',')[0] > 6, meia = !cima && +onde.split(',')[0] > 3; if (meia) continue;
+      let r = pilha.getBoundingClientRect(); for (const o of postas) if (o.cima === cima && r.top < o.r.bottom && r.bottom > o.r.top) { const lado = cima ? 'top' : 'bottom'; pilha.style[lado] = px(parseFloat(pilha.style[lado]) + (cima ? o.r.bottom - r.top : r.bottom - o.r.top)); r = pilha.getBoundingClientRect(); }
+      postas.push({ cima, r });
+    }
+    camada.valem = valem;
+  }
+  for (const v of camada.valem) { // o que muda a cada quadro: aparecer, sumir e andar
+    const { a, caixa, i, f } = v, t = (tempo - i) * 1000, [entra = 0, sai = 0] = a.fad || [];
+    caixa.style.opacity = !a.fad || previa.paused ? 1 : Math.max(0, Math.min(1, entra ? t / entra : 1, sai ? ((f - tempo) * 1000) / sai : 1));
+    if (!a.pos && !a.mover) continue;
+    let [x, y] = a.pos || a.mover; if (a.mover) { const [x1, y1, x2, y2, t1 = 0, t2 = 0] = a.mover, p = Math.min(1, Math.max(0, (t - t1) / ((t2 || (f - i) * 1000) - t1))); x = x1 + (x2 - x1) * p; y = y1 + (y2 - y1) * p; }
+    caixa.style.left = x * sx + 'px'; caixa.style.top = y * sy + 'px';
+  }
+}
 function desenharPrevia(tempo = naTela()) {
   if (!comVideo()) return desenharRegua();
-  const falas = rascunho && !antes ? revisao.map(f => { const [inicio, fim] = temposDe(f); return { evento: f.evento, inicio, fim }; }) : [...revisao]; // mostra o ajuste antes de salvar
-  if (selecionada?.evento.falta && !antes) { const [inicio, fim] = temposDe(selecionada); falas.push({ evento: { texto: $('novaFala').value }, inicio, fim }); }
-  const placa = $('placaPrevia');
-  const atual = selecionada?.evento.placa ? selecionada : null;
-  const visivel = atual && (antes ? [atual.evento.a, atual.evento.b] : temposDe(atual));
-  placa.hidden = !visivel || tempo < visivel[0] || tempo >= visivel[1];
-  if (!placa.hidden) {
-    const pos = atual.evento.pos || { x: .5, y: .15 };
-    placa.textContent = atual.evento.texto;
-    const { largura, altura } = areaVideo();
-    const coordenada = (centro, tamanho, texto, fracao) =>
-      Math.max(texto / 2, Math.min(centro - texto / 2, centro / 2 + (fracao - .5) * tamanho)) + 'px';
-    placa.style.left = coordenada(previa.clientWidth, largura, placa.offsetWidth, pos.x);
-    placa.style.top = coordenada(previa.clientHeight, altura, placa.offsetHeight, pos.y);
-  }
-  const texto = textoNoTempo(falas, tempo, antes);
-  if ($('sobreposta').textContent !== texto) $('sobreposta').textContent = texto;
+  desenharTextos(tempo);
   $('relogio').textContent = horario(tempo);
   $('progresso').value = tempo;
   desenharRegua(tempo);
@@ -1008,15 +1230,23 @@ function desenharPrevia(tempo = naTela()) {
   }
 }
 
-// ---------- régua: o chinês numa linha, a legenda embaixo ----------
-const regua = $('regua'), GOTEIRA = 74, POR_SEGUNDO = 62, cor = nome => getComputedStyle(document.documentElement).getPropertyValue('--' + nome);
-const CORES = Object.fromEntries(['amarelo', 'chines', 'conferir', 'revisada', 'linha', 'fraco', 'texto', 'tinta', 'painel'].map(n => [n, cor(n)]));
-let centro = 0, arrasto = null;
-const tempoEm = x => centro + (x - GOTEIRA - (regua.clientWidth - GOTEIRA) / 2) / POR_SEGUNDO;
-const lugarDe = t => GOTEIRA + (regua.clientWidth - GOTEIRA) / 2 + (t - centro) * POR_SEGUNDO;
+// ---------- linha do tempo: chinês, falas e letreiros, cada um na sua pista ----------
+const regua = $('regua'), cor = nome => getComputedStyle(document.documentElement).getPropertyValue('--' + nome);
+const CORES = Object.fromEntries(['fala', 'letreiro', 'chines', 'alerta', 'linha', 'fraco', 'texto', 'tinta', 'painel', 'fundo'].map(n => [n, cor(n)]));
+const FONTE = 'Bahnschrift,"DIN Condensed","Segoe UI",sans-serif', PISTAS = { chines: [24, 20], falas: [52, 28] };
+let centro = 0, arrasto = null, goteira = 82, porSegundo = 62, andares = new Map(), altura = 0;
+const tempoEm = x => centro + (x - goteira - (regua.clientWidth - goteira) / 2) / porSegundo;
+const lugarDe = t => goteira + (regua.clientWidth - goteira) / 2 + (t - centro) * porSegundo;
+const lugarDoItem = item => eLetreiro(item) ? [92 + (andares.get(item) || 0) * 27, 22] : PISTAS.falas; // topo e altura do bloco
 function temposDe(fala) { // a selecionada mostra o que está nos campos, mesmo antes de confirmar
   if (fala === selecionada && rascunho) try { return [lerHorario($('entrada').value), lerHorario($('saida').value)]; } catch { /* campo pela metade */ }
   return [fala.inicio, fala.fim];
+}
+const pedacos = item => item.dividida ? item.partes : [temposDe(item)]; // a dividida no corte aparece em dois lugares
+function arrumarPistas() { // letreiros que aparecem juntos ficam um embaixo do outro
+  const fins = []; andares = new Map();
+  for (const l of [...letreiros].sort((a, b) => a.inicio - b.inicio)) { let k = fins.findIndex(f => f <= l.inicio); if (k < 0) k = fins.length < 3 ? fins.length : fins.indexOf(Math.min(...fins)); fins[k] = l.fim; andares.set(l, k); }
+  altura = letreiros.length ? 92 + fins.length * 27 + 5 : 92; regua.style.height = altura + 'px';
 }
 function telaDe(lona) { // ajusta à nitidez do monitor
   const p = devicePixelRatio || 1, w = lona.clientWidth, h = lona.clientHeight, c = lona.getContext('2d');
@@ -1025,84 +1255,101 @@ function telaDe(lona) { // ajusta à nitidez do monitor
 }
 function desenharRegua(tempo = comVideo() ? naTela() : selecionada ? (selecionada.inicio + selecionada.fim) / 2 : 0) {
   if ($('resultado').hidden || !regua.clientWidth) return;
-  if (!arrasto) centro = tempo;
-  const { c, w, h } = telaDe(regua), de = tempoEm(GOTEIRA), ate = tempoEm(w), fonte = 'Bahnschrift,"Segoe UI",sans-serif';
-  c.textBaseline = 'middle'; c.font = '12px ' + fonte; c.fillStyle = CORES.fraco;
-  c.fillText(selecionada?.evento.placa ? 'Placa' : modoVideo() ? 'Chinês' : 'Certa', 10, 36); c.fillText('Antes', 10, 60); c.fillText('Agora', 10, 87);
-  c.save(); c.beginPath(); c.rect(GOTEIRA, 0, w - GOTEIRA, h); c.clip();
-  for (let s = Math.max(0, Math.floor(de)); s <= ate; s++) {
-    const x = Math.round(lugarDe(s)) + .5; c.strokeStyle = CORES.linha; c.beginPath(); c.moveTo(x, s % 5 ? 13 : 4); c.lineTo(x, 18); c.stroke();
-    if (s % 5 === 0) { c.fillStyle = CORES.fraco; c.fillText(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, x + 5, 9); }
+  const { c, w, h } = telaDe(regua); goteira = w < 560 ? 62 : 82;
+  if (!arrasto) { centro = tempo; porSegundo = selecionada ? Math.min(62, (w - goteira) * .45 / Math.max(.1, selecionada.fim - selecionada.inicio)) : 62; } // letreiro comprido cabe inteiro
+  const de = tempoEm(goteira), ate = tempoEm(w), passo = [1, 5, 10, 30, 60, 300].find(p => p * porSegundo >= 40) || 600;
+  c.textBaseline = 'middle'; c.font = `600 13px ${FONTE}`;
+  const placa = eLetreiro(selecionada);
+  for (const [nome, y, alto, tinta, minha] of [[modoVideo() ? 'Chinês' : 'Guia', ...PISTAS.chines, CORES.chines, false], ['Falas', ...PISTAS.falas, CORES.fala, !placa], ...letreiros.length ? [['Letreiros', 92, altura - 102, CORES.letreiro, placa]] : []]) {
+    c.fillStyle = '#ffffff0a'; c.fillRect(goteira, y - 1, w - goteira, alto + 2);
+    c.fillStyle = tinta; c.globalAlpha = minha || y < 30 ? 1 : .7; if (minha) c.fillRect(0, y, 4, alto); c.fillText(nome, 11, y + alto / 2 + 1, goteira - 16); c.globalAlpha = 1;
   }
-  const bloco = (a, b, y, alto, tinta) => { const x = lugarDe(a); c.fillStyle = tinta; c.beginPath(); c.roundRect(x, y, Math.max(2, lugarDe(b) - x - 1), alto, 3); c.fill(); return x; };
-  for (const [a, b] of selecionada?.evento.placa ? [] : trechos) if (b > de && a < ate) bloco(a, b, 26, 20, CORES.chines);
-  for (const fala of [...itensNaRegua().filter(f => f !== selecionada), ...selecionada ? [selecionada] : []]) { // a selecionada por cima
-    const { a, b } = fala.evento, [i, f] = temposDe(fala), minha = fala === selecionada;
-    if (b > a && b > de && a < ate) { c.globalAlpha = minha ? .8 : .35; bloco(a, b, 55, 9, CORES.fraco); c.globalAlpha = 1; }
+  c.save(); c.beginPath(); c.rect(goteira, 0, w - goteira, h); c.clip();
+  for (let s = Math.max(0, Math.floor(de / passo) * passo); s <= ate; s += passo) {
+    const x = Math.round(lugarDe(s)) + .5, cheio = s % (passo * 5) === 0; c.strokeStyle = CORES.linha; c.beginPath(); c.moveTo(x, cheio ? 4 : 12); c.lineTo(x, 18); c.stroke();
+    if (cheio) { c.fillStyle = CORES.fraco; c.font = `12px ${FONTE}`; c.fillText(minuto(s), x + 5, 9); }
+  }
+  const bloco = (a, b, y, alto, tinta, canto = 4) => { const x = lugarDe(a), l = Math.max(3, lugarDe(b) - x - 1); c.fillStyle = tinta; c.beginPath(); c.roundRect(x, y, l, alto, canto); c.fill(); return [x, l]; };
+  for (const [a, b] of trechos) if (b > de && a < ate) bloco(a, b, ...PISTAS.chines, CORES.chines);
+  for (const item of [...todos().filter(f => f !== selecionada), ...selecionada ? [selecionada] : []]) { // a selecionada por cima
+    const { a, b, falta } = item.evento, [i, f] = temposDe(item), minha = item === selecionada, [y, alto] = lugarDoItem(item), tinta = eLetreiro(item) ? CORES.letreiro : CORES.fala;
+    if (b > a && b > de && a < ate) { c.globalAlpha = minha ? .9 : .35; bloco(a, b, y + alto + 2, 3, tinta, 1); c.globalAlpha = 1; } // onde estava antes
+    if (item.dividida) bloco(...item.partes[1], y, alto, tinta);
     if (f <= de || i >= ate) continue;
-    const x = bloco(i, f, 72, 30, fala.manual ? CORES.revisada : pendente(fala) || fala.evento.falta ? CORES.conferir : CORES.amarelo), largo = lugarDe(f) - x;
-    c.save(); c.beginPath(); c.rect(x, 72, largo - 6, 30); c.clip(); c.fillStyle = CORES.tinta; c.font = '14px ' + fonte; c.fillText(fala.evento.texto.replace(/\n/g, ' '), Math.max(x + 9, GOTEIRA + 6), 88); c.restore();
+    const [x, l] = bloco(i, f, y, alto, falta ? CORES.painel : tinta), duvida = pendente(item) || falta, sinal = duvida ? falta ? '+' : '?' : item.manual ? '✓' : '';
+    c.save(); c.beginPath(); c.roundRect(x, y, l, alto, 4); c.clip(); let texto = Math.max(x + 8, goteira + 6);
+    if (sinal) { const q = Math.max(x, goteira), largo = l < 34 ? 5 : 20; if (duvida) { c.fillStyle = CORES.alerta; c.fillRect(q, y, largo, alto); } if (largo > 5) { c.fillStyle = CORES.tinta; c.font = `700 14px ${FONTE}`; c.textAlign = 'center'; c.fillText(sinal, q + 10, y + alto / 2 + 1); c.textAlign = 'left'; texto = q + 26; } }
+    c.fillStyle = falta ? CORES.texto : CORES.tinta; c.font = `${eLetreiro(item) ? 600 : 400} 14px ${FONTE}`; c.fillText(item.evento.texto.replace(/\n/g, ' '), texto, y + alto / 2 + 1); c.restore();
     if (minha) { // contorno e pontas de arrastar
-      c.strokeStyle = CORES.texto; c.lineWidth = 2; c.beginPath(); c.roundRect(x - 1, 71, largo + 1, 32, 4); c.stroke(); c.lineWidth = 1;
-      c.globalAlpha = .5; c.setLineDash([3, 3]); for (const t of [i, f]) { const q = Math.round(lugarDe(t)) - .5; c.beginPath(); c.moveTo(q, 22); c.lineTo(q, 71); c.stroke(); } c.setLineDash([]); c.globalAlpha = 1;
+      c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.roundRect(x - 1, y - 1, l + 2, alto + 2, 5); c.stroke(); c.fillStyle = '#fff'; for (const q of [x - 3, x + l - 2]) { c.beginPath(); c.roundRect(q, y + 3, 5, alto - 6, 2); c.fill(); }
+      if (!placa) { c.lineWidth = 1; c.globalAlpha = .45; c.setLineDash([3, 3]); for (const t of [i, f]) { const q = Math.round(lugarDe(t)) - .5; c.beginPath(); c.moveTo(q, 22); c.lineTo(q, y); c.stroke(); } c.setLineDash([]); c.globalAlpha = 1; }
     }
   }
-  if (comVideo()) { const x = lugarDe(tempo); c.fillStyle = '#fff'; c.fillRect(x - 1, 0, 2, h); }
+  if (comVideo()) { const x = lugarDe(tempo); c.fillStyle = '#fff'; c.fillRect(x - 1, 0, 2, h); c.beginPath(); c.moveTo(x - 6, 0); c.lineTo(x + 6, 0); c.lineTo(x, 7); c.fill(); }
   c.restore();
+  const [i, f] = selecionada ? temposDe(selecionada) : [0, 0], lado = !selecionada || arrasto ? '' : f <= de ? 'antes' : i >= ate ? 'depois' : ''; // o vídeo andou e o item saiu da tela
+  $('irAoItem').hidden = !lado;
+  if (lado) { $('irAoItem').className = lado + (placa ? ' letreiro' : ''); $('irAoItem').textContent = `${lado === 'antes' ? '‹ ' : ''}Voltar ${placa ? 'ao letreiro' : 'à fala'} em ${minuto(i)}${lado === 'depois' ? ' ›' : ''}`; }
 }
-function desenharMapa() { // o episódio inteiro, atrás da barra do vídeo: as que faltam conferir ficam mais altas
+$('irAoItem').onclick = () => verTrecho(false);
+function desenharMapa() { // o episódio inteiro, atrás da barra do vídeo: falas em cima, letreiros embaixo
   if (!comVideo() || !previa.duration) return;
-  const { c, w, h } = telaDe($('mapa')), x = t => 2 + t / previa.duration * (w - 4);
-  for (const alto of [false, true]) for (const fala of todos()) if ((filtro !== 'faltas' && pendente(fala)) === alto) {
-    c.fillStyle = alto ? CORES.conferir : fala.manual ? CORES.revisada : CORES.amarelo; c.globalAlpha = alto ? 1 : .55;
-    c.fillRect(x(fala.inicio), alto ? 3 : 10, Math.max(alto ? 3 : 1, x(fala.fim) - x(fala.inicio)), alto ? h - 6 : h - 20);
-  }
-  if (filtro === 'faltas') { c.fillStyle = CORES.chines; c.globalAlpha = 1; for (const f of faltas) for (const [a, b] of f.trechos) c.fillRect(x(a), 3, Math.max(2, x(b) - x(a)), h - 6); }
+  const { c, w, h } = telaDe($('mapa')), x = t => 2 + t / previa.duration * (w - 4), risco = (a, b, y, alto, tinta, forca) => { c.fillStyle = tinta; c.globalAlpha = forca; c.fillRect(x(a), y, Math.max(forca === 1 ? 3 : 1, x(b) - x(a) - .5), alto); };
+  const f = letreiros.length ? h * .58 : h - 8;
+  for (const alto of [false, true]) for (const item of todos()) if (pendente(item) === alto) for (const [a, b] of pedacos(item)) risco(a, b, eLetreiro(item) ? f + 7 : 4, eLetreiro(item) ? h - f - 11 : f, alto ? CORES.alerta : eLetreiro(item) ? CORES.letreiro : CORES.fala, alto ? 1 : .7);
+  if (filtro === 'faltas') for (const item of faltas) for (const [a, b] of item.trechos) risco(a, b, 4, f, CORES.chines, 1);
 }
 function pontaEm(x) {
   if (!selecionada) return null;
-  const [de, ate] = temposDe(selecionada).map(t => Math.abs(lugarDe(t) - x)); return Math.min(de, ate) > 9 ? null : de < ate ? 'entrada' : 'saida';
+  const [de, ate] = temposDe(selecionada).map(t => Math.abs(lugarDe(t) - x)); return Math.min(de, ate) > 10 ? null : de < ate ? 'entrada' : 'saida';
 }
+const naPista = (y, item) => { const [topo, alto] = lugarDoItem(item); return y >= topo - 3 && y <= topo + alto + 3; };
 regua.onpointerdown = e => {
-  if (e.offsetX < GOTEIRA) return;
-  const campo = e.offsetY > 60 && pontaEm(e.offsetX), t = tempoEm(e.offsetX);
+  if (e.offsetX < goteira) return;
+  const campo = selecionada && naPista(e.offsetY, selecionada) && pontaEm(e.offsetX), t = tempoEm(e.offsetX), [y, alto] = PISTAS.chines;
   if (campo) { previa.pause(); arrasto = campo; regua.setPointerCapture(e.pointerId); return; }
-  const z = selecionada && !selecionada.evento.placa && e.offsetY > 22 && e.offsetY < 50 && trechos.find(z => z[0] <= t && t < z[1]);
+  const z = selecionada && !eLetreiro(selecionada) && e.offsetY >= y - 3 && e.offsetY <= y + alto + 3 && trechos.find(z => z[0] <= t && t < z[1]);
   if (z) { // clicar no bloco certo encaixa a fala nele
-    previa.pause(); $('entrada').value = horario(z[0]); $('saida').value = horario(z[1]); marcarRascunho(true); return desenharPrevia();
+    return encaixarEm(z);
   }
-  const fala = e.offsetY > 68 && itensNaRegua().find(f => f.inicio <= t && t < f.fim);
-  if (fala && fala !== selecionada) selecionarFala(fala); else if (comVideo()) { limiteTrecho = null; previa.currentTime = Math.min(Math.max(0, t), previa.duration); }
+  const item = todos().findLast(f => pedacos(f).some(([a, b]) => a <= t && t < b) && naPista(e.offsetY, f)); // o último é o que ficou desenhado por cima
+  if (item && item !== selecionada) abrirItem(item); else if (comVideo()) { limiteTrecho = null; previa.currentTime = Math.min(Math.max(0, t), previa.duration); }
 };
 regua.onpointermove = e => {
-  if (!arrasto) { regua.style.cursor = e.offsetY > 60 && pontaEm(e.offsetX) ? 'ew-resize' : 'pointer'; return; }
-  let t = Math.max(0, tempoEm(e.offsetX)), perto = 8 / POR_SEGUNDO; // gruda na borda do chinês
-  for (const z of selecionada?.evento.placa ? [] : trechos) { const borda = z[arrasto === 'entrada' ? 0 : 1], d = Math.abs(borda - tempoEm(e.offsetX)); if (d < perto) { perto = d; t = borda; } }
+  if (!arrasto) { regua.style.cursor = selecionada && naPista(e.offsetY, selecionada) && pontaEm(e.offsetX) ? 'ew-resize' : 'pointer'; return; }
+  let t = Math.max(0, tempoEm(e.offsetX)), perto = 8 / porSegundo; // gruda na borda do chinês
+  for (const z of eLetreiro(selecionada) ? [] : trechos) { const borda = z[arrasto === 'entrada' ? 0 : 1], d = Math.abs(borda - tempoEm(e.offsetX)); if (d < perto) { perto = d; t = borda; } }
   $(arrasto).value = horario(t); marcarRascunho(true); desenharPrevia();
 };
-regua.onpointerup = regua.onpointercancel = () => { arrasto = null; };
+regua.onpointerup = regua.onpointercancel = () => { arrasto = null; desenharRegua(); };
 new ResizeObserver(() => { desenharRegua(); desenharMapa(); }).observe(regua);
+new ResizeObserver(() => { if (comVideo()) desenharPrevia(); mostrarZona(); }).observe($('visor'));
 
 function acompanharQuadro(agora, dados) {
   if (dados) { quadro = dados.mediaTime; desenharPrevia(quadro); }
   quadroPendente = previa.requestVideoFrameCallback?.(acompanharQuadro);
 }
-previa.onplay = () => { $('reproduzir').textContent = 'Pausar'; };
+function rotular(botao, texto, atalho = '') { $(botao).setAttribute('aria-label', texto); $(botao).title = texto + atalho; }
+previa.onplay = () => { $('reproduzir').classList.add('tocando'); rotular('reproduzir', 'Pausar', ' (espaço)'); };
 previa.onpause = () => {
-  $('reproduzir').textContent = 'Reproduzir';
+  $('reproduzir').classList.remove('tocando'); rotular('reproduzir', 'Reproduzir', ' (espaço)');
   limiteTrecho = null;
   desenharPrevia();
 };
 previa.onseeked = () => desenharPrevia();
-previa.ontimeupdate = () => { if (!previa.requestVideoFrameCallback) desenharPrevia(); };
+previa.ontimeupdate = () => { if (!previa.requestVideoFrameCallback || limiteTrecho !== null && previa.currentTime >= limiteTrecho) desenharPrevia(previa.currentTime); }; // com o PC engasgado o aviso de quadro atrasa e passaria do ponto
 $('progresso').oninput = () => {
   limiteTrecho = null;
   previa.currentTime = Number($('progresso').value);
   desenharPrevia();
 };
+$('progresso').onkeydown = e => { // um quadro por toque; com Shift, um segundo
+  const lado = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!lado) return;
+  e.preventDefault(); e.stopPropagation(); limiteTrecho = null; previa.pause(); previa.currentTime = Math.min(previa.duration, Math.max(0, naTela() + lado * (e.shiftKey ? 1 : quadroMedio) + .002));
+};
 $('som').onclick = () => {
   previa.muted = !previa.muted;
-  $('som').textContent = previa.muted ? 'Ativar áudio' : 'Silenciar';
+  $('som').classList.toggle('com-som', !previa.muted); rotular('som', previa.muted ? 'Ativar áudio' : 'Silenciar');
 };
 function reproduzirPrevia() {
   $('erroPrevia').textContent = '';
@@ -1120,32 +1367,35 @@ function alternarPrevia(original) {
 }
 $('antes').onclick = () => alternarPrevia(true);
 $('depois').onclick = () => alternarPrevia(false);
-function verTrecho(reproduzir) {
+function verTrecho(reproduzir, ponta) { // ponta: letreiro costuma durar muito, então dá para ver só a entrada ou a saída
   if (!selecionada) return;
   if (!comVideo()) return desenharRegua();
   const [inicio, fim] = antes && selecionada.evento.b > 0 ? [selecionada.evento.a, selecionada.evento.b] : temposDe(selecionada); // a criada não tem antes
   limiteTrecho = null;
+  if (inicio >= previa.duration) { previa.pause(); if (reproduzir) avisar('Esse horário fica depois do fim do vídeo.'); return desenharPrevia(); }
   if (reproduzir) {
-    previa.currentTime = Math.max(0, inicio - .6);
-    limiteTrecho = fim + .6;
+    previa.currentTime = Math.max(0, (ponta === 'saida' ? fim : inicio) - (ponta ? 1 : .6));
+    limiteTrecho = (ponta === 'entrada' ? inicio : fim) + (ponta ? 1 : .6);
     reproduzirPrevia();
   } else {
     previa.pause();
-    previa.currentTime = Math.min(inicio + .1, (inicio + fim) / 2);
+    previa.currentTime = Math.min(inicio + .15, (inicio + fim) / 2);
   }
 }
-$('repetir').onclick = () => verTrecho(true);
-let medindo = false, recorte = null, quadroMedio = .04;
-const zona = $('zonaPlaca'), medir = $('medirPlaca');
+$('repetir').onclick = () => verTrecho(true); $('verEntrada').onclick = () => verTrecho(true, 'entrada'); $('verSaida').onclick = () => verTrecho(true, 'saida');
+
+// ---------- medir o tempo de um letreiro pela imagem ----------
+let marcando = false, medindo = false, medida = 0, recorte = null, quadroMedio = .04;
+const zona = $('zonaPlaca');
 
 function areaVideo() {
-  const escala = Math.min(previa.clientWidth / previa.videoWidth, previa.clientHeight / previa.videoHeight);
+  const escala = Math.min(previa.clientWidth / previa.videoWidth, previa.clientHeight / previa.videoHeight) || 0;
   const largura = previa.videoWidth * escala, altura = previa.videoHeight * escala;
   return { largura, altura, esquerda: (previa.clientWidth - largura) / 2, topo: (previa.clientHeight - altura) / 2 };
 }
 
 function mostrarZona() {
-  zona.hidden = !recorte || !selecionada?.evento.placa || !comVideo();
+  zona.hidden = !recorte || !marcando;
   if (zona.hidden) return;
   const area = areaVideo();
   zona.style.left = area.esquerda + recorte.x * area.largura + 'px';
@@ -1153,22 +1403,27 @@ function mostrarZona() {
   zona.style.width = recorte.largura * area.largura + 'px';
   zona.style.height = recorte.altura * area.altura + 'px';
 }
-
-function ferramentasPlaca() {
-  $('painelPlaca').hidden = !selecionada?.evento.placa || !comVideo();
-  $('visor').classList.toggle('marcando', !$('painelPlaca').hidden);
-  mostrarZona();
+const pedirCaixa = 'Arraste uma caixa justa no letreiro chinês. É só para medir o tempo, nada muda de lugar.';
+function marcar(ligado, texto = pedirCaixa) { // só enquanto está ligado o arrasto no vídeo faz alguma coisa
+  marcando = ligado; medida++; medindo = false; if (!ligado) recorte = null; // a medida que estava rodando não vale mais
+  $('visor').classList.toggle('marcando', ligado); $('instrucao').hidden = !ligado; $('textoInstrucao').textContent = texto; mostrarZona();
 }
+$('medirPlaca').onclick = () => {
+  if (rascunho) return avisar('Salve ou desfaça este ajuste primeiro.');
+  previa.pause(); const [i, f] = temposDe(selecionada), t = naTela(); if (t < i + .8 || t > f - .8) previa.currentTime = (i + f) / 2; // no começo e no fim ele ainda está aparecendo ou sumindo
+  marcar(true); $('visor').scrollIntoView({ block: 'nearest' });
+};
+$('cancelarMedida').onclick = () => marcar(false);
 
 $('visor').onpointerdown = evento => {
-  if ($('painelPlaca').hidden || medindo || evento.button !== 0) return;
+  if (!marcando || medindo || evento.button !== 0 || $('instrucao').contains(evento.target)) return;
   const visor = $('visor'), area = areaVideo(), caixa = previa.getBoundingClientRect();
   const limitar = valor => Math.min(1, Math.max(0, valor));
   const ponto = movimento => ({
     x: limitar((movimento.clientX - caixa.left - area.esquerda) / area.largura),
     y: limitar((movimento.clientY - caixa.top - area.topo) / area.altura)
   });
-  const inicio = ponto(evento);
+  const inicio = ponto(evento); recorte = null; mostrarZona();
   previa.pause();
   visor.setPointerCapture(evento.pointerId);
   visor.onpointermove = movimento => {
@@ -1180,11 +1435,9 @@ $('visor').onpointerdown = evento => {
   visor.onlostpointercapture = () => {
     visor.onpointermove = null;
     if (recorte && (recorte.largura * area.largura < 8 || recorte.altura * area.altura < 8)) recorte = null;
-    mostrarZona();
+    mostrarZona(); if (recorte) medirLetreiro();
   };
 };
-window.addEventListener('resize', mostrarZona);
-$('limparZona').onclick = () => { recorte = null; mostrarZona(); };
 
 async function medirContraste(inicio, fim, zona, origem, duracao, intervalo) {
   const leitor = document.createElement('video');
@@ -1262,77 +1515,86 @@ async function medirContraste(inicio, fim, zona, origem, duracao, intervalo) {
   }
 }
 
-medir.onclick = async () => {
-  if (!recorte) {
-    $('estadoPlaca').textContent = 'Arraste na imagem para marcar só as letras chinesas.';
-    return;
-  }
-  previa.pause();
+async function medirLetreiro() {
   const alvo = selecionada, fonte = previa.src;
-  medindo = medir.disabled = true;
-  $('estadoPlaca').textContent = 'Medindo o contraste das letras…';
-  const campos = [$('entrada').value, $('saida').value];
+  const minha = ++medida; medindo = true; $('textoInstrucao').textContent = 'Medindo quando ele entra e sai…';
+  const campos = [$('entrada').value, $('saida').value], trocou = () => minha !== medida || !marcando || alvo !== selecionada || fonte !== previa.src || campos[0] !== $('entrada').value || campos[1] !== $('saida').value;
   try {
     const tempos = await medirContraste(...campos.map(lerHorario), recorte, fonte, previa.duration, quadroMedio);
-    if (alvo !== selecionada || fonte !== previa.src || campos[0] !== $('entrada').value || campos[1] !== $('saida').value) return;
-    if (!tempos) {
-      $('estadoPlaca').textContent = 'Sem contraste estável. Tente uma área menor ou marque os tempos manualmente.';
-      return;
-    }
+    if (trocou()) { if (minha === medida) marcar(false); return; }
+    if (!tempos) return marcar(true, 'Não consegui medir aí. Tente uma caixa mais justa, ou cancele e use Marcar.');
     $('entrada').value = horario(Math.round(tempos[0] * 100) / 100);
     $('saida').value = horario(Math.round(tempos[1] * 100) / 100);
-    marcarRascunho(true);
+    const mudanca = tempos.map((t, i) => { const d = Math.round((t - lerHorario(campos[i])) * 100) / 100; return d ? `${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(2).replace('.', ',')} s` : 'igual'; });
+    marcar(false); marcarRascunho(mudou());
     alternarPrevia(false);
-    $('estadoPlaca').textContent = 'Sugestão visual. Confira o trecho antes de salvar ou desfaça.';
-    verTrecho(false);
+    verTrecho(false); avisar(`Medi pela imagem. Início: ${mudanca[0]}. Fim: ${mudanca[1]}. Pode errar um pouco, então olhe Ver entrada e Ver saída antes de salvar.`);
   } catch (erro) {
-    if (alvo === selecionada) $('estadoPlaca').textContent = erro.message;
+    if (!trocou()) marcar(true, erro.message);
   } finally {
-    medindo = medir.disabled = false;
+    if (minha === medida) medindo = false;
   }
-};
-
-function visibilidadePrevia(visivel) {
-  for (const id of ['comparar', 'marcarInicio', 'marcarFim', 'repetir', 'versoes']) $(id).hidden = !visivel;
-  ferramentasPlaca();
 }
+
+function botoesDoItem() {
+  const visivel = comVideo(), placa = eLetreiro(selecionada);
+  $('repetir').hidden = !visivel || placa; for (const id of ['verEntrada', 'verSaida', 'medirPlaca']) $(id).hidden = !visivel || !placa;
+}
+function visibilidadePrevia(visivel) {
+  for (const id of ['comparar', 'marcarInicio', 'marcarFim', 'versoes']) $(id).hidden = !visivel;
+  botoesDoItem(); if (!visivel) marcar(false);
+}
+function abrirPrevia(url) { $('abrindo').hidden = false; previa.src = url; } // com a aba escondida o navegador só abre quando ela volta para a frente
 function limparPrevia() {
+  $('abrindo').hidden = true;
   previa.pause();
   visibilidadePrevia(false);
   if (previa.src && previa.src !== video.src) URL.revokeObjectURL(previa.src);
   previa.removeAttribute('src');
   previa.load();
-  $('erroPrevia').textContent = $('sobreposta').textContent = '';
+  $('erroPrevia').textContent = ''; $('sobreposta').replaceChildren(); desenhado = '';
 }
 previa.onloadedmetadata = () => {
+  $('abrindo').hidden = true;
   $('progresso').max = previa.duration;
   if (quadroPendente) previa.cancelVideoFrameCallback(quadroPendente);
   acompanharQuadro();
-  $('reproduzir').textContent = 'Reproduzir';
   visibilidadePrevia(true);
   desenharMapa();
   verTrecho(false);
 };
 previa.onerror = () => {
   if (!previa.hasAttribute('src')) return;
+  $('abrindo').hidden = true;
   visibilidadePrevia(false);
   $('escolherPrevia').hidden = modoVideo();
-  $('erroPrevia').textContent = 'Não consegui abrir o vídeo aqui. Você ainda pode ajustar os tempos pela régua.';
+  $('erroPrevia').textContent = 'Não consegui abrir o vídeo aqui. Você ainda pode ajustar os tempos pela linha do tempo.';
 };
 $('arquivoPrevia').onchange = () => {
   limparPrevia();
   const arquivo = $('arquivoPrevia').files[0];
-  if (arquivo) previa.src = URL.createObjectURL(arquivo);
+  if (arquivo) abrirPrevia(URL.createObjectURL(arquivo));
 };
 
+function blocoLivre() { // o bloco mais perto que ainda não é de nenhuma fala certa
+  if (!combina || eLetreiro(selecionada) || selecionada.evento.falta || !pendente(selecionada)) return;
+  const [i] = temposDe(selecionada), certas = revisao.filter(f => f !== selecionada && !pendente(f)), sobra = ([a, b]) => !certas.some(f => Math.min(b, f.fim) - Math.max(a, f.inicio) > .5 * (b - a));
+  return trechos.filter(z => Math.abs(z[0] - i) < 3 && Math.abs(z[0] - i) > .02 && sobra(z)).sort((x, y) => Math.abs(x[0] - i) - Math.abs(y[0] - i))[0];
+}
+function encaixarEm([inicio, fim]) { previa.pause(); $('entrada').value = horario(inicio); $('saida').value = horario(fim); marcarRascunho(mudou()); desenharPrevia(); }
+$('encaixar').onclick = () => { encaixarEm(blocoLivre()); verTrecho(false); };
+const mudou = () => $('entrada').value !== horario(selecionada.inicio) || $('saida').value !== horario(selecionada.fim) || !!selecionada.evento.falta && !!$('novaFala').value.trim(); // apagou o que escreveu: não sobra ajuste
 function marcarRascunho(alterado) {
   rascunho = alterado;
-  $('baixar').disabled = alterado;
   const falta = !!selecionada.evento.falta;
   $('restaurar').hidden = !alterado && !selecionada.manual;
   $('restaurar').textContent = selecionada.nova && !alterado ? 'Apagar fala' : 'Desfazer';
   $('confirmar').textContent = falta ? 'Criar fala' : alterado ? 'Salvar ajuste' : 'Está certo';
   $('confirmar').hidden = !falta && !alterado && !pendente(selecionada);
+  $('ignorar').hidden = !falta || alterado;
+  $('encaixar').hidden = !blocoLivre(); $('encaixar').textContent = modoVideo() ? 'Encaixar no chinês' : 'Encaixar na guia';
+  const { outra } = selecionada; $('outroAtraso').hidden = !outra || !comVideo();
+  if (outra) { const nela = $('entrada').value === horario(outra.inicio); $('outroAtraso').textContent = nela ? `Voltar para ${minuto(selecionada.automatico.inicio)}` : `Testar em ${minuto(outra.inicio)}`; }
   $('opcoesCorte').hidden = !selecionada.partes || alterado;
   if (selecionada.partes) {
     const [primeira, segunda] = selecionada.partes;
@@ -1344,73 +1606,103 @@ function marcarRascunho(alterado) {
   $('avisoEdicao').textContent = '';
 }
 function avisar(texto) { $('avisoEdicao').textContent = texto; $('avisoEdicao').scrollIntoView({ block: 'nearest' }); }
+function motivoDe(item) {
+  if (item.evento.falta) return item.dica;
+  if (comVideo() && item.inicio >= previa.duration) return 'Cai depois do fim do vídeo.';
+  if (!eLetreiro(item)) return !pendente(item) ? '' : item.motivo + (combina && !item.partes ? ` Se não bater, clique no bloco ${modoVideo() ? 'do chinês certo' : 'certo da guia'} na linha do tempo.` : '');
+  const visual = aparencia(item.evento.cru ?? '', legenda.estilos[item.evento.estilo] || PADRAO, legenda.estilos), usadas = visual.linhas.flat().filter(r => r.texto.trim()).map(r => r.fn), falta = usadas.find(fn => !temFonte(fn));
+  return (pendente(item) ? item.outra ? `Ele fica perto de um corte: pelas falas de ${item.outra.qual === 'antes' ? 'depois' : 'antes'} entra em ${minuto(item.automatico.inicio)}, pelas de ${item.outra.qual} entraria em ${minuto(item.outra.inicio)}. Veja na cena qual é.` : item.motivo.replace('Confira na imagem.', 'Veja se ele entra e sai junto com o letreiro chinês da cena.') : '') + (visual.parcial ? ' Parte do efeito dele não aparece nesta prévia, mas continua no arquivo.' : '') + (falta ? ` A fonte dele (${falta}) não está neste PC, por isso aparece em Arial.` : '');
+}
 function selecionarFala(fala, buscar = true) {
   if (rascunho) return avisar('Salve ou desfaça este ajuste primeiro.');
-  if (selecionada !== fala) recorte = null;
-  selecionada = fala;
-  $('estadoPlaca').textContent = 'Arraste sobre o chinês na imagem e clique em Medir placa.';
-  ferramentasPlaca();
+  if (marcando && selecionada !== fala) marcar(false);
+  repetida = null;
+  selecionada = fala; const placa = eLetreiro(fala);
   const lista = $('listaFalas'), botao = $('fala-' + fala.indice);
-  lista.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  const velho = lista.querySelector('[aria-current]'); if (velho) { velho.removeAttribute('aria-current'); velho.tabIndex = -1; }
   if (botao) {
+    botao.tabIndex = 0;
     botao.setAttribute('aria-current', 'true');
     const topo = botao.offsetTop - lista.offsetTop;
     if (topo < lista.scrollTop || topo + botao.offsetHeight > lista.scrollTop + lista.clientHeight) lista.scrollTop = topo - lista.clientHeight / 3;
   }
-  $('numeroFala').textContent = fala.evento.falta ? '' : fala.evento.placa ? `Letreiro ${fala.numero} de ${letreiros.length}` : `Fala ${revisao.indexOf(fala) + 1} de ${revisao.length}`;
-  $('novaFala').hidden = !fala.evento.falta; $('novaFala').value = ''; document.querySelector('main').classList.toggle('criando', !!fala.evento.falta);
-  $('confianca').textContent = statusFala(fala);
-  $('confianca').className = corFala(fala);
+  $('editor').classList.toggle('letreiro', placa); botoesDoItem();
+  $('numeroFala').textContent = fala.evento.falta ? 'Fala que falta' : placa ? `Letreiro ${fala.numero} de ${letreiros.length}` : `Fala ${revisao.indexOf(fala) + 1} de ${revisao.length}`;
+  $('novaFala').hidden = !fala.evento.falta; $('novaFala').value = '';
+  $('confianca').textContent = fala.evento.falta ? '' : statusFala(fala);
+  $('confianca').className = pendente(fala) ? 'conferir' : 'fraco';
   $('falaAtual').textContent = fala.evento.falta && modoVideo() ? '' : fala.evento.texto;
-  $('motivo').textContent = fala.evento.falta ? fala.dica : pendente(fala) ? fala.motivo + (fala.evento.placa ? ' Prévia aproximada, sem os efeitos do ASS.' : '') : '';
+  $('motivo').textContent = motivoDe(fala);
   $('entrada').value = horario(fala.inicio);
   $('saida').value = horario(fala.fim);
   marcarRascunho(false);
-  if (buscar) verTrecho(false); else desenharRegua();
+  const v = filtradas(), n = v.indexOf(fala); $('anterior').disabled = n >= 0 ? n === 0 : !v.length; $('proxima').disabled = n >= 0 ? n === v.length - 1 : !v.length;
+  if (buscar) verTrecho(false); else desenharPrevia();
 }
-const filtradas = () => filtro === 'placas' ? letreiros : filtro === 'faltas' ? faltas : filtro === 'todas' ? revisao : todos().filter(filtro === 'pendentes' ? pendente : fala => fala.manual).sort((x, y) => x.inicio - y.inicio);
+function abrirItem(item) { // veio da linha do tempo: a lista acompanha
+  if (rascunho) return avisar('Salve ou desfaça este ajuste primeiro.');
+  const novo = eLetreiro(item) ? 'letreiros' : 'falas'; if (tipo !== novo || !filtradas().includes(item)) { tipo = novo; filtro = 'todas'; listarFalas(item); } else selecionarFala(item);
+}
+const doTipo = (qual = tipo) => qual === 'letreiros' ? letreiros : revisao;
+const filtradas = () => filtro === 'faltas' ? faltas : filtro === 'todas' ? doTipo() : doTipo().filter(filtro === 'pendentes' ? pendente : fala => fala.manual);
 function procurarFaltas() { // o que está na tela (ou na outra legenda) sem nenhuma fala sua em cima
-  faltas = semFala(combina ? trechos : [], revisao).map(({ partes }) => {
+  const Z = combina ? trechos : []; faltas = semDona(semFala(Z, revisao), Z, revisao).map(({ partes }) => {
     const [inicio, fim] = partes[0], chave = 'falta-' + Math.round(inicio * 1000), velha = faltas.find(f => f.indice === chave && f.trechos.length === partes.length);
     const texto = !modoVideo() && referencia?.eventos.find(e => e.fala && e.a === inicio && e.b === fim)?.texto || (modoVideo() ? 'Chinês na tela, sem fala' : 'Fala da outra legenda');
     return velha || { evento: { a: -1, b: -1, texto, falta: true }, indice: chave, inicio, fim, trechos: partes, automatico: { inicio, fim },
       dica: partes.length > 4 ? `São ${partes.length} trechos seguidos, deve ser música ou créditos. Se não for, crie uma fala de cada vez.` : modoVideo() ? 'Se for fala, escreva a tradução e crie. Se for só texto do cenário, pode deixar.' : 'Está na outra legenda e não está na sua.' };
-  });
+  }).filter(f => !ignoradas.has(f.indice));
 }
+let repetida = null; const ignoradas = new Set();
+$('ignorar').onclick = () => { ignoradas.add(selecionada.indice); listarFalas(selecionada); };
+$('verIgnorados').onclick = () => { ignoradas.clear(); listarFalas(selecionada); };
+$('outroAtraso').onclick = () => {
+  const { outra, automatico } = selecionada, alvo = $('entrada').value === horario(outra.inicio) ? automatico : outra;
+  $('entrada').value = horario(alvo.inicio); $('saida').value = horario(alvo.fim); marcarRascunho(mudou()); alternarPrevia(false); verTrecho(false);
+};
 function listarFalas(preferida) {
-  procurarFaltas();
-  const visiveis = filtradas();
-  $('nDuvida').textContent = todos().filter(pendente).length;
-  $('nFaltas').textContent = faltas.length;
-  $('nTodas').textContent = revisao.length;
-  $('nManual').textContent = todos().filter(item => item.manual).length;
-  $('nPlacas').textContent = letreiros.length;
-  for (const b of $('filtros').children) { b.setAttribute('aria-pressed', String(b.dataset.filtro === filtro)); b.hidden = b.dataset.filtro === 'placas' && !letreiros.length; }
-  $('vazia').hidden = visiveis.length > 0;
-  $('vazia').textContent = filtro === 'faltas' ? 'Toda fala que aparece tem tradução.' : filtro === 'pendentes' ? 'Nada para conferir.' : 'Você ainda não mexeu em nenhuma fala.';
+  procurarFaltas(); arrumarPistas(); desenhado = '';
+  const visiveis = filtradas(), placa = tipo === 'letreiros', dono = document.querySelector('.lista'), duvidas = q => doTipo(q).filter(pendente).length;
+  dono.classList.toggle('letreiro', placa); $('tipos').hidden = !letreiros.length;
+  for (const [q, n, d] of [['falas', 'nFalas', 'nDuvida'], ['letreiros', 'nPlacas', 'nDuvidaPlaca']]) { $(n).textContent = doTipo(q).length; $(d).textContent = duvidas(q); $(d).hidden = !duvidas(q); }
+  for (const b of $('tipos').children) b.setAttribute('aria-pressed', String(b.dataset.tipo === tipo));
+  $('nPendentes').textContent = duvidas(); $('nFaltas').textContent = faltas.length; $('nManual').textContent = doTipo().filter(item => item.manual).length;
+  $('todasDoTipo').textContent = placa ? 'Todos' : 'Todas'; $('nManual').previousSibling.textContent = placa ? 'Revisados ' : 'Revisadas ';
+  for (const b of $('filtros').children) { b.setAttribute('aria-pressed', String(b.dataset.filtro === filtro)); b.hidden = placa && b.dataset.filtro === 'faltas' || b.dataset.filtro === 'manuais' && filtro !== 'manuais' && !doTipo().some(item => item.manual); }
+  $('verIgnorados').hidden = filtro !== 'faltas' || !ignoradas.size; $('verIgnorados').textContent = `Mostrar ${ignoradas.size} ignorado${ignoradas.size > 1 ? 's' : ''}`;
+  $('vazia').hidden = visiveis.length > 0; const soltas = faltas.filter(f => f.trechos.length < 5).length;
+  const [vai, qual, rotulo] = duvidas('falas') ? ['falas', 'pendentes', `Conferir as falas: ${duvidas('falas')}`] : duvidas('letreiros') ? ['letreiros', 'pendentes', `Conferir os letreiros: ${duvidas('letreiros')}`] : soltas ? ['falas', 'faltas', `Ver falas sem tradução: ${soltas}`] : [];
+  $('textoVazia').textContent = filtro === 'faltas' ? 'Toda fala que aparece tem tradução.' : filtro === 'pendentes' ? vai ? `Nada para conferir ${placa ? 'nos letreiros' : 'nas falas'}.` : 'Tudo conferido. Já pode baixar a legenda.' : `Você ainda não mexeu em ${placa ? 'nenhum letreiro' : 'nenhuma fala'}.`;
+  $('irOutro').hidden = filtro === 'manuais' || !vai || vai === tipo && qual === filtro; if (vai) { $('irOutro').textContent = rotulo; Object.assign($('irOutro').dataset, { tipo: vai, filtro: qual }); $('irOutro').className = 'forte' + (vai === 'letreiros' ? ' letreiro' : ''); }
   $('listaFalas').replaceChildren(...visiveis.map(fala => {
     const linha = document.createElement('li'), botao = document.createElement('button'), tempo = document.createElement('time');
-    botao.id = 'fala-' + fala.indice;
-    tempo.textContent = `${Math.floor(fala.inicio / 60)}:${String(Math.floor(fala.inicio) % 60).padStart(2, '0')}`;
+    botao.id = 'fala-' + fala.indice; botao.tabIndex = -1; // as setas andam na lista
+    tempo.textContent = minuto(fala.inicio);
     botao.append(tempo, fala.evento.texto.replace(/\n/g, ' ') || '(sem texto)');
-    if (fala.manual || pendente(fala) || fala.trechos?.length > 4) {
+    const duvida = pendente(fala) || fala.evento.falta;
+    if (duvida || fala.manual) { const sinal = document.createElement('b'); sinal.className = duvida ? 'falta' : 'feito'; sinal.textContent = fala.evento.falta ? '+' : duvida ? '?' : '✓'; sinal.title = statusFala(fala); botao.append(sinal); }
+    if (fala.nova || fala.dividida || pendente(fala) || fala.trechos?.length > 4) {
       const nota = document.createElement('small');
-      nota.className = corFala(fala); nota.textContent = fala.trechos ? `${fala.trechos.length} trechos seguidos, deve ser música ou créditos` : fala.manual ? statusFala(fala) : fala.motivo; botao.append(nota);
+      nota.textContent = fala.trechos ? `${fala.trechos.length} trechos seguidos, deve ser música ou créditos` : pendente(fala) ? fala.motivo : statusFala(fala); botao.append(nota);
     }
-    botao.onclick = () => selecionarFala(fala);
+    botao.onclick = () => { selecionarFala(fala); if (matchMedia('(max-width:900px)').matches) $('editor').scrollIntoView({ block: 'start' }); };
     linha.append(botao);
     return linha;
   }));
   desenharMapa();
-  const destino = visiveis.includes(preferida) ? preferida : visiveis.find(fala => fala.inicio >= (preferida?.inicio ?? 0)) || visiveis[0] || (todos().includes(preferida) ? preferida : revisao[0]);
+  const destino = visiveis.includes(preferida) ? preferida : visiveis.find(fala => fala.inicio >= (preferida?.inicio ?? 0)) || visiveis[0] || (doTipo().includes(preferida) ? preferida : doTipo()[0]);
   selecionarFala(destino, destino !== selecionada);
 }
-$('filtros').onclick = e => {
+$('tipos').onclick = $('filtros').onclick = $('irOutro').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (rascunho) return avisar('Salve ou desfaça este ajuste primeiro.');
-  filtro = b.dataset.filtro; listarFalas(selecionada);
+  if (b.dataset.tipo) tipo = b.dataset.tipo;
+  filtro = b.dataset.filtro || (doTipo().some(pendente) ? 'pendentes' : 'todas');
+  listarFalas(selecionada);
 };
-$('editor').oninput = () => { marcarRascunho(true); desenharPrevia(); };
+function andar(passo) { const v = filtradas(), n = v.indexOf(selecionada), t = selecionada.inicio, f = n >= 0 ? v[n + passo] : passo > 0 ? v.find(f => f.inicio >= t) : v.findLast(f => f.inicio <= t); if (f) selecionarFala(f); return f; }
+$('anterior').onclick = () => andar(-1); $('proxima').onclick = () => andar(1);
+$('editor').oninput = () => { marcarRascunho(mudou()); desenharPrevia(); };
 function marcarTempo(campo) {
   previa.pause();
   $(campo).value = horario(Math.max(0, naTela() + (campo === 'entrada' ? -.005 : .01))); // o quadro visível é o primeiro ou o último da fala, mesmo depois de arredondar
@@ -1421,6 +1713,8 @@ $('marcarFim').onclick = () => marcarTempo('saida');
 function criarFala(falta) {
   const texto = $('novaFala').value.trim().replace(/\n\s*\n/g, '\n'); if (!texto) // no .srt, linha vazia encerra a fala
     { $('novaFala').focus(); throw new Error('Escreva a tradução primeiro.'); }
+  const limpo = t => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), gemea = revisao.find(f => Math.abs(f.inicio - falta.inicio) < 15 && limpo(f.evento.texto) === limpo(texto));
+  if (gemea && repetida !== falta) { repetida = falta; throw new Error(`Já existe uma fala igual em ${minuto(gemea.inicio)}. Se ela se repete mesmo, clique de novo em Criar fala.`); }
   const fala = { evento: { gravar() {} }, indice: 'nova-' + ++criadas, nova: true };
   editarFala(fala, $('entrada').value, $('saida').value, legenda.tipo === 'ass', comVideo() ? previa.duration : null); // confere os tempos antes de criar
   const depois = revisao.findIndex(f => f.inicio > fala.inicio), lugar = depois < 0 ? revisao.length : depois;
@@ -1433,7 +1727,7 @@ $('novaFala').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isCo
 $('editor').onsubmit = evento => {
   evento.preventDefault();
   try {
-    if (selecionada.evento.falta) criarFala(selecionada); else editarFala(selecionada, $('entrada').value, $('saida').value, legenda.tipo === 'ass', comVideo() ? previa.duration : null);
+    if (selecionada.evento.falta) criarFala(selecionada); else editarFala(selecionada, $('entrada').value, $('saida').value, legenda.tipo === 'ass', comVideo() && rascunho ? previa.duration : null);
   } catch (erro) {
     return avisar(erro.message);
   }
@@ -1452,6 +1746,7 @@ $('dividir').onclick = () => {
   dividirNoCorte(selecionada);
   listarFalas(selecionada);
 };
+$('confirmar').onclick = e => { if (e.detail > 1) e.preventDefault(); }; // clique duplo não aprova a próxima sem ninguém ver
 $('restaurar').onclick = e => {
   if (e.detail > 1) return; // o segundo clique de um clique duplo em Salvar cai aqui
   if (rascunho) { marcarRascunho(false); alternarPrevia(false); return selecionarFala(selecionada); }
@@ -1461,11 +1756,12 @@ $('restaurar').onclick = e => {
 };
 document.addEventListener('keydown', e => {
   if ($('resultado').hidden || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (marcando && e.key === 'Escape') return marcar(false);
   const foco = document.activeElement, naLista = $('listaFalas').contains(foco);
   if (foco.matches('input, textarea') || foco.matches('button') && foco.id !== 'fala-' + selecionada.indice && ' Enter'.includes(e.key) || e.repeat && e.key === 'Enter') return; // campo e botão com foco seguem normais
   if (selecionada.evento.falta && !$('novaFala').value && /^\p{L}$/u.test(e.key)) return $('novaFala').focus(); // começou a escrever a tradução
-  const anda = passo => { const v = filtradas(), n = v.indexOf(selecionada), t = selecionada.inicio, f = n >= 0 ? v[n + passo] : passo > 0 ? v.find(f => f.inicio >= t) : v.findLast(f => f.inicio <= t); if (f) { selecionarFala(f); if (naLista) $('fala-' + selecionada.indice)?.focus({ preventScroll: true }); } };
-  const acao = { ArrowDown: () => anda(1), ArrowUp: () => anda(-1), ' ': () => comVideo() && $('reproduzir').click(), i: () => comVideo() && marcarTempo('entrada'), f: () => comVideo() && marcarTempo('saida'),
+  const anda = passo => { if (andar(passo) && naLista) $('fala-' + selecionada.indice)?.focus({ preventScroll: true }); };
+  const acao = { ArrowDown: () => anda(1), ArrowUp: () => anda(-1), ' ': () => comVideo() && $('reproduzir').click(), i: () => comVideo() && marcarTempo('entrada'), f: () => comVideo() && marcarTempo('saida'), e: () => !$('encaixar').hidden && $('encaixar').click(),
     Enter: () => { if (!$('confirmar').hidden) { $('editor').requestSubmit(); if (naLista) $('fala-' + selecionada.indice)?.focus({ preventScroll: true }); } } }[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (acao) { e.preventDefault(); acao(); }
 });
@@ -1479,36 +1775,35 @@ $('voltar').onclick = () => {
   $('resultado').hidden = true;
   document.querySelector('main').classList.remove('revisando');
   revisao = []; trechos = []; letreiros = []; faltas = [];
-  recorte = null; quadroMedio = .04;
+  quadroMedio = .04; tipo = 'falas';
   selecionada = null;
   rascunho = false;
   atualizar();
 };
 addEventListener('beforeunload', e => { if (rascunho || todos().some(fala => fala.manual)) e.preventDefault(); });
 function mostrar(r) {
-  revisao = r.revisaveis; letreiros = r.placas || []; trechos = r.Z || []; faltas = []; combina = !r.fraca; selecionada = null; rascunho = false;
-  $('nomeArquivo').textContent = nome;
+  revisao = r.revisaveis; letreiros = r.placas || []; trechos = r.Z || []; faltas = []; tipo = 'falas'; combina = !r.fraca; selecionada = null; rascunho = false;
+  $('nomeArquivo').textContent = nome; ignoradas.clear();
   const n = v => Math.abs(v).toFixed(2).replace('.', ','), x = meio(r.saida.map(item => item.x)), certas = revisao.filter(f => !f.motivo).length;
   const partes = [Math.abs(x) < .05 ? 'A legenda já estava quase no lugar.' : `A legenda estava ${n(x)} s ${x > 0 ? 'adiantada' : 'atrasada'}.`, `${certas} de ${revisao.length} falas encaixaram.`];
   if (r.escala !== 1) partes.push('A velocidade (fps) era de outra versão do vídeo e foi corrigida.');
   if (r.trocas) partes.push(`O atraso muda ${r.trocas} vez${r.trocas > 1 ? 'es' : ''} no meio, sinal de corte ou propaganda diferente.`);
-  if (letreiros.length) { const n = letreiros.filter(pendente).length; partes.push(n ? `${n} de ${letreiros.length} letreiro${letreiros.length > 1 ? 's' : ''} para conferir.` : `${letreiros.length > 1 ? `Os ${letreiros.length} letreiros acompanharam` : 'O letreiro acompanhou'} as falas.`); }
   procurarFaltas(); const soltas = faltas.filter(f => f.trechos.length < 5).length;
-  const longas = faltas.length - soltas;
-  if (soltas) partes.push(`${soltas} trecho${soltas > 1 ? 's' : ''} ${modoVideo() ? 'em chinês' : 'da outra legenda'} sem tradução.`);
-  if (longas) partes.push(`${longas} sequência${longas > 1 ? 's longas' : ' longa'} sem tradução, deve ser música ou créditos.`);
   if (r.soltos) partes.push('Efeitos sem texto e karaokê só acompanham o deslocamento das falas.');
-  if (r.fraca) partes.splice(0, 9, `${modoVideo() ? 'Essa legenda não combina com esse vídeo' : 'As duas legendas não combinam'}, então não mexi em nada. Veja se é o mesmo episódio${modoVideo() ? ' e se a faixa cobre o chinês' : ''}.`);
+  if (r.pelaOrdem) partes.push('Vários tempos vieram tortos ou arredondados, então me guiei pela ordem das falas. Vale assistir uma vez.');
+  if (r.fraca && modoVideo() && trechos.length < revisao.length * .35) partes.splice(0, 9, `Quase não achei legenda chinesa na imagem: ${trechos.length} trechos para ${revisao.length} falas. Se o chinês desse vídeo não é gravado na cena, use o modo Outra legenda. Não mexi em nada.`);
+  else if (r.fraca) partes.splice(0, 9, `${modoVideo() ? 'Essa legenda não combina com esse vídeo' : 'As duas legendas não combinam'}, então não mexi em nada. Veja se é o mesmo episódio${modoVideo() ? ' e se a faixa cobre o chinês' : ''}.`);
   if (legenda.ignoradas) partes.push(`${legenda.ignoradas} linha${legenda.ignoradas > 1 ? 's' : ''} com tempo que não entendi ${legenda.ignoradas > 1 ? 'ficaram como estavam' : 'ficou como estava'}.`);
   $('resumo').textContent = partes.join(' ');
-  $('resumo').className = r.fraca ? 'conferir' : 'fraco';
+  $('resumo').className = r.fraca ? 'conferir' : 'fraco'; $('resumo').title = $('resumo').textContent;
   $('resultado').hidden = false;
   document.querySelector('main').classList.add('revisando');
   $('escolherPrevia').hidden = modoVideo() || !!mkv;
-  filtro = todos().some(pendente) ? 'pendentes' : soltas ? 'faltas' : 'todas';
+  filtro = revisao.some(pendente) ? 'pendentes' : soltas ? 'faltas' : 'todas';
+  if (filtro === 'todas' && letreiros.some(pendente)) { tipo = 'letreiros'; filtro = 'pendentes'; } // nas falas está tudo certo: começa pelo que falta
   alternarPrevia(false);
   listarFalas();
-  if (modoVideo()) previa.src = video.src; else if (mkv) previa.src = URL.createObjectURL(mkv);
+  if (modoVideo()) abrirPrevia(video.src); else if (mkv) abrirPrevia(URL.createObjectURL(mkv));
 }
 
 const modoVideo = () => document.querySelector('[name=modo]:checked').value === 'video';
@@ -1519,6 +1814,7 @@ function atualizar() {
   const falta = [legenda ? '' : 'a legenda fora do tempo', (modoVideo() ? temVideo : referencia) ? '' : modoVideo() ? 'o vídeo' : 'a legenda que está no tempo'].filter(Boolean);
   $('ir').disabled = falta.length > 0; $('falta').textContent = procurando && modoVideo() ? 'Procurando onde fica a legenda chinesa…' : lendo && !modoVideo() ? 'Lendo a legenda de dentro do MKV…' : falta.length ? `Falta escolher ${falta.join(' e ')}.` : '';
   document.querySelector('[data-para=legenda]').classList.toggle('cheia', !!legenda); document.querySelector('[data-para=fonte]').classList.toggle('cheia', !!(modoVideo() ? temVideo : referencia));
+  $('pista').classList.toggle('pronta', !falta.length);
   if (video.videoHeight) { const f = faixa(); $('marca').style.top = f.y * 100 + '%'; $('marca').style.height = f.h * 100 + '%'; }
 }
 async function abrir(arquivo) {
@@ -1526,7 +1822,7 @@ async function abrir(arquivo) {
   if (!l.eventos.length) throw new Error(`Não achei nenhuma fala com tempo em ${arquivo.name}.`);
   return l;
 }
-const comErro = f => async (...a) => { $('erro').textContent = ''; try { await f(...a); } catch (e) { $('erro').textContent = ['NotReadableError', 'NotFoundError'].includes(e.name) ? 'O arquivo mudou ou saiu do lugar. Escolha ele de novo.' : e.message; } atualizar(); };
+const comErro = f => async (...a) => { $('erro').textContent = ''; try { await f(...a); } catch (e) { $('erro').textContent = ['NotReadableError', 'NotFoundError'].includes(e.name) ? 'O arquivo mudou ou saiu do lugar. Escolha ele de novo.' : e.message; if (a[0]?.target?.type === 'file') a[0].target.value = ''; } atualizar(); };
 let bruto = null;
 $('legenda').onchange = comErro(async e => { legenda = null; bruto = e.target.files[0]; if (!bruto) return; if (/\.vtt$/i.test(bruto.name)) throw new Error('Aqui só serve .ass ou .srt. O .vtt só vale como a legenda que já está no tempo.'); legenda = await abrir(bruto); nome = bruto.name; });
 let mkv = null, faixasMKV = [], extraida = ''; // quando a legenda certa veio de dentro de um MKV
@@ -1587,6 +1883,7 @@ document.addEventListener('drop', e => {
   const ruim = arquivos.find(a => !eTexto(a) && !eVideo(a)), revisando = !$('resultado').hidden;
   if ($('legenda').disabled || revisando && $('escolherPrevia').hidden) return;
   if (ruim) { $(revisando ? 'erroPrevia' : 'erro').textContent = `${ruim.name} não serve aqui. Use uma legenda .ass ou .srt, ou um vídeo .mp4 ou .mkv.`; return; }
+  if (!revisando && arquivos.filter(eTexto).length > 1) { $('erro').textContent = 'Vieram duas legendas juntas e não sei qual é a sua. Solte uma de cada vez, cada uma no seu lugar.'; return; }
   for (const arquivo of arquivos) {
     const texto = eTexto(arquivo), lugar = solta(e)?.dataset.para, paraFonte = !arquivos.some(eVideo) && (lugar === 'fonte' || !lugar && !modoVideo() && $('legenda').files.length && !$('referencia').files.length);
     if (revisando && texto) continue;
@@ -1616,7 +1913,7 @@ function baixar(texto, arquivo) {
   a.href = URL.createObjectURL(new Blob(['\ufeff' + texto.replace(/^\ufeff/, '')], { type: 'text/plain;charset=utf-8' }));
   a.download = arquivo; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-$('baixar').onclick = () => { const ponto = nome.lastIndexOf('.'); baixar(legenda.texto(), `${nome.slice(0, ponto)}_no-tempo${nome.slice(ponto)}`); };
+$('baixar').onclick = () => { if (rascunho) return avisar('Salve ou desfaça este ajuste antes de baixar.'); const ponto = nome.lastIndexOf('.'); baixar(legenda.texto(), `${nome.slice(0, ponto)}_no-tempo${nome.slice(ponto)}`); };
 atualizar();
 </script>
 </body>
