@@ -7,16 +7,15 @@ Põe a legenda traduzida no tempo certo do vídeo.
 ## Como usar
 
 1. Abra a página no Chrome, no Edge ou no Brave.
-2. Arraste a legenda (.ass ou .srt) e o vídeo com o chinês na tela (.mp4 ou .mkv).
-3. Veja se a faixa amarela está em cima do chinês e clique em **Acertar o tempo**. Um episódio de 25 minutos leva de 1 a 3 minutos. Em PC fraco, mais.
-4. Em **Falas**, passe pelo filtro **Conferir**. Se não bater, **Encaixar no chinês** leva a fala para o bloco livre mais perto.
-5. Em **Letreiros**, confira do mesmo jeito. O vídeo abre em **Só o chinês**, com uma moldura no lugar do seu letreiro: ela tem que surgir e sumir junto com o chinês. **Medir pela imagem** acha quando o letreiro chinês entra e sai.
-6. Veja **Sem tradução**: é o chinês que aparece na tela e ficou sem fala. Escreva ali e clique em **Criar fala**, ou **Ignorar** se for música.
-7. Clique em **Baixar legenda**.
+2. Solte o vídeo com o chinês na tela (.mp4 ou .mkv) e a sua legenda traduzida (.ass ou .srt).
+3. Clique em **Acertar o tempo**. Um episódio de 25 minutos leva de 1 a 3 minutos. Em PC fraco, mais.
+4. Clique em **Baixar legenda**. Pronto.
+
+Do lado aparece a lista do que vale conferir, com o número da linha no Aegisub. Dá para terminar lá, ou clicar em **Conferir aqui, com o vídeo** e ajustar na própria página: levar a fala para o chinês certo, criar uma fala que faltou e medir quando um letreiro entra e sai.
 
 ## O vídeo não tem chinês na tela, ou o MKV já vem com legenda?
 
-Escolha **Outra legenda** e arraste o próprio .mkv. Sai em segundos, e **Baixar essa legenda** salva a legenda de dentro. Se tiver mais de uma faixa, ele já escolhe a chinesa, que é a melhor guia. Também vale uma legenda solta, de qualquer língua, que já esteja no tempo. Legenda em imagem (PGS) não serve. Na revisão, abra o vídeo para conferir os letreiros.
+Clique em **Usar outra legenda** e solte o próprio .mkv ou uma legenda solta, de qualquer língua, que já esteja no tempo. Sai em segundos. Se o .mkv tiver mais de uma faixa, ele já escolhe a chinesa, que é a melhor guia, e **Baixar essa legenda** salva ela. Legenda em imagem (PGS) não serve.
 
 ## O que ele conserta
 

@@ -28,8 +28,8 @@
 
   /* começo: a tela é uma linha do tempo, e os dois arquivos são as barras dela */
   main { max-width:1120px; margin:0 auto; padding:clamp(28px,7vh,76px) clamp(16px,4vw,40px) 56px }
-  .abertura { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:12px 48px; margin-bottom:clamp(22px,4vh,40px) }
-  h1 { font:700 clamp(3.2rem,9.4vw,6.6rem)/.86 var(--titulo); font-stretch:75%; letter-spacing:-.015em } .abertura p { max-width:36ch; font-size:1.1rem; line-height:1.45 }
+  .abertura { display:grid; gap:14px; margin-bottom:clamp(22px,4vh,40px) }
+  h1 { font:700 clamp(3.2rem,9.4vw,6.6rem)/.86 var(--titulo); font-stretch:75%; letter-spacing:-.015em } .abertura p { max-width:62ch; font-size:1.1rem; line-height:1.45 }
   .pista { --atraso:clamp(16px,7vw,84px); position:relative; display:grid; gap:12px; padding:44px var(--atraso) 26px 0; border-radius:14px; background:linear-gradient(#ffffff26,#ffffff26) 0 30px/100% 1px no-repeat, repeating-linear-gradient(90deg,#ffffff40 0 1px,transparent 1px 20%) 0 16px/100% 14px no-repeat, repeating-linear-gradient(90deg,#ffffff1f 0 1px,transparent 1px 4%) 0 23px/100% 7px no-repeat }
   .pista::before { content:""; position:absolute; left:0; top:8px; bottom:0; width:2px; background:#fff } .pista::after { content:""; position:absolute; left:-6px; top:2px; border:7px solid transparent; border-top:9px solid #fff }
   .solta { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:10px 28px; align-items:center; min-height:132px; padding:20px 24px; border:2px dashed var(--barra); border-radius:0 12px 12px 0; transition:background .25s,color .25s,transform .7s cubic-bezier(.3,1.25,.45,1) }
@@ -37,30 +37,44 @@
   .pista.pronta .solta[data-para=legenda] { transform:none; border-radius:0 12px 12px 0 }
   .solta h2 { font-size:clamp(1.35rem,2.6vw,1.75rem); line-height:1.1; color:var(--barra) } .solta h2 + p { margin-top:4px; color:var(--fraco); font-size:.95rem }
   .solta.cheia { color-scheme:light; border-style:solid; background:var(--barra); color:var(--tinta) } .solta.cheia :is(h2,h2 + p,.fraco,input[type=file]) { color:var(--tinta) } .solta.cheia button, .solta.cheia ::file-selector-button { border-color:#0c202873 } .solta.cheia :focus-visible { outline-color:var(--tinta) }
+  .solta.cheia { min-height:0; padding-block:12px } .solta.cheia :is(h2 + p,.fraco) { display:none } .solta.cheia h2 { font-size:1.3rem } .solta.cheia .escolha { gap:8px } .solta.cheia .ligacao { font-size:.88rem } .solta .linha .ligacao { margin-left:auto } input[type=file]:invalid { color:transparent } input[type=file]:invalid::file-selector-button { color:var(--texto) }
+  .escolha label .fraco { display:block; margin-bottom:6px } .ligacao { justify-self:start; min-height:0; padding:4px 0; border:0; font:400 .95rem/1.4 var(--corpo); text-decoration:underline; text-underline-offset:3px } .ligacao:hover:not(:disabled) { background:none; text-decoration-thickness:2px }
   .solta.sobre { background:color-mix(in srgb,var(--barra) 28%,var(--fundo)); border-style:solid } .solta.cheia.sobre { background:color-mix(in srgb,var(--barra) 80%,#fff) }
   .escolha { display:grid; gap:12px } input[type=file] { width:100%; color:var(--fraco); font:600 .95rem var(--corpo) } ::file-selector-button { margin-right:12px } input[type=file]:disabled { opacity:.55 }
   .modo { display:flex; flex-wrap:wrap; gap:4px 18px } .modo label { display:flex; gap:7px; align-items:center; min-height:28px; cursor:pointer } .modo input { width:17px; height:17px; margin:0; accent-color:var(--fala) } .cheia .modo input { accent-color:var(--tinta) }
   select { min-height:40px; max-width:100%; padding:8px 10px; border:1px solid currentColor; border-radius:8px; background:transparent; color:inherit; font:600 .95rem var(--corpo) } option { background:var(--fundo); color:var(--texto) }
   #ajuste { margin-top:28px; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr); gap:18px 28px; align-items:center }
   #tela { position:relative; line-height:0; background:#000; border-radius:12px; overflow:hidden } #tela video { width:100% }
-  #marca { position:absolute; left:0; right:0; border:solid var(--fala); border-width:2px 0; background:#ffd64d2e; cursor:ns-resize; touch-action:none } #marca::after { content:""; position:absolute; left:50%; top:-7px; width:44px; height:12px; margin-left:-22px; border-radius:6px; background:var(--fala) }
+  #marca { position:absolute; left:0; right:0; border:solid var(--fala); border-width:2px 0; background:#ffd64d2e; cursor:ns-resize; touch-action:none } #marca::after { content:""; position:absolute; right:12px; top:-7px; width:44px; height:12px; border-radius:6px; background:var(--fala) }
   #ajuste p { margin-top:4px } #ajuste label { display:block; margin-top:14px } details { margin-top:12px } summary { cursor:pointer; padding:6px 0 }
   .rodar { margin-top:22px; display:grid; gap:12px } #ir { min-height:58px; padding:14px 32px; border-radius:12px; font-size:1.3rem } #andamento { width:100% } #erro:not(:empty) { color:var(--alerta); font-size:1.05rem }
   @media (min-width:901px) { /* o botão fica do lado da prévia, junto da pergunta que ela responde */
     main:not(.revisando) > .fim:has(#ajuste:not([hidden])) { display:grid; grid-template:auto 1fr / minmax(0,1.7fr) minmax(280px,1fr); gap:0 28px; margin-top:18px } #ajuste:not([hidden]) { display:contents }
-    #tela { grid-row:1 / 3; align-self:start; justify-self:start; width:min(100%,max(420px,(100dvh - 440px) * 1.78)) }
+    #tela { grid-row:1 / 3; align-self:start; justify-self:start; width:min(100%,max(420px,(100dvh - 400px) * 1.78)) }
   }
   @media (min-width:901px) and (max-height:860px) { main:not(.revisando) { padding-top:22px } .abertura { margin-bottom:14px } h1 { font-size:4rem } .solta { min-height:108px; padding-block:14px } }
   progress { appearance:none; display:block; width:100%; height:14px; margin-top:8px; border:0; border-radius:7px; background:var(--poco); overflow:hidden } progress::-webkit-progress-bar { background:var(--poco) } progress::-webkit-progress-value { background:var(--fala) }
 
+  /* resultado: de um lado o que ficou pronto, do outro o que vale olhar */
+  .revisando > :not(#resultado), .revisando:not(.ajustando) #resultado > :not(#pronto), .ajustando #pronto { display:none }
+  main.revisando:not(.ajustando) { max-width:1320px } #pronto { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:22px clamp(28px,5vw,72px) } #voltar { grid-column:1 / -1; justify-self:start }
+  .saida { display:grid; gap:18px; align-content:start; justify-items:start } .saida > :is(p,#prova,details) { width:100% } #alerta:empty { display:none }
+  #titulo { font:700 clamp(2.9rem,5.4vw,4.8rem)/.88 var(--titulo); font-stretch:75%; letter-spacing:-.012em } #placar { max-width:44ch; font-size:1.2rem; line-height:1.45 } #baixarJa { min-height:58px; padding:14px 32px; border-radius:12px; font-size:1.3rem } #nomeSaida { overflow-wrap:anywhere }
+  #trilhos { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 14px; align-items:center; margin-bottom:12px; padding:14px; border-radius:12px; background:var(--poco) } #trilhos > span { font:600 .92rem var(--titulo); color:var(--chines) } #trilhos > span:nth-of-type(2) { color:var(--fala) }
+  .trilho { position:relative; height:34px; overflow:hidden } .trilho i { position:absolute; inset-block:0; left:var(--x); width:var(--w); padding:0 7px; overflow:hidden; text-overflow:ellipsis; border-radius:5px; background:var(--chines); color:var(--tinta); font:400 .82rem/34px var(--corpo); white-space:nowrap; box-shadow:inset -2px 0 var(--poco); transition:left .9s cubic-bezier(.3,1.1,.4,1),width .9s } .trilho.seu i { background:var(--fala) }
+  .estava .seu i { left:var(--x0); width:var(--w0); background:color-mix(in srgb,var(--fala) 45%,var(--poco)) }
+  .olhar { display:flex; flex-direction:column; gap:12px; min-width:0; min-height:0 } .olhar h2 { font-size:1.75rem } #listaOlhar { margin:4px -10px 0; padding:0 }
+  #listaOlhar button { grid-template-columns:108px 46px 1fr; padding:9px 10px 9px 14px; box-shadow:inset 4px 0 var(--cor); border-radius:0 8px 8px 0 } #listaOlhar li + li { margin-top:6px } #listaOlhar .chines { --cor:var(--chines) } #listaOlhar b { display:block; white-space:nowrap; width:auto; height:auto; border-radius:0; color:var(--cor); font:600 .98rem/1.45 var(--titulo) } #listaOlhar small { grid-column:3; display:block } #listaOlhar small:empty { display:none }
+  @media (min-width:901px) { main.revisando:not(.ajustando) { height:100dvh; min-height:560px; padding-block:28px } .revisando:not(.ajustando) #resultado, #pronto { height:100%; min-height:0 } .saida { overflow:auto; padding-right:4px } }
+
   /* conferir: cabe tudo na janela, vídeo de um lado e lista do outro */
-  main.revisando { max-width:none; height:100dvh; min-height:660px; padding:12px clamp(12px,1.4vw,28px) 14px } .revisando > :not(#resultado) { display:none } .revisando #resultado { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr); gap:12px }
+  main.ajustando { max-width:none; height:100dvh; min-height:660px; padding:12px clamp(12px,1.4vw,28px) 14px } .ajustando #resultado { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr); gap:12px }
   .topo { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:6px 16px; align-items:center } .marca { color:var(--fala) } #nomeArquivo { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } #resumo { line-height:1.35 }
   .revisao { display:grid; grid-template-columns:minmax(0,1fr) clamp(388px,29vw,540px); gap:clamp(12px,1.4vw,24px); min-height:0 }
   .palco { display:flex; flex-direction:column; gap:10px; min-width:0; min-height:0; overflow:auto } #comparar { flex:1 1 0; min-height:210px; display:flex; flex-direction:column; gap:8px } .palco:has(#comparar[hidden]) { justify-content:start }
   #abrindo { flex:1 1 0; min-height:210px; display:grid; place-items:center; border-radius:12px; background:#000; color:var(--fraco) }
   /* sem vídeo, o lugar dele vira o convite para abrir; depois sobra só o botão de trocar */
-  .palco:has(#comparar[hidden]):has(#abrindo[hidden]) #escolherPrevia { flex:1 1 0; min-height:210px; display:grid; place-content:center; justify-items:center; gap:6px; padding:20px; border:2px dashed var(--linha); border-radius:12px; background:#000; text-align:center; cursor:pointer } #escolherPrevia:hover { border-color:var(--fraco) }
+  .palco:has(#comparar[hidden]):has(#abrindo[hidden]) #escolherPrevia { flex:1 1 0; min-height:210px; display:grid; place-content:center; justify-items:center; gap:6px; padding:20px; border:2px dashed var(--linha); border-radius:12px; text-align:center; cursor:pointer } #escolherPrevia:hover { border-color:var(--fraco) }
   #escolherPrevia strong { font:600 1.5rem/1.2 var(--titulo) } #escolherPrevia span { max-width:46ch } .palco:has(#comparar[hidden]):has(#abrindo[hidden]) #escolherPrevia input { width:auto; max-width:100%; margin-top:12px } .palco:is(:has(#comparar:not([hidden])),:has(#abrindo:not([hidden]))) #escolherPrevia > :not(input) { display:none }
   #visor.marcando { overflow:visible }
   #visor { position:relative; flex:1; min-height:0; background:#000; border-radius:12px; overflow:hidden } #previa { position:absolute; inset:0; width:100%; height:100% }
@@ -74,11 +88,13 @@
   #progresso:focus-visible { outline-offset:-3px } #progresso { position:absolute; inset:0; height:100%; margin:0; appearance:none; background:none; cursor:pointer } #progresso::-webkit-slider-thumb { appearance:none; width:3px; height:34px; background:#fff; box-shadow:0 0 0 2px var(--poco) } #progresso::-moz-range-thumb { width:3px; height:34px; border:0; border-radius:0; background:#fff }
   .pistas { position:relative; flex:none } #regua { display:block; width:100%; height:112px; background:var(--poco); border-radius:12px; touch-action:pan-y }
   #irAoItem { position:absolute; bottom:8px; min-height:34px; padding:6px 12px; border:0; background:var(--cor); color:var(--tinta); box-shadow:0 2px 10px #0008 } #irAoItem.antes { left:92px } #irAoItem.depois { right:10px }
-  #editor { flex:none; max-height:62%; overflow:auto; padding:14px; border-radius:12px; background:var(--painel) } .letreiro { --cor:var(--letreiro) }
+  #editor { flex:none; max-height:62%; overflow:auto; scroll-padding-bottom:72px; padding:14px; border-radius:12px; background:var(--painel) } .letreiro { --cor:var(--letreiro) }
   .etiqueta { display:inline-block; padding:4px 11px; border-radius:7px; background:var(--cor); color:var(--tinta); font:600 .95rem/1.3 var(--titulo) } #confianca { font:600 .95rem var(--titulo) } .espaco { margin-left:auto }
   #falaAtual { margin-top:8px; max-height:5.4em; overflow:auto; font-size:1.2rem; line-height:1.35; white-space:pre-line; overflow-wrap:anywhere } #falaAtual:empty { display:none } #motivo { margin-top:2px } #motivo:empty { display:none }
   #novaFala::placeholder { color:var(--fraco); opacity:1 } #novaFala { display:block; width:100%; margin-top:8px; padding:10px 12px; resize:vertical; font:1.1rem/1.4 var(--corpo) } #novaFala, .campos input { border:1px solid var(--linha); border-radius:8px; background:var(--poco); color:var(--texto) }
   .acoes { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px } .acoes > button { flex:1 1 auto } .acoes:not(#opcoesCorte):not(:has(> button:not([hidden]))) { display:none } .campos { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; margin-top:8px } .campos .linha { flex-wrap:nowrap; gap:5px } .campos label { color:var(--fraco); font-size:.9rem } .campos button { padding:9px 10px; font-size:.9rem } .campos input { flex:1; width:100%; min-width:0; min-height:40px; padding:7px 8px; font:600 1.05rem var(--titulo); font-variant-numeric:tabular-nums }
+  .decidir { position:sticky; bottom:-14px; z-index:1; margin-bottom:-4px; padding:8px 0 10px; background:var(--painel) }
+  #mudarTempo { margin-top:10px } #mudarTempo summary { font:600 .95rem var(--titulo); width:max-content } #mudarTempo .campos { margin-top:4px }
   #avisoEdicao { color:var(--alerta); font-size:.94rem } #avisoEdicao:not(:empty) { margin-top:8px } .atalhos { margin-top:8px; font-size:.88rem } .atalhos summary { padding:2px 0; width:max-content } kbd { font:600 .82rem var(--titulo); padding:1px 6px; border:1px solid var(--linha); border-radius:5px; color:var(--texto) }
 
   .lateral { display:flex; flex-direction:column; gap:10px; min-height:0 } .lista { flex:1; min-height:0; display:flex; flex-direction:column; border-radius:12px; background:var(--poco); overflow:hidden } #tipos { display:flex; gap:4px; padding:8px 8px 0 }
@@ -94,7 +110,8 @@
   @media (min-width:901px) and (max-height:860px) { li small { display:none } #editor { padding:12px 14px } .atalhos { margin-top:4px } #falaAtual { margin-top:6px; font-size:1.1rem } } /* tela baixa: cabe mais item na lista; o motivo já aparece no editor */
   @media (min-width:1800px) { body { font-size:17.5px } }
   @media (max-width:900px) {
-    main.revisando { height:auto; min-height:0; padding:8px 10px 28px } .revisando #resultado { display:block } .topo { grid-template-columns:auto minmax(0,1fr) auto } .topo > div { order:3; grid-column:1 / -1 } #resumo { font-size:.86rem }
+    #pronto { grid-template-columns:minmax(0,1fr) } #listaOlhar { max-height:none }
+    main.ajustando { height:auto; min-height:0; padding:8px 10px 28px } .ajustando #resultado { display:block } .topo { grid-template-columns:auto minmax(0,1fr) auto } .topo > div { order:3; grid-column:1 / -1 } #resumo { font-size:.86rem }
     .palco, #comparar { display:contents } .revisao { margin-top:10px } .lista { order:2 } #editor { scroll-margin-top:calc(min(56.25vw, 42dvh) + 10px) } #visor { position:sticky; top:0; z-index:2; flex:none; aspect-ratio:16 / 9; max-height:42dvh } .revisao { display:flex; flex-direction:column; gap:10px } .lateral { display:contents } #editor { max-height:none } .lista { flex:none } ol { max-height:70dvh }
   }
   @media (max-width:700px) {
@@ -114,21 +131,22 @@
 
   <div class="pista" id="pista">
     <section class="solta" data-para="fonte">
-      <div><h2>De onde tirar o tempo certo</h2><p>O vídeo com o chinês na tela, ou uma legenda que já está no tempo.</p></div>
+      <div><h2 id="tituloFonte">Vídeo com o chinês na tela</h2><p id="notaFonte">É dele que eu tiro o tempo certo.</p></div>
       <div class="escolha">
-        <div class="modo">
+        <div class="modo" hidden>
           <label><input type="radio" name="modo" value="video" checked> Vídeo</label>
           <label><input type="radio" name="modo" value="texto"> Outra legenda</label>
         </div>
-        <label id="doVideo"><span class="fraco">Arraste o .mp4 ou .mkv para cá, ou escolha:</span><br><input type="file" id="arquivoVideo" accept="video/*,.mkv"></label>
-        <div id="sugestao" class="linha" hidden><span>Ele já vem com legenda dentro.</span> <button id="usarDentro">Usar ela, é mais rápido</button></div>
-        <label id="doTexto" hidden><span class="fraco">Arraste a legenda certa, em qualquer língua, ou o .mkv que já vem com ela dentro:</span><br><input type="file" id="referencia" accept=".ass,.ssa,.srt,.vtt,.mkv"></label>
+        <label id="doVideo"><span class="fraco">Solte o .mp4 ou .mkv aqui, ou escolha:</span><input type="file" id="arquivoVideo" accept="video/*,.mkv" required></label>
+        <div id="sugestao" class="linha" hidden><span>Traz uma legenda dentro. Já está no tempo?</span> <button id="usarDentro">Usar ela, é mais rápido</button></div>
+        <label id="doTexto" hidden><span class="fraco">Solte a legenda aqui, ou o .mkv que já vem com ela dentro:</span><input type="file" id="referencia" accept=".ass,.ssa,.srt,.vtt,.mkv" required></label>
         <div id="dentro" class="linha" hidden><label>Faixa <select id="faixas" aria-label="Legenda de dentro do MKV"></select></label> <button id="extrair">Baixar essa legenda</button></div>
+        <button type="button" id="trocarModo" class="ligacao"></button>
       </div>
     </section>
     <section class="solta" data-para="legenda">
-      <div><h2>Legenda fora do tempo</h2><p>A sua tradução. Só o tempo dela muda.</p></div>
-      <div class="escolha"><label><span class="fraco">Arraste o .ass ou .srt para cá, ou escolha:</span><br><input type="file" id="legenda" accept=".ass,.ssa,.srt"></label></div>
+      <div><h2>Sua legenda traduzida</h2><p>Só o tempo dela muda.</p></div>
+      <div class="escolha"><label><span class="fraco">Solte o .ass ou .srt aqui, ou escolha:</span><input type="file" id="legenda" accept=".ass,.ssa,.srt" required></label></div>
     </section>
   </div>
 
@@ -136,10 +154,10 @@
   <div id="ajuste" hidden>
     <div id="tela"><video id="video" muted playsinline preload="auto"></video><div id="marca"></div></div>
     <div>
-      <h2>A faixa amarela cobre o chinês?</h2>
-      <p id="procurei" class="fraco">Eu já procurei o lugar sozinho. Se estiver errado, arraste a faixa em cima do vídeo.</p>
-      <label>Andar no vídeo <input type="range" id="posicao" min="0" max="1000" value="300"></label>
-      <details><summary>Ajuste fino</summary>
+      <h2 id="tituloFaixa">Achei o chinês aqui</h2>
+      <p id="procurei" class="fraco"></p>
+      <label>Ver outra cena <input type="range" id="posicao" min="0" max="1000" value="300"></label>
+      <details><summary>Mudar o tamanho da faixa</summary>
         <label>Topo da faixa <input type="range" id="topo" min="0" max="1000"></label>
         <label>Altura da faixa <input type="range" id="altura" min="30" max="400"></label>
       </details>
@@ -154,14 +172,34 @@
   </div>
 
   <section id="resultado" hidden>
-    <header class="topo">
+    <div id="pronto">
       <button id="voltar">Trocar arquivos</button>
-      <div><h2 id="nomeArquivo"></h2><p id="resumo" role="status"></p></div>
-      <button id="baixar" class="forte">Baixar legenda</button>
+      <div class="saida">
+        <h2 id="titulo"></h2>
+        <p id="placar" role="status"></p>
+        <div class="linha"><button id="baixarJa" class="forte"></button> <span id="nomeSaida" class="fraco"></span></div>
+        <p id="alerta" class="conferir"></p>
+        <div id="prova">
+          <div id="trilhos" aria-hidden="true"><span id="rotuloCerto"></span><div class="trilho"></div><span>Sua legenda</span><div class="trilho seu"></div></div>
+          <div class="linha"><div class="grupo" role="group" aria-label="Comparar os tempos"><button type="button" id="comoEstava" aria-pressed="false">Como estava</button><button type="button" id="comoFicou" aria-pressed="true">Como ficou</button></div> <span id="trechoProva" class="fraco"></span></div>
+        </div>
+        <details id="mudou"><summary>O que mudou</summary><p id="resumo" class="fraco"></p></details>
+      </div>
+      <div class="olhar">
+        <h2 id="tituloOlhar"></h2>
+        <p id="notaOlhar" class="fraco"></p>
+        <div class="linha"><button type="button" id="conferirAqui">Conferir aqui, com o vídeo</button><button type="button" id="copiarLista">Copiar lista</button></div>
+        <ol id="listaOlhar" aria-label="Pontos para conferir"></ol>
+      </div>
+    </div>
+    <header class="topo">
+      <button id="voltarResultado">Voltar ao resultado</button>
+      <div><h2 id="nomeArquivo"></h2><p id="faltam" class="fraco" role="status"></p></div>
+      <button id="baixar">Baixar legenda</button>
     </header>
     <div class="revisao">
       <div class="palco">
-        <label id="escolherPrevia" hidden><strong>Abra o vídeo para ver a cena</strong><span class="fraco">Solte ele aqui ou escolha o arquivo. Sem a cena, só dá para comparar as falas com as da guia.</span><input type="file" id="arquivoPrevia" accept="video/*,.mkv"></label>
+        <label id="escolherPrevia" hidden><strong>Abra o vídeo para ver a cena</strong><span class="fraco">Solte ele aqui ou escolha o arquivo. Sem ele, só dá para comparar as falas com as da outra legenda.</span><input type="file" id="arquivoPrevia" accept="video/*,.mkv" required></label>
         <p id="erroPrevia" role="alert" class="conferir"></p>
         <p id="abrindo" role="status" hidden>Abrindo o vídeo…</p>
         <div id="comparar" hidden>
@@ -172,14 +210,14 @@
             <div class="mapa"><canvas id="mapa"></canvas><input id="progresso" type="range" min="0" step="0.01" value="0" aria-label="Posição no vídeo"></div>
             <span id="relogio"></span>
             <button id="som" class="icone" aria-label="Ativar áudio" title="Ativar áudio"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 8v6h4l5 4V4L7 8z"/><path class="som" d="M14 7.5a5 5 0 0 1 0 7M16.5 5a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mudo" d="m14.500 8.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-            <div class="grupo" id="versoes" role="group" aria-label="Legenda mostrada no vídeo" hidden><button type="button" id="antes" aria-pressed="false">Antes</button><button type="button" id="depois" aria-pressed="true">Depois</button><button type="button" id="soChines" aria-pressed="false" title="Tira o português da frente e deixa só a moldura dele" hidden>Só o chinês</button></div>
+            <div class="grupo" id="versoes" role="group" aria-label="Legenda mostrada no vídeo" hidden><button type="button" id="antes" aria-pressed="false">Como estava</button><button type="button" id="depois" aria-pressed="true">Como ficou</button><button type="button" id="soChines" aria-pressed="false" title="Tira o português da frente e deixa só a moldura dele" hidden>Só o chinês</button></div>
           </div>
         </div>
         <div class="pistas"><canvas id="regua" role="img" aria-label="Linha do tempo com o chinês na tela, as falas e os letreiros. Os mesmos tempos podem ser digitados logo abaixo."></canvas><button type="button" id="irAoItem" hidden></button></div>
       </div>
       <aside class="lateral">
         <div class="lista">
-        <div id="tipos" role="group" aria-label="O que conferir"><button type="button" data-tipo="falas">Falas <span id="nFalas"></span><span id="nDuvida" class="aviso" title="Para conferir"></span></button><button type="button" data-tipo="letreiros" class="letreiro">Letreiros <span id="nPlacas"></span><span id="nDuvidaPlaca" class="aviso" title="Para conferir"></span></button></div>
+        <div id="tipos" role="group" aria-label="O que conferir"><button type="button" data-tipo="falas">Falas <span id="nDuvida" class="aviso" title="Para conferir"></span></button><button type="button" data-tipo="letreiros" class="letreiro">Letreiros <span id="nDuvidaPlaca" class="aviso" title="Para conferir"></span></button></div>
         <div id="filtros" role="group" aria-label="Filtrar a lista">
           <button data-filtro="pendentes">Conferir <b id="nPendentes"></b></button><button data-filtro="faltas">Sem tradução <b id="nFaltas"></b></button><button data-filtro="todas" id="todasDoTipo">Todas</button><button data-filtro="manuais">Revisadas <b id="nManual"></b></button>
         </div>
@@ -200,12 +238,15 @@
             <button type="button" id="dividir">Dividir no corte</button>
             <span id="infoCorte" class="fraco"></span>
           </div>
+          <div class="acoes ver"><button type="button" id="repetir" hidden>Ver trecho</button><button type="button" id="verEntrada" hidden>Ver entrada</button><button type="button" id="verSaida" hidden>Ver saída</button></div>
+          <details id="mudarTempo"><summary>Mudar o tempo</summary>
           <div class="campos">
             <div><label for="entrada">Início</label><div class="linha"><input id="entrada" type="text" required autocomplete="off"><button type="button" id="marcarInicio" title="Usa o quadro que está na tela (I)" hidden>Marcar</button></div></div>
             <div><label for="saida">Fim</label><div class="linha"><input id="saida" type="text" required autocomplete="off"><button type="button" id="marcarFim" title="Usa o quadro que está na tela (F)" hidden>Marcar</button></div></div>
           </div>
-          <div class="acoes"><button type="button" id="repetir" hidden>Ver trecho</button><button type="button" id="encaixar" title="Leva a fala para o bloco livre mais perto (E)" hidden></button><button type="button" id="verEntrada" hidden>Ver entrada</button><button type="button" id="verSaida" hidden>Ver saída</button><button type="button" id="medirPlaca" hidden>Medir pela imagem</button><button type="button" id="outroAtraso" hidden></button></div>
-          <div class="acoes"><button type="submit" id="confirmar" class="forte">Está certo</button><button type="button" id="ignorar" hidden>Ignorar</button><button type="button" id="restaurar">Desfazer</button></div>
+          <div class="acoes"><button type="button" id="encaixar" title="Leva a fala para o bloco livre mais perto (E)" hidden></button><button type="button" id="medirPlaca" hidden>Medir pela imagem</button><button type="button" id="outroAtraso" hidden></button></div>
+          </details>
+          <div class="acoes decidir"><button type="submit" id="confirmar" class="forte">Está certo</button><button type="button" id="ignorar" hidden>Não é fala</button><button type="button" id="restaurar">Desfazer</button></div>
           <p id="avisoEdicao" role="status"></p>
           <details class="fraco atalhos"><summary>Atalhos e dicas</summary>Na linha do tempo, clique no bloco do chinês e a fala vai para ele, ou arraste as pontas. <kbd>↑</kbd> <kbd>↓</kbd> trocam de item, <kbd>E</kbd> encaixa no bloco livre mais perto, <kbd>Enter</kbd> confirma, <kbd>espaço</kbd> toca, <kbd>I</kbd> marca o início e <kbd>F</kbd> marca o fim.</details>
         </form>
@@ -329,10 +370,16 @@ function lerLegenda(texto) {
     }
     return { tipo: 'ass', eventos, ignoradas, apagar, estilos, quebra, tela: [largura, altura],
       criar(inicio, fim, dito, modelo) { const nova = guardar(dito, (x, y) => { nova.agora = x; nova.linha = nova.copiar(x, y, dito); }); Object.assign(nova, { copiar: modelo.copiar, estilo: modelo.estilo, margens: modelo.margens, lugar: modelo.lugar, cru: (modelo.lugar || '') + dito }); nova.gravar(inicio, fim); return nova; }, // a criada também serve de modelo para a próxima
-      texto() { // a criada fica logo depois da fala que vem antes dela
+      ondeEntram() { // a criada fica logo depois da fala que vem antes dela
         const falas = eventos.filter(e => e.fala).sort((x, y) => x.agora - y.agora || x.i - y.i), depois = new Map();
-        for (const nova of [...novas].sort((x, y) => x.agora - y.agora)) { const k = falas.findLast(e => e.agora <= nova.agora)?.i ?? falas[0].i - 1; depois.set(k, [...depois.get(k) || [], nova.linha]); }
-        return linhas.flatMap((l, i) => [l, ...depois.get(i) || []]).join('\n');
+        for (const nova of [...novas].sort((x, y) => x.agora - y.agora)) { const k = falas.findLast(e => e.agora <= nova.agora)?.i ?? falas[0].i - 1; depois.set(k, [...depois.get(k) || [], nova]); }
+        return depois;
+      },
+      texto() { const depois = this.ondeEntram(); return linhas.flatMap((l, i) => [l, ...(depois.get(i) || []).map(nova => nova.linha)]).join('\n'); },
+      numeros() { // o número de cada uma na coluna # do Aegisub, que conta também os comentários
+        const depois = this.ondeEntram(), quem = new Map(eventos.map(e => [e.i, e])), numero = new Map(); let n = 0;
+        linhas.forEach((l, i) => { const quantas = l.split('\n').filter(q => /^(?:dialogue|comment):/i.test(q)).length; if (quantas) { if (quem.has(i)) numero.set(quem.get(i), n + 1); n += quantas; } for (const nova of depois.get(i) || []) numero.set(nova, ++n); });
+        return numero;
       } };
   }
   const hora = '(?:\\d+\\s*:\\s*)?\\d+\\s*:\\s*\\d+(?:\\s*[.,]\\s*\\d+)?', tempo = new RegExp(`^(\\s*${hora})(\\s*--?>\\s*)(${hora})`);
@@ -347,6 +394,11 @@ function lerLegenda(texto) {
   });
   return { tipo: 'srt', eventos, ignoradas, apagar, estilos: {}, quebra: 0, tela: [384, 288],
     criar(inicio, fim, dito) { const nova = guardar(dito, (x, y) => { nova.agora = x; nova.bloco = [escrever(x, false) + ' --> ' + escrever(y, false), ...dito.split(/\r?\n/)]; }); nova.gravar(inicio, fim); return nova; },
+    numeros() {
+      const quem = new Map(eventos.map(e => [e.i, e])), itens = linhas.flatMap((l, i) => tempo.test(l) ? [{ i, e: quem.get(i), velha: 1 }] : []);
+      for (const nova of novas) itens.push({ i: eventos.filter(e => e.agora > nova.agora).sort((x, y) => x.i - y.i)[0]?.i ?? linhas.length, e: nova, velha: 0 });
+      return new Map(itens.sort((x, y) => x.i - y.i || x.velha - y.velha || x.e.agora - y.e.agora).map(({ e }, n) => [e, n + 1]));
+    },
     texto() {
       if (!novas.length) return linhas.join('\n');
       const saida = [...linhas], numero = i => /^\s*\d+\s*$/.test(saida[i] ?? ''); while (saida.length && !saida.at(-1).trim()) saida.pop();
@@ -720,21 +772,24 @@ function prepararPlacas(eventos, ordem, ajuste, referencias = []) {
   const alvos = referencias.filter(item => item.placa);
   const eixo = ordem.map(item => item.a);
   const contas = placas.map(evento => { const estimativa = ajuste.fraca ? { delta: 0 } : estimarPlaca(evento.a, ordem, ajuste, placas, eixo); return { evento, estimativa, duracao: (evento.b - evento.a) * ajuste.escala, previsto: evento.a * ajuste.escala + estimativa.delta }; });
-  const serve = (item, { evento, previsto, duracao }) => Math.abs(item.a - previsto) <= .7 && Math.abs(item.b - previsto - duracao) <= .7 && Math.abs(item.b - item.a - duracao) <= .35 &&
+  const perto = (item, { evento, previsto, duracao }) => Math.abs(item.a - previsto) <= .7 && Math.abs(item.b - previsto - duracao) <= .7 && Math.abs(item.b - item.a - duracao) <= .35 &&
     (!evento.pos || !item.pos || Math.hypot(evento.pos.x - item.pos.x, evento.pos.y - item.pos.y) < .25);
-  return contas.map((conta, numero) => {
+  const serve = (item, c) => perto(item, c) && item.a < c.previsto + c.duracao && item.b > c.previsto; // a que nem encosta no horário previsto é outra placa
+  const orfas = new Set(contas.filter(c => !alvos.some(q => serve(q, c)))); // as que ficaram sem nenhuma placa: ainda podem ser donas da que está do lado
+  const minhas = contas.map((conta, numero) => {
     const { evento, estimativa, duracao, previsto } = conta, servem = ajuste.fraca ? [] : alvos.filter(item => serve(item, conta));
     // dois nomes seguidos podem querer a mesma placa, porque falta uma lá: fica com o que mais combina, e os dois pedem conferência. Camadas da mesma placa entram juntas e não disputam
-    const rivais = item => contas.filter(c => Math.abs(c.evento.a - evento.a) > .1 && serve(item, c)), disputa = servem.some(item => rivais(item).length);
+    const rivais = item => contas.filter(c => Math.abs(c.evento.a - evento.a) > .1 && (serve(item, c) || orfas.has(c) && perto(item, c))), disputa = servem.some(item => rivais(item).length);
     const possiveis = servem.filter(item => !rivais(item).some(c => Math.abs(c.previsto - item.a) < Math.abs(previsto - item.a)));
     const unico = possiveis.length && possiveis.every(item => item.a === possiveis[0].a && item.b === possiveis[0].b);
     const precisao = estimativa.grade && Math.abs(duracao * 50 - Math.round(duracao * 50)) < .025 ? 50 : 100;
     const inicio = unico ? possiveis[0].a : Math.max(0, Math.round(previsto * precisao) / precisao);
     const fim = unico ? possiveis[0].b : Math.max(inicio + .01, Math.round((inicio + duracao) * 100) / 100);
-    const perto = (x, y, d) => x.pos && y.pos && Math.hypot(x.pos.x - y.pos.x, x.pos.y - y.pos.y) < d, mesmoLugar = unico && perto(evento, possiveis[0], .05);
-    const sozinha = !alvos.some(q => q.a !== inicio && Math.abs(q.a - inicio) < 30 && perto(q, evento, .1)); // nomes em sequência caem todos no mesmo lugar: aí a posição não prova nada
+    const juntas = (x, y, d) => x.pos && y.pos && Math.hypot(x.pos.x - y.pos.x, x.pos.y - y.pos.y) < d, mesmoLugar = unico && juntas(evento, possiveis[0], .05);
+    const sozinha = !alvos.some(q => q.a !== inicio && Math.abs(q.a - inicio) < 30 && juntas(q, evento, .1)); // nomes em sequência caem todos no mesmo lugar: aí a posição não prova nada
     const provas = [!estimativa.fraco, Math.abs(inicio - previsto) <= .1 && Math.abs(fim - previsto - duracao) <= .1, mesmoLugar].filter(Boolean).length;
     const motivo = ajuste.fraca ? 'Sem referência confiável. Mantive o horário original.' :
+      !servem.length && alvos.some(item => perto(item, conta)) ? 'A outra legenda tem uma placa logo do lado, mas não nesse horário. Confira na imagem.' :
       disputa ? 'Tem dois letreiros seus para a mesma placa da outra legenda. Confira na imagem.' :
       unico ? provas > 1 || mesmoLugar && sozinha ? '' : 'Usei o tempo de uma placa da outra legenda. Confira na imagem.' :
       possiveis.length ? 'A outra legenda tem mais de uma placa nesse horário. Confira na imagem.' :
@@ -753,6 +808,9 @@ function prepararPlacas(eventos, ordem, ajuste, referencias = []) {
     return { evento, outra, indice: ordem.length + numero, numero: numero + 1, inicio, fim, motivo,
       manual: false, fonte: unico ? 'referência' : ajuste.fraca ? 'original' : 'estimativa', automatico: { inicio, fim } };
   });
+  for (const p of minhas) for (const q of minhas) if (p.evento.texto !== q.evento.texto && Math.abs(p.inicio - q.inicio) > .1 && Math.min(p.fim, q.fim) - Math.max(p.inicio, q.inicio) > .1 &&
+    p.evento.pos && q.evento.pos && Math.hypot(p.evento.pos.x - q.evento.pos.x, p.evento.pos.y - q.evento.pos.y) < .02) p.motivo ||= 'Outro letreiro aparece no mesmo lugar ao mesmo tempo. Confira na imagem.';
+  return minhas;
 }
 
 function lerHorario(valor) {
@@ -794,15 +852,19 @@ function conferirCortes(revisao, ajuste, ass) {
   }
 }
 
-function semFala(Z, itens) { // chinês na tela sem nenhuma fala em cima
+function semFala(Z, itens, minimo = .3) { // chinês na tela sem nenhuma fala em cima
   const cobertos = itens.flatMap(f => [[f.inicio, f.fim], ...f.dividida ? [f.partes[1]] : []]), grupos = [];
   for (const [a, b] of Z) {
-    if (b - a < .5 || cobertos.reduce((soma, [x, y]) => soma + Math.max(0, Math.min(b, y) - Math.max(a, x)), 0) > .3 * (b - a)) continue;
+    if (b - a < minimo || cobertos.reduce((soma, [x, y]) => soma + Math.max(0, Math.min(b, y) - Math.max(a, x)), 0) > .3 * (b - a)) continue;
     cobertos.push([a, b]); // legenda em duas camadas repete o mesmo trecho
     const g = grupos.at(-1);
     if (g && a - g.fim < 8 && !cobertos.some(([x, y]) => x > g.fim - .05 && y < a + .05)) { g.fim = b; g.partes.push([a, b]); } else grupos.push({ inicio: a, fim: b, partes: [[a, b]] });
   }
-  return grupos.flatMap(g => g.partes.length > 4 ? [g] : g.partes.map(parte => ({ inicio: parte[0], fim: parte[1], partes: [parte] }))); // muitos seguidos: música
+  const um = p => ({ inicio: p[0], fim: p[1], partes: [p] });
+  return grupos.flatMap(g => { // muitos seguidos: música. Quatro falas de verdade com trechos curtinhos no meio não são
+    const longos = g.partes.filter(([a, b]) => b - a >= .5), curtos = g.partes.filter(p => !longos.includes(p)); if (longos.length > 4) return [g];
+    return [...longos.map(um), ...curtos.length > 4 ? [{ inicio: curtos[0][0], fim: curtos.at(-1)[1], partes: curtos }] : curtos.map(um)].sort((x, y) => x.inicio - y.inicio);
+  });
 }
 
 function semDona(faltas, Z, itens) { // chinês livre que deve ser de uma fala ainda em dúvida ali perto: não é tradução faltando
@@ -1118,7 +1180,7 @@ async function acharFaixa() { // linhas do rodapé onde mais aparece letra que m
   $('topo').value = Math.max(0, (.5 + (y - folga) / h / 2) * 1000); $('altura').value = (alto + 2 * folga) / h / 2 * 1000;
   const cheios = vistos.map(([t, bits]) => { let c = 0; for (let i = y * w; i < (y + alto) * w; i++) if (bits[i >> 5] >>> (i & 31) & 1 && vezes[i] < N * .4) c++; return [c, t]; }).filter(v => v[0] >= MINIMO).sort((a, b) => a[0] - b[0]);
   const achou = melhor >= 6000 * (cheia / LARGURA) ** 2; // só para avisar, não separa certinho: medido, sem chinês gravado deu até 3.900 e com chinês de 3.000 a 21.000
-  $('procurei').textContent = achou ? 'Eu já procurei o lugar sozinho. Se estiver errado, arraste a faixa em cima do vídeo.' : 'Não tenho certeza se achei a legenda chinesa. Se a faixa não cobre ela, arraste até lá. Se o vídeo não tem chinês gravado, escolha Outra legenda lá em cima.'; $('procurei').className = achou ? 'fraco' : 'conferir';
+  $('tituloFaixa').textContent = achou ? 'Achei o chinês aqui' : 'Não tenho certeza se achei o chinês'; $('procurei').textContent = achou ? 'Se a faixa amarela não estiver em cima dele, arraste a faixa.' : 'Se a faixa amarela não cobre ele, arraste até lá. Se o vídeo não tem chinês na tela, use outra legenda que já está no tempo.'; $('procurei').className = achou ? 'fraco' : 'conferir';
   return cheios.length ? cheios[cheios.length >> 1][1] : video.duration * .3;
 }
 async function varrer(f) { // decodifica o vídeo inteiro olhando só a faixa; funciona com a aba atrás
@@ -1153,7 +1215,7 @@ async function varrer(f) { // decodifica o vídeo inteiro olhando só a faixa; f
 }
 async function peloVideo(falas) {
   const Z = await varrer(faixa());
-  if (Z.length < 5) throw new Error('Quase não achei legenda chinesa nesse vídeo. Se ela não está gravada na cena, escolha Outra legenda lá em cima. Se está, arraste a faixa amarela até ela.');
+  if (Z.length < 5) throw new Error('Quase não achei legenda chinesa nesse vídeo. Se ela não está gravada na cena, use outra legenda que já está no tempo. Se está, arraste a faixa amarela até ela.');
   return { ...encaixar(falas, Z), Z };
 }
 async function acertar() {
@@ -1311,7 +1373,7 @@ function desenharRegua(tempo = comVideo() ? naTela() : selecionada ? (selecionad
   const de = tempoEm(goteira), ate = tempoEm(w), passo = [1, 5, 10, 30, 60, 300].find(p => p * porSegundo >= 40) || 600;
   c.textBaseline = 'middle'; c.font = `600 13px ${FONTE}`;
   const placa = eLetreiro(selecionada);
-  for (const [nome, y, alto, tinta, minha] of [[modoVideo() ? 'Chinês' : 'Guia', ...PISTAS.chines, CORES.chines, false], ['Falas', ...PISTAS.falas, CORES.fala, !placa], ...letreiros.length ? [['Letreiros', 92, altura - 102, CORES.letreiro, placa]] : []]) {
+  for (const [nome, y, alto, tinta, minha] of [[modoVideo() ? 'Chinês' : 'Outra', ...PISTAS.chines, CORES.chines, false], ['Falas', ...PISTAS.falas, CORES.fala, !placa], ...letreiros.length ? [['Letreiros', 92, altura - 102, CORES.letreiro, placa]] : []]) {
     c.fillStyle = '#ffffff0a'; c.fillRect(goteira, y - 1, w - goteira, alto + 2);
     c.fillStyle = tinta; c.globalAlpha = minha || y < 30 ? 1 : .7; if (minha) c.fillRect(0, y, 4, alto); c.fillText(nome, 11, y + alto / 2 + 1, goteira - 16); c.globalAlpha = 1;
   }
@@ -1547,17 +1609,21 @@ async function medirContraste(inicio, fim, zona, origem, duracao, intervalo) {
       return soma * 2 / pares.length;
     };
     const pico = meio(amostras.map(contraste));
+    const mesma = foto => { // ainda é esta placa? A que entra logo depois no mesmo lugar acende onde esta era escura
+      let trocados = 0; for (let k = 0; k < pares.length; k += 2) trocados += foto[pares[k]] - foto[pares[k + 1]] < -.2 * pico;
+      return trocados * 2 <= .1 * pares.length;
+    };
+    const lavado = foto => { let escuro = 0, claro = 0; for (let k = 0; k < pares.length; k += 2) { escuro += foto[pares[k + 1]]; claro += amostras[0][pares[k]]; } return escuro > claro - 10 * pares.length; }; // clarão: não dá para saber se ela está ali
     const borda = async (estimado, sentido) => {
-      let fora = Math.max(0, Math.min(duracao - intervalo, estimado + sentido * .85));
-      let dentro = estimado, forte = 0; for (const passo of [.6, 1.2, 1.8]) if (forte < pico * .55) { dentro = estimado - sentido * Math.min(passo, (fim - inicio) / 2); forte = contraste(await capturar(dentro)); }
-      const fundo = contraste(await capturar(fora));
-      if (fundo > pico * .25 || forte < pico * .55) return null;
-      const limite = Math.max(12, pico * .14, fundo + 10);
-      while (Math.abs(dentro - fora) > .003) {
-        const alvo = (dentro + fora) / 2;
-        if (contraste(await capturar(alvo)) >= limite) dentro = alvo;
-        else fora = alvo;
+      let dentro = estimado, forte = 0; for (const passo of [.2, .6, 1.2, 1.8]) if (forte < pico * .55) { dentro = estimado - sentido * Math.min(passo, (fim - inicio) / 2); forte = contraste(await capturar(dentro)); }
+      if (forte < pico * .55) return null;
+      const longe = Math.max(0, Math.min(duracao - intervalo, estimado + sentido * .85)), fundo = contraste(await capturar(longe)), limite = Math.max(12, pico * .14, fundo < pico * .25 ? fundo + 10 : 0);
+      let fora = null, falhas = 0; // quadro a quadro para fora: dois seguidos sem ela já é o fim, mesmo que outra placa entre em seguida
+      for (let t = dentro; sentido * (longe - t) > -intervalo / 2 && falhas < 2; t += sentido * intervalo) {
+        const foto = await capturar(Math.max(0, t)); if (contraste(foto) >= limite && mesma(foto)) { dentro = t; fora = null; falhas = 0; } else { fora ??= t; falhas += lavado(foto) ? .25 : 1; } // clarão só vale como fim depois de 8 quadros seguidos
       }
+      if (fora === null) return null;
+      while (Math.abs(dentro - fora) > .003) { const m = (dentro + fora) / 2, foto = await capturar(m); if (contraste(foto) >= limite && mesma(foto)) dentro = m; else fora = m; }
       return Math.max(0, (dentro + fora - intervalo) / 2);
     };
     const entrada = await borda(inicio, -1);
@@ -1579,13 +1645,18 @@ async function medirLetreiro() {
   try {
     const tempos = await medirContraste(...campos.map(lerHorario), recorte, fonte, previa.duration, quadroMedio);
     if (trocou()) { if (minha === medida) marcar(false); return; }
+    const antesDela = campos.map(lerHorario), vizinhas = letreiros.filter(l => l !== alvo && (!l.evento.pos || !alvo.evento.pos || Math.hypot(l.evento.pos.x - alvo.evento.pos.x, l.evento.pos.y - alvo.evento.pos.y) < .25)); let preso = '';
+    if (tempos) for (const l of vizinhas) { // não invade a placa que entra ou sai do lado, no mesmo lugar
+      if (l.inicio >= antesDela[1] && tempos[1] > l.inicio) { tempos[1] = antesDela[1]; preso = ' Deixei o fim como estava, porque outro letreiro entra logo depois no mesmo lugar.'; }
+      if (l.fim <= antesDela[0] && tempos[0] < l.fim) { tempos[0] = antesDela[0]; preso = ' Deixei o início como estava, porque outro letreiro sai logo antes no mesmo lugar.'; }
+    }
     if (!tempos) return marcar(true, 'Não consegui medir aí. Tente uma caixa mais justa, ou cancele e use Marcar.');
     $('entrada').value = horario(Math.round(tempos[0] * 100) / 100);
     $('saida').value = horario(Math.round(tempos[1] * 100) / 100);
     const mudanca = tempos.map((t, i) => { const d = Math.round((t - lerHorario(campos[i])) * 100) / 100; return d ? `${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(2).replace('.', ',')} s` : 'igual'; });
     marcar(false); marcarRascunho(mudou());
     alternarPrevia(false, soChines);
-    verTrecho(false); avisar(`Medi pela imagem. Início: ${mudanca[0]}. Fim: ${mudanca[1]}. Pode errar um pouco, então olhe Ver entrada e Ver saída antes de salvar.`);
+    verTrecho(false); avisar(`Medi pela imagem. Início: ${mudanca[0]}. Fim: ${mudanca[1]}.${preso} Pode errar um pouco, então olhe Ver entrada e Ver saída antes de salvar.`);
   } catch (erro) {
     if (!trocou()) marcar(true, erro.message);
   } finally {
@@ -1642,18 +1713,20 @@ function blocoLivre() { // o bloco mais perto que ainda não é de nenhuma fala 
   const certas = revisao.filter(f => f !== selecionada && !pendente(f)), sobra = ([a, b]) => !certas.some(f => Math.min(b, f.fim) - Math.max(a, f.inicio) > .5 * (b - a));
   return trechos.filter(z => Math.abs(z[0] - i) < 3 && Math.abs(z[0] - i) > .02 && sobra(z)).sort((x, y) => Math.abs(x[0] - i) - Math.abs(y[0] - i))[0];
 }
-function encaixarEm([inicio, fim]) { previa.pause(); $('entrada').value = horario(inicio); $('saida').value = horario(fim); marcarRascunho(mudou()); desenharPrevia(); }
+function encaixarEm([inicio, fim]) { previa.pause(); $('entrada').value = horario(inicio); $('saida').value = horario(fim); marcarRascunho(mudou()); desenharPrevia();
+  const outra = revisao.find(q => q !== selecionada && !pendente(q) && q.evento.a !== selecionada.evento.a && Math.min(q.fim, fim) - Math.max(q.inicio, inicio) > .1); if (outra) avisar(`Nesse lugar já está «${outra.evento.texto.replace(/\n/g, ' ').slice(0, 40)}». Se não era esse, clique em Desfazer.`);
+}
 $('encaixar').onclick = () => { encaixarEm(blocoLivre()); verTrecho(false); };
 const mudou = () => $('entrada').value !== horario(selecionada.inicio) || $('saida').value !== horario(selecionada.fim) || !!selecionada.evento.falta && !!$('novaFala').value.trim(); // apagou o que escreveu: não sobra ajuste
 function marcarRascunho(alterado) {
-  rascunho = alterado;
+  rascunho = alterado; if (alterado) $('mudarTempo').open = true;
   const falta = !!selecionada.evento.falta;
   $('restaurar').hidden = !alterado && !selecionada.manual;
   $('restaurar').textContent = selecionada.nova && !alterado ? 'Apagar fala' : 'Desfazer';
   $('confirmar').textContent = falta ? 'Criar fala' : alterado ? 'Salvar ajuste' : 'Está certo';
   $('confirmar').hidden = !falta && !alterado && (!pendente(selecionada) || semCena(selecionada));
   $('ignorar').hidden = !falta || alterado;
-  $('encaixar').hidden = !blocoLivre(); $('encaixar').textContent = selecionada.junta ? 'Juntar os dois trechos' : modoVideo() ? 'Encaixar no chinês' : 'Encaixar na guia';
+  $('encaixar').hidden = !blocoLivre(); $('encaixar').textContent = selecionada.junta ? 'Juntar os dois trechos' : modoVideo() ? 'Encaixar no chinês' : 'Encaixar na outra legenda';
   const { outra } = selecionada; $('outroAtraso').hidden = !outra || !comVideo();
   if (outra) { const nela = $('entrada').value === horario(outra.inicio); $('outroAtraso').textContent = nela ? `Voltar para ${minuto(selecionada.automatico.inicio)}` : `Testar em ${minuto(outra.inicio)}`; }
   $('opcoesCorte').hidden = !selecionada.partes || alterado;
@@ -1671,7 +1744,7 @@ function motivoDe(item) {
   const cena = comVideo() ? 'A moldura no vídeo marca o seu letreiro: ela tem que surgir e sumir junto com o chinês.' : semCena(item) ? 'Abra o vídeo para conferir.' : 'Confira no seu player se ele surge e some junto com o chinês.';
   if (item.evento.falta) return item.dica;
   if (comVideo() && item.inicio >= previa.duration) return 'Cai depois do fim do vídeo.';
-  if (!eLetreiro(item)) return !pendente(item) ? '' : item.motivo + (modoVideo() || comVideo() || $('erroPrevia').textContent ? '' : ' Compare com o texto da guia ou abra o vídeo.') + (combina && !item.partes ? ` Se não bater, clique no bloco ${modoVideo() ? 'do chinês certo' : 'certo da guia'} na linha do tempo.` : '');
+  if (!eLetreiro(item)) return !pendente(item) ? '' : item.motivo + (modoVideo() || comVideo() || $('erroPrevia').textContent ? '' : ' Compare com o texto da outra legenda ou abra o vídeo.') + (combina && !item.partes ? ` Se não bater, clique no bloco ${modoVideo() ? 'do chinês certo' : 'certo da outra legenda'} na linha do tempo e ela vai para ele.` : '');
   const visual = aparencia(item.evento.cru ?? '', legenda.estilos[item.evento.estilo] || PADRAO, legenda.estilos), usadas = visual.linhas.flat().filter(r => r.texto.trim()).map(r => r.fn), falta = usadas.find(fn => !temFonte(fn));
   return (pendente(item) ? item.outra ? `Ele fica perto de um corte: pelas falas de ${item.outra.qual === 'antes' ? 'depois' : 'antes'} entra em ${minuto(item.automatico.inicio)}, pelas de ${item.outra.qual} entraria em ${minuto(item.outra.inicio)}. ${semCena(item) ? 'Abra o vídeo para ver qual é.' : 'Veja na cena qual é.'}` : item.motivo.replace(/ Confira .*$/, '') + ' ' + cena : '') + (visual.parcial ? ' Parte do efeito dele não aparece nesta prévia, mas continua no arquivo.' : '') + (falta ? ` A fonte dele (${falta}) não está neste PC, por isso aparece em Arial.` : '');
 }
@@ -1689,7 +1762,7 @@ function selecionarFala(fala, buscar = true) {
     if (topo < lista.scrollTop || topo + botao.offsetHeight > lista.scrollTop + lista.clientHeight) lista.scrollTop = topo - lista.clientHeight / 3;
   }
   $('editor').classList.toggle('letreiro', placa); soChines = placa && pendente(fala); mostrarVersao(); botoesDoItem();
-  $('numeroFala').textContent = fala.evento.falta ? 'Fala que falta' : placa ? `Letreiro ${fala.numero} de ${letreiros.length}` : `Fala ${revisao.indexOf(fala) + 1} de ${revisao.length}`;
+  $('numeroFala').textContent = fala.evento.falta ? 'Sem tradução' : `Linha ${numeros.get(fala.evento)}`; $('numeroFala').title = fala.evento.falta ? '' : 'É o número dela no Aegisub';
   $('novaFala').hidden = !fala.evento.falta; $('novaFala').value = '';
   $('confianca').textContent = fala.evento.falta ? '' : statusFala(fala);
   $('confianca').className = pendente(fala) ? 'conferir' : 'fraco';
@@ -1708,14 +1781,14 @@ function abrirItem(item) { // veio da linha do tempo: a lista acompanha
 const doTipo = (qual = tipo) => qual === 'letreiros' ? letreiros : revisao;
 const filtradas = () => filtro === 'faltas' ? faltas : filtro === 'todas' ? doTipo() : doTipo().filter(filtro === 'pendentes' ? pendente : fala => fala.manual);
 function procurarFaltas() { // o que está na tela (ou na outra legenda) sem nenhuma fala sua em cima
-  const Z = combina ? trechos : []; faltas = semDona(semFala(Z, revisao), Z, revisao).map(({ partes }) => {
+  const Z = combina ? trechos : []; faltas = semDona(semFala(Z, revisao, modoVideo() ? .3 : .18), Z, revisao).map(({ partes }) => {
     const [inicio, fim] = partes[0], chave = 'falta-' + Math.round(inicio * 1000), velha = faltas.find(f => f.indice === chave && f.trechos.length === partes.length);
     const texto = !modoVideo() && referencia?.eventos.find(e => e.fala && e.a === inicio && e.b === fim)?.texto || (modoVideo() ? 'Chinês na tela, sem fala' : 'Fala da outra legenda');
     return velha || { evento: { a: -1, b: -1, texto, falta: true }, indice: chave, inicio, fim, trechos: partes, automatico: { inicio, fim },
-      dica: partes.length > 4 ? `São ${partes.length} trechos seguidos, deve ser música ou créditos. Se não for, crie uma fala de cada vez.` : modoVideo() ? 'Se for fala, escreva a tradução e crie. Se for só texto do cenário, pode deixar.' : 'Está na outra legenda e não está na sua.' };
+      dica: partes.length > 4 ? `São ${partes.length} trechos seguidos, deve ser música ou créditos. Se não for, crie uma fala de cada vez.` : modoVideo() ? 'Se for fala, escreva a tradução e crie. Se for só texto do cenário, clique em Não é fala.' : 'Está na outra legenda e não está na sua.' };
   }).filter(f => !ignoradas.has(f.indice));
 }
-let repetida = null; const ignoradas = new Set();
+let repetida = null, numeros = new Map(); const ignoradas = new Set();
 $('ignorar').onclick = () => { ignoradas.add(selecionada.indice); listarFalas(selecionada); };
 $('verIgnorados').onclick = () => { ignoradas.clear(); listarFalas(selecionada); };
 $('outroAtraso').onclick = () => {
@@ -1723,18 +1796,18 @@ $('outroAtraso').onclick = () => {
   $('entrada').value = horario(alvo.inicio); $('saida').value = horario(alvo.fim); marcarRascunho(mudou()); alternarPrevia(false, soChines); verTrecho(false);
 };
 function listarFalas(preferida) {
-  procurarFaltas(); arrumarPistas(); desenhado = ''; $('baixar').textContent = combina || todos().some(f => f.manual) ? 'Baixar legenda' : 'Baixar sem ajuste';
+  procurarFaltas(); arrumarPistas(); desenhado = ''; numeros = legenda.numeros(); mostrarPronto();
   const visiveis = filtradas(), placa = tipo === 'letreiros', dono = document.querySelector('.lista'), duvidas = q => doTipo(q).filter(pendente).length;
   dono.classList.toggle('letreiro', placa); $('tipos').hidden = !letreiros.length;
-  for (const [q, n, d] of [['falas', 'nFalas', 'nDuvida'], ['letreiros', 'nPlacas', 'nDuvidaPlaca']]) { $(n).textContent = doTipo(q).length; $(d).textContent = duvidas(q); $(d).hidden = !duvidas(q); }
+  for (const [q, d] of [['falas', 'nDuvida'], ['letreiros', 'nDuvidaPlaca']]) { $(d).textContent = duvidas(q); $(d).hidden = !duvidas(q); }
   for (const b of $('tipos').children) b.setAttribute('aria-pressed', String(b.dataset.tipo === tipo));
   $('nPendentes').textContent = duvidas(); $('nFaltas').textContent = faltas.length; $('nManual').textContent = doTipo().filter(item => item.manual).length;
-  $('todasDoTipo').textContent = placa ? 'Todos' : 'Todas'; $('nManual').previousSibling.textContent = placa ? 'Revisados ' : 'Revisadas ';
+  $('todasDoTipo').textContent = `${placa ? 'Todos' : 'Todas'} ${doTipo().length}`; $('nManual').previousSibling.textContent = placa ? 'Revisados ' : 'Revisadas ';
   for (const b of $('filtros').children) { b.setAttribute('aria-pressed', String(b.dataset.filtro === filtro)); b.hidden = placa && b.dataset.filtro === 'faltas' || b.dataset.filtro === 'manuais' && filtro !== 'manuais' && !doTipo().some(item => item.manual); }
-  $('verIgnorados').hidden = filtro !== 'faltas' || !ignoradas.size; $('verIgnorados').textContent = `Mostrar ${ignoradas.size} ignorado${ignoradas.size > 1 ? 's' : ''}`;
-  $('vazia').hidden = visiveis.length > 0; const soltas = faltas.filter(f => f.trechos.length < 5).length;
+  $('verIgnorados').hidden = filtro !== 'faltas' || !ignoradas.size; $('verIgnorados').textContent = `Mostrar ${ignoradas.size} que não ${ignoradas.size > 1 ? 'eram' : 'era'} fala`;
+  $('vazia').hidden = visiveis.length > 0; const soltas = faltas.length;
   const [vai, qual, rotulo] = duvidas('falas') ? ['falas', 'pendentes', `Conferir as falas: ${duvidas('falas')}`] : duvidas('letreiros') ? ['letreiros', 'pendentes', `Conferir os letreiros: ${duvidas('letreiros')}`] : soltas ? ['falas', 'faltas', `Ver falas sem tradução: ${soltas}`] : [];
-  $('textoVazia').textContent = filtro === 'faltas' ? 'Toda fala que aparece tem tradução.' : filtro === 'pendentes' ? vai ? `Nada para conferir ${placa ? 'nos letreiros' : 'nas falas'}.` : 'Tudo conferido. Já pode baixar a legenda.' : `Você ainda não mexeu em ${placa ? 'nenhum letreiro' : 'nenhuma fala'}.`;
+  $('textoVazia').textContent = filtro === 'faltas' ? 'Toda fala que aparece tem tradução.' : filtro === 'pendentes' ? vai ? `Nada para conferir ${placa ? 'nos letreiros' : 'nas falas'}.` : 'Era só isso que eu tinha em dúvida. Já pode baixar.' : `Você ainda não mexeu em ${placa ? 'nenhum letreiro' : 'nenhuma fala'}.`;
   $('irOutro').hidden = filtro === 'manuais' || !vai || vai === tipo && qual === filtro; if (vai) { $('irOutro').textContent = rotulo; Object.assign($('irOutro').dataset, { tipo: vai, filtro: qual }); $('irOutro').className = 'forte' + (vai === 'letreiros' ? ' letreiro' : ''); }
   $('listaFalas').replaceChildren(...visiveis.map(fala => {
     const linha = document.createElement('li'), botao = document.createElement('button'), tempo = document.createElement('time');
@@ -1762,6 +1835,57 @@ $('tipos').onclick = $('filtros').onclick = $('irOutro').onclick = e => {
   filtro = b.dataset.filtro || (doTipo().some(pendente) ? 'pendentes' : 'todas');
   listarFalas(selecionada);
 };
+// ---------- resultado: o que já ficou pronto e o que vale olhar ----------
+const oficina = () => document.querySelector('main').classList.contains('ajustando');
+const nomeDeSaida = () => { const ponto = nome.lastIndexOf('.'); return `${nome.slice(0, ponto)}_${combina ? 'no-tempo' : todos().some(f => f.manual) ? 'editada' : 'sem-ajuste'}${nome.slice(ponto)}`; };
+const paraOlhar = () => combina ? [...todos().filter(pendente), ...faltas].sort((x, y) => x.inicio - y.inicio) : [];
+const porQue = item => item.trechos?.length > 4 ? 'Muitos trechos seguidos, deve ser música ou créditos.' : item.evento.falta ? modoVideo() ? '' : 'Está na outra legenda e não está na sua.' : item.motivo.replace(/ (?:Confira|Veja) .*$/, '');
+const juntar = v => v.length > 1 ? `${v.slice(0, -1).join(', ')} e ${v.at(-1)}` : v[0];
+function mostrarPronto() {
+  const itens = paraOlhar(), certas = revisao.filter(f => !pendente(f)).length, resto = revisao.length - certas, mexeu = todos().some(f => f.manual), n = itens.length;
+  if (combina) $('placar').textContent = `${certas} de ${revisao.length} falas bateram com ${modoVideo() ? 'o chinês' : 'a outra legenda'}.${resto ? ` ${resto > 1 ? `As outras ${resto}` : 'A outra'} eu também mudei, mas sem certeza.` : ''}`;
+  $('baixar').textContent = $('baixarJa').textContent = combina || mexeu ? 'Baixar legenda' : 'Baixar sem ajuste'; $('nomeSaida').textContent = nomeDeSaida();
+  $('faltam').textContent = n ? `Falta${n > 1 ? 'm' : ''} ${n} para conferir.` : combina ? 'Nada mais para conferir.' : ''; $('baixar').classList.toggle('forte', combina && !n);
+  $('tituloOlhar').textContent = !combina ? 'Quer ajustar na mão?' : n ? `${n} ponto${n > 1 ? 's' : ''} para conferir` : mexeu ? 'Você já conferiu tudo' : 'Nada para conferir';
+  $('notaOlhar').textContent = !combina ? mexeu ? 'Só mudou o que você ajustou.' : 'Todas as falas continuam no tempo em que vieram.' : !n ? 'Assista uma vez antes de lançar: letreiro e fala muito curta ainda podem escapar.' : `${juntar([[resto, 'fala', 'falas'], [letreiros.filter(pendente).length, 'letreiro', 'letreiros'], [faltas.length, 'sem tradução', 'sem tradução']].filter(([k]) => k).map(([k, um, mais]) => `${k} ${k > 1 ? mais : um}`))}. Já dá para baixar.${resto || letreiros.some(pendente) ? ' O número é o da linha no Aegisub.' : ''}`;
+  $('copiarLista').hidden = !n; $('copiarLista').textContent = 'Copiar lista'; let ultimo = '';
+  $('listaOlhar').replaceChildren(...itens.map(item => {
+    const linha = document.createElement('li'), botao = document.createElement('button'), numero = document.createElement('b'), tempo = document.createElement('time'), nota = document.createElement('small');
+    botao.className = item.evento.falta ? 'chines' : eLetreiro(item) ? 'letreiro' : ''; numero.textContent = item.evento.falta ? 'sem tradução' : `linha ${numeros.get(item.evento)}`; tempo.textContent = minuto(item.inicio);
+    const motivo = porQue(item), repete = motivo === ultimo; ultimo = motivo; nota.textContent = eLetreiro(item) ? repete ? 'Letreiro.' : `Letreiro. ${motivo}` : repete ? '' : motivo; // o mesmo motivo várias vezes seguidas só aparece na primeira
+    botao.append(numero, tempo, item.evento.falta && modoVideo() ? 'Tem chinês na tela e nenhuma fala sua' : item.evento.texto.replace(/\n/g, ' ') || '(sem texto)', nota); botao.onclick = () => abrirOficina(item); linha.append(botao); return linha;
+  }));
+}
+$('copiarLista').onclick = async () => {
+  const texto = paraOlhar().map(i => [i.evento.falta ? 'sem tradução' : `linha ${numeros.get(i.evento)}`, `${horario(i.inicio)} a ${horario(i.fim)}`, i.evento.texto.replace(/\n/g, ' '), porQue(i)].join('\t')).join('\n');
+  try { await navigator.clipboard.writeText(texto); $('copiarLista').textContent = 'Copiada'; } catch { $('copiarLista').textContent = 'O navegador não deixou copiar'; }
+};
+let pedaco = 0;
+function montarProva(chegando) { // meio minuto do episódio, com a legenda saindo de onde estava e entrando no lugar
+  const certas = revisao.filter(f => !pendente(f)), dura = 26, quantas = t => certas.filter(f => f.inicio > t && f.fim < t + dura).length;
+  $('prova').hidden = !combina || certas.length < 3; if ($('prova').hidden) return;
+  if (chegando) pedaco = Math.max(0, certas.reduce((m, f) => quantas(f.inicio - 1) > quantas(m) ? f.inicio - 1 : m, certas[0].inicio - 1));
+  const de = pedaco, [certo, seu] = document.querySelectorAll('.trilho');
+  const bloco = (a, b, a0, b0, texto) => { const i = document.createElement('i'), pc = (x, y) => [`${(x - de) / dura * 100}%`, `${Math.max(.4, (y - x) / dura * 100)}%`]; [['--x', '--w', a, b], ['--x0', '--w0', a0, b0]].forEach(([x, w, p, q]) => { const [l, t] = pc(p, q); i.style.setProperty(x, l); i.style.setProperty(w, t); }); i.textContent = (b - a) / dura > .08 ? texto : ''; return i; };
+  const cabe = (a, b) => b > de && a < de + dura, dela = (a, b) => modoVideo() ? '' : referencia?.eventos.find(e => e.fala && e.a === a && e.b === b)?.texto.replace(/\n/g, ' ') || '';
+  certo.replaceChildren(...trechos.filter(([a, b]) => cabe(a, b)).map(([a, b]) => bloco(a, b, a, b, dela(a, b))));
+  seu.replaceChildren(...revisao.filter(f => cabe(f.inicio, f.fim) || cabe(f.evento.a, f.evento.b)).map(f => bloco(f.inicio, f.fim, f.evento.a, f.evento.b, f.evento.texto.replace(/\n/g, ' '))));
+  $('rotuloCerto').textContent = modoVideo() ? 'Chinês na tela' : 'Outra legenda'; $('trechoProva').textContent = `Só um pedaço do episódio, de ${minuto(de)} a ${minuto(de + dura)}`;
+  comoEstava(!!chegando); if (chegando) setTimeout(() => comoEstava(false), 700);
+}
+function comoEstava(sim) { $('trilhos').classList.toggle('estava', sim); $('comoEstava').setAttribute('aria-pressed', String(sim)); $('comoFicou').setAttribute('aria-pressed', String(!sim)); }
+$('comoEstava').onclick = () => comoEstava(true); $('comoFicou').onclick = () => comoEstava(false);
+function abrirOficina(item) { // o ajuste na mão é opcional: quem usa o Aegisub nem precisa entrar aqui
+  document.querySelector('main').classList.add('ajustando'); scrollTo(0, 0);
+  if (item) { tipo = eLetreiro(item) ? 'letreiros' : 'falas'; filtro = item.evento.falta ? 'faltas' : pendente(item) ? 'pendentes' : 'todas'; listarFalas(item); }
+  selecionarFala(selecionada);
+}
+$('conferirAqui').onclick = () => abrirOficina();
+$('voltarResultado').onclick = () => {
+  if (rascunho) return avisar('Salve ou desfaça este ajuste primeiro.');
+  if (marcando) marcar(false); previa.pause(); document.querySelector('main').classList.remove('ajustando'); scrollTo(0, 0); montarProva();
+};
+$('baixarJa').onclick = () => $('baixar').click();
 function andar(passo) { const v = filtradas(), n = v.indexOf(selecionada), t = selecionada.inicio, f = n >= 0 ? v[n + passo] : passo > 0 ? v.find(f => f.inicio >= t) : v.findLast(f => f.inicio <= t); if (f) selecionarFala(f); return f; }
 $('anterior').onclick = () => andar(-1); $('proxima').onclick = () => andar(1);
 $('editor').oninput = () => { marcarRascunho(mudou()); desenharPrevia(); };
@@ -1782,7 +1906,7 @@ function criarFala(falta) {
   const depois = revisao.findIndex(f => f.inicio > fala.inicio), lugar = depois < 0 ? revisao.length : depois;
   fala.evento = legenda.criar(fala.inicio, fala.fim, texto, revisao[Math.max(0, lugar - 1)].evento);
   fala.automatico = { inicio: fala.inicio, fim: fala.fim };
-  revisao.splice(lugar, 0, fala);
+  revisao.splice(lugar, 0, fala); $('novaFala').value = ''; // já virou fala: senão aparece duas vezes na prévia até a próxima cena abrir
 }
 let criadas = 0;
 $('novaFala').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.stopPropagation(); /* senão o atalho de Enter confirma a próxima */ if (!e.repeat) $('editor').requestSubmit(); } };
@@ -1817,10 +1941,10 @@ $('restaurar').onclick = e => {
   listarFalas(selecionada);
 };
 document.addEventListener('keydown', e => {
-  if ($('resultado').hidden || e.ctrlKey || e.altKey || e.metaKey) return;
+  if ($('resultado').hidden || !oficina() || e.ctrlKey || e.altKey || e.metaKey) return;
   if (marcando && e.key === 'Escape') return marcar(false);
   const foco = document.activeElement, naLista = $('listaFalas').contains(foco);
-  if (foco.matches('input, textarea') || foco.matches('button') && foco.id !== 'fala-' + selecionada.indice && ' Enter'.includes(e.key) || e.repeat && e.key === 'Enter') return; // campo e botão com foco seguem normais
+  if (foco.matches('input, textarea') || foco.matches('button, summary') && foco.id !== 'fala-' + selecionada.indice && ' Enter'.includes(e.key) || e.repeat && e.key === 'Enter') return; // campo e botão com foco seguem normais
   if (selecionada.evento.falta && !$('novaFala').value && /^\p{L}$/u.test(e.key)) return $('novaFala').focus(); // começou a escrever a tradução
   const anda = passo => { if (andar(passo) && naLista) $('fala-' + selecionada.indice)?.focus({ preventScroll: true }); };
   const acao = { ArrowDown: () => anda(1), ArrowUp: () => anda(-1), ' ': () => comVideo() && $('reproduzir').click(), i: () => comVideo() && marcarTempo('entrada'), f: () => comVideo() && marcarTempo('saida'), e: () => !$('encaixar').hidden && $('encaixar').click(),
@@ -1830,12 +1954,13 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => { // depois do mouse, o teclado volta a ser dos atalhos
   if (e.detail && !$('resultado').hidden && !document.activeElement.matches('[type=text], textarea')) document.activeElement.blur();
 });
-$('voltar').onclick = () => {
+$('voltar').onclick = e => {
+  if (e.detail > 1) return; // o segundo clique de um clique duplo em Voltar ao resultado cai aqui
   if ((rascunho || todos().some(fala => fala.manual)) && !confirm('Voltar aos arquivos descarta os ajustes que você fez. Já baixou a legenda?')) return;
   limparPrevia();
   $('arquivoPrevia').value = '';
   $('resultado').hidden = true;
-  document.querySelector('main').classList.remove('revisando');
+  document.querySelector('main').classList.remove('revisando', 'ajustando');
   revisao = []; trechos = []; letreiros = []; faltas = [];
   quadroMedio = .04; tipo = 'falas';
   selecionada = null;
@@ -1847,33 +1972,33 @@ function mostrar(r) {
   revisao = r.revisaveis; letreiros = r.placas || []; trechos = r.Z || []; faltas = []; tipo = 'falas'; combina = !r.fraca; selecionada = null; rascunho = false;
   $('nomeArquivo').textContent = nome; ignoradas.clear();
   const n = v => Math.abs(v).toFixed(2).replace('.', ','), x = meio(r.saida.map(item => item.x)), certas = revisao.filter(f => !f.motivo).length;
-  const partes = [Math.abs(x) < .05 ? 'A legenda já estava quase no lugar.' : `A legenda estava ${n(x)} s ${x > 0 ? 'adiantada' : 'atrasada'}.`, `${certas} de ${revisao.length} falas encaixaram.`];
+  const partes = [Math.abs(x) < .05 ? 'A legenda já estava quase no lugar.' : `A legenda estava ${n(x)} s ${x > 0 ? 'adiantada' : 'atrasada'}.`], avisos = [];
   if (r.escala !== 1) partes.push('A velocidade (fps) era de outra versão do vídeo e foi corrigida.');
-  if (r.trocas) partes.push(`O atraso muda ${r.trocas} vez${r.trocas > 1 ? 'es' : ''} no meio, sinal de corte ou propaganda diferente.`);
-  procurarFaltas(); const soltas = faltas.filter(f => f.trechos.length < 5).length;
+  if (r.trocas) partes.push(`O atraso muda ${r.trocas} vez${r.trocas > 1 ? 'es' : ''} no meio, por corte ou propaganda diferente. Já levei isso em conta.`);
   if (r.soltos) partes.push('Efeitos sem texto e karaokê só acompanham o deslocamento das falas.');
-  if (r.pelaOrdem) partes.push('Vários tempos vieram tortos ou arredondados, então me guiei pela ordem das falas. Vale assistir uma vez.');
-  if (r.fraca && modoVideo() && trechos.length < revisao.length * .35) partes.splice(0, 9, `Quase não achei legenda chinesa na imagem: ${trechos.length} trechos para ${revisao.length} falas. Se o chinês desse vídeo não é gravado na cena, use o modo Outra legenda. Não mexi em nada.`);
-  else if (r.fraca) partes.splice(0, 9, `${modoVideo() ? 'Essa legenda não combina com esse vídeo' : 'As duas legendas não combinam'}, então não mexi em nada. Veja se é o mesmo episódio${modoVideo() ? ' e se a faixa cobre o chinês' : ''}.`);
-  if (legenda.ignoradas) partes.push(`${legenda.ignoradas} linha${legenda.ignoradas > 1 ? 's' : ''} com tempo que não entendi ${legenda.ignoradas > 1 ? 'ficaram como estavam' : 'ficou como estava'}.`);
-  $('resumo').textContent = partes.join(' ');
-  $('resumo').className = r.fraca ? 'conferir' : 'fraco'; $('resumo').title = $('resumo').textContent;
+  if (r.pelaOrdem) avisos.push('Os tempos vieram tortos ou arredondados, então segui a ordem das falas. Assista uma vez antes de lançar.');
+  if (legenda.ignoradas) avisos.push(`${legenda.ignoradas} linha${legenda.ignoradas > 1 ? 's' : ''} com tempo que não entendi ${legenda.ignoradas > 1 ? 'ficaram como estavam' : 'ficou como estava'}.`);
+  $('titulo').textContent = r.fraca ? 'Não mexi na sua legenda' : 'Legenda no tempo'; $('alerta').textContent = avisos.join(' '); $('resumo').textContent = partes.join(' '); $('mudou').hidden = r.fraca; $('mudou').open = false;
+  if (r.fraca) $('placar').textContent = modoVideo() && trechos.length < revisao.length * .35 ? `Quase não achei legenda chinesa na imagem: ${trechos.length} trechos para ${revisao.length} falas. Se o vídeo não tem chinês na tela, use outra legenda que já está no tempo.` : `${modoVideo() ? 'Ela não combina com esse vídeo' : 'As duas legendas não combinam'}. Veja se é o mesmo episódio${modoVideo() ? ' e se a faixa amarela cobre o chinês' : ''}.`;
   $('resultado').hidden = false;
-  document.querySelector('main').classList.add('revisando');
-  $('escolherPrevia').hidden = modoVideo() || !!mkv; $('baixar').classList.toggle('forte', combina); $('voltar').classList.toggle('forte', !combina);
+  document.querySelector('main').classList.add('revisando'); document.querySelector('main').classList.remove('ajustando'); scrollTo(0, 0);
+  procurarFaltas(); const soltas = faltas.length;
+  $('escolherPrevia').hidden = modoVideo() || !!mkv || !!arquivoVideo; $('baixarJa').classList.toggle('forte', combina); $('voltar').classList.toggle('forte', !combina);
   filtro = revisao.some(pendente) ? 'pendentes' : soltas ? 'faltas' : 'todas';
   if (filtro === 'todas' && letreiros.some(pendente)) { tipo = 'letreiros'; filtro = 'pendentes'; } // nas falas está tudo certo: começa pelo que falta
   alternarPrevia(false);
-  listarFalas();
-  if (modoVideo()) abrirPrevia(video.src); else if (mkv) abrirPrevia(URL.createObjectURL(mkv));
+  listarFalas(); montarProva(true);
+  if (modoVideo()) abrirPrevia(video.src); else if (mkv || arquivoVideo) abrirPrevia(URL.createObjectURL(mkv || arquivoVideo));
 }
 
 const modoVideo = () => document.querySelector('[name=modo]:checked').value === 'video';
 let procurando = false, lendo = false, temDentro = false;
 function atualizar() {
+  const noVideo = modoVideo(); $('tituloFonte').textContent = noVideo ? 'Vídeo com o chinês na tela' : 'Outra legenda, já no tempo'; $('notaFonte').textContent = noVideo ? 'É dele que eu tiro o tempo certo.' : 'Em qualquer língua. É dela que eu tiro o tempo certo.';
+  $('trocarModo').textContent = noVideo ? 'Não tem chinês na tela? Usar outra legenda' : 'Voltar a usar o vídeo';
   $('doVideo').hidden = !modoVideo(); $('doTexto').hidden = modoVideo(); $('dentro').hidden = !mkv || modoVideo(); $('extrair').disabled = !referencia; $('sugestao').hidden = !modoVideo() || !arquivoVideo || !temDentro;
   const temVideo = video.videoWidth && arquivoVideo && !procurando; $('ajuste').hidden = !temVideo || !modoVideo();
-  const falta = [legenda ? '' : 'a legenda fora do tempo', (modoVideo() ? temVideo : referencia) ? '' : modoVideo() ? 'o vídeo' : 'a legenda que está no tempo'].filter(Boolean);
+  const falta = [legenda ? '' : 'a sua legenda', (modoVideo() ? temVideo : referencia) ? '' : modoVideo() ? 'o vídeo' : 'a legenda que já está no tempo'].filter(Boolean);
   $('ir').disabled = falta.length > 0; $('falta').textContent = procurando && modoVideo() ? 'Procurando onde fica a legenda chinesa…' : lendo && !modoVideo() ? 'Lendo a legenda de dentro do MKV…' : falta.length ? `Falta escolher ${falta.join(' e ')}.` : '';
   document.querySelector('[data-para=legenda]').classList.toggle('cheia', !!legenda); document.querySelector('[data-para=fonte]').classList.toggle('cheia', !!(modoVideo() ? temVideo : referencia));
   $('pista').classList.toggle('pronta', !falta.length);
@@ -1914,6 +2039,7 @@ $('faixas').onchange = comErro(lerFaixa);
 $('extrair').onclick = () => { const f = faixasMKV[$('faixas').value]; baixar(extraida, `${mkv.name.replace(/\.mkv$/i, '')}_${f.idioma}.${f.tipo}`); };
 $('usarDentro').onclick = () => { const d = new DataTransfer(); d.items.add(arquivoVideo); $('referencia').files = d.files; document.querySelector('[name=modo][value=texto]').checked = true; atualizar(); $('referencia').dispatchEvent(new Event('change')); };
 document.querySelectorAll('[name=modo]').forEach(r => r.onchange = atualizar);
+$('trocarModo').onclick = () => { document.querySelector(`[name=modo][value=${modoVideo() ? 'texto' : 'video'}]`).checked = true; atualizar(); };
 async function carregarVideo(arquivo) {
   arquivoVideo = null; temDentro = false; atualizar();
   if (!window.VideoDecoder) throw new Error('Este navegador não serve para ler o vídeo. Use o Chrome ou o Edge atualizado.');
@@ -1921,7 +2047,7 @@ async function carregarVideo(arquivo) {
   const url = URL.createObjectURL(arquivo); procurando = true; atualizar();
   try {
     await new Promise((certo, falha) => {
-      video.onloadeddata = certo; video.onerror = async () => falha(new Error(eMKV(arquivo) && await legendasDoMKV(arquivo).then(() => true, () => false) ? 'Este navegador não abre o vídeo desse MKV, mas ele tem legenda dentro. Escolha Outra legenda e use ele lá.' : 'Este navegador não abre esse vídeo. Tente o Edge ou um MP4 em H.264.'));
+      video.onloadeddata = certo; video.onerror = async () => falha(new Error(eMKV(arquivo) && await legendasDoMKV(arquivo).then(() => true, () => false) ? 'Este navegador não abre o vídeo desse MKV, mas ele tem legenda dentro. Use outra legenda e escolha esse mesmo arquivo.' : 'Este navegador não abre esse vídeo. Tente o Edge ou um MP4 em H.264.'));
       video.src = url;
     });
     if (!video.videoWidth || !Number.isFinite(video.duration)) throw new Error('Esse arquivo não tem imagem que o navegador consiga ler.');
@@ -1944,6 +2070,7 @@ document.addEventListener('drop', e => {
   const arquivos = [...e.dataTransfer.files], eTexto = a => /\.(ass|ssa|srt|vtt)$/i.test(a.name), eVideo = a => a.type.startsWith('video/') || /\.(mkv|mp4|m4v|mov|webm)$/i.test(a.name);
   const ruim = arquivos.find(a => !eTexto(a) && !eVideo(a)), revisando = !$('resultado').hidden;
   if ($('legenda').disabled || revisando && modoVideo()) return;
+  if (revisando && !oficina() && (ruim || arquivos.some(eVideo))) abrirOficina();
   if (ruim) { $(revisando ? 'erroPrevia' : 'erro').textContent = `${ruim.name} não serve aqui. Use uma legenda .ass ou .srt, ou um vídeo .mp4 ou .mkv.`; return; }
   if (!revisando && arquivos.filter(eTexto).length > 1) { $('erro').textContent = 'Vieram duas legendas juntas e não sei qual é a sua. Solte uma de cada vez, cada uma no seu lugar.'; return; }
   for (const arquivo of arquivos) {
@@ -1965,8 +2092,8 @@ $('marca').onpointerdown = e => { // arrasta a faixa em cima do vídeo
 $('posicao').oninput = () => { video.currentTime = $('posicao').value / 1000 * video.duration; };
 $('parar').onclick = e => { if (e.detail < 2) parou = true; }; // o segundo clique de um clique duplo em Acertar cai aqui
 $('ir').onclick = comErro(async () => {
-  const travas = document.querySelectorAll('input, #usarDentro'); parou = false;
-  travas.forEach(i => i.disabled = true); $('ir').hidden = true; $('parar').hidden = $('andamento').hidden = false; passo('Começando', 0);
+  const travas = document.querySelectorAll('input, #usarDentro, #trocarModo'); parou = false;
+  travas.forEach(i => i.disabled = true); $('ir').hidden = true; $('parar').hidden = $('andamento').hidden = false; passo('Começando', 0); $('andamento').scrollIntoView({ block: 'nearest' });
   try { if (bruto) legenda = await abrir(bruto); mostrar(await acertar()); window.scrollTo(0, 0); }
   finally { travas.forEach(i => i.disabled = false); $('ir').hidden = false; $('parar').hidden = $('andamento').hidden = true; }
 });
@@ -1975,7 +2102,7 @@ function baixar(texto, arquivo) {
   a.href = URL.createObjectURL(new Blob(['\ufeff' + texto.replace(/^\ufeff/, '')], { type: 'text/plain;charset=utf-8' }));
   a.download = arquivo; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-$('baixar').onclick = () => { if (rascunho) return avisar('Salve ou desfaça este ajuste antes de baixar.'); const ponto = nome.lastIndexOf('.'); baixar(legenda.texto(), `${nome.slice(0, ponto)}_${combina ? 'no-tempo' : todos().some(f => f.manual) ? 'editada' : 'sem-ajuste'}${nome.slice(ponto)}`); };
+$('baixar').onclick = () => { if (rascunho) return avisar('Salve ou desfaça este ajuste antes de baixar.'); baixar(legenda.texto(), nomeDeSaida()); };
 atualizar();
 </script>
 </body>
