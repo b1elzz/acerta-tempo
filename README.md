@@ -16,7 +16,7 @@ Põe a legenda traduzida no tempo certo do vídeo.
 
 ## O vídeo não tem chinês na tela, ou o MKV já vem com legenda?
 
-Escolha **Outra legenda** e arraste o próprio .mkv. Sai em segundos, e **Baixar essa legenda** salva a legenda de dentro. Também vale uma legenda solta, de qualquer língua, que já esteja no tempo. Legenda em imagem (PGS) não serve.
+Escolha **Outra legenda** e arraste o próprio .mkv. Sai em segundos, e **Baixar essa legenda** salva a legenda de dentro. Se tiver mais de uma faixa, ele já escolhe a chinesa, que é a melhor guia. Também vale uma legenda solta, de qualquer língua, que já esteja no tempo. Legenda em imagem (PGS) não serve.
 
 ## O que ele conserta
 
