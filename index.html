@@ -208,7 +208,7 @@
     <div class="parte entradas">
       <div class="entrada"><svg class="i"><use href="#i-video"/></svg><div><strong id="nomeVideo"></strong><p id="infoVideo" class="t2"></p></div><button type="button" class="b solto fora" data-abre="arquivoVideo">Trocar</button></div>
       <div class="entrada" id="entradaLegenda"><svg class="i"><use href="#i-legenda"/></svg><div><strong id="nomeLegenda"></strong><p id="infoLegenda" class="t2"></p></div><button type="button" class="b solto fora" data-abre="legenda" id="trocarLegenda">Trocar</button></div>
-      <div id="sugestao" hidden><p class="t2">Esse arquivo também traz uma legenda dentro. Se ela já está no tempo, é bem mais rápido.</p><button type="button" class="b" id="usarDentro">Usar a legenda de dentro</button></div>
+      <div id="sugestao" hidden><p class="t2">Esse arquivo também traz uma legenda dentro. Se ela já está no tempo e a sua tradução não saiu dela, é bem mais rápido.</p><button type="button" class="b" id="usarDentro">Usar a legenda de dentro</button></div>
     </div>
   </div>
 
@@ -634,6 +634,10 @@ function trajeto(L, opcoes, custo) { // qual atraso vale em cada fala
   return qual;
 }
 
+function mesmosTempos(falas, Z) { // a tradução saiu dessa legenda: comparar uma com a outra diria que está tudo certo
+  const tem = new Set(Z.map(z => z.map(t => t.toFixed(2)).join()));
+  return falas.filter(e => tem.has([e.a, e.b].map(t => t.toFixed(2)).join())).length >= .9 * falas.length;
+}
 function encaixar(falas, Z) {
   Z = Z.filter((z, i) => !i || z[0] !== Z[i - 1][0] || z[1] !== Z[i - 1][1]); // legenda bilíngue ou em camadas repete o tempo
   const ini = Z.map(z => z[0]), fim = Z.map(z => z[1]);
@@ -845,7 +849,7 @@ function conferirCortes(revisao, ajuste, ass) {
     return Math.max(Math.abs(proposta.a - item.evento.a * ajuste.escala - proposta.x),
       Math.abs(proposta.b - item.evento.b * ajuste.escala - proposta.x));
   });
-  const estavel = desvios.length >= 12 && meio(desvios) < .012;
+  const estavel = !ajuste.pelaOrdem && desvios.length >= 12 && meio(desvios) < .012; // com parte marcada na mão, cada fala sai um pouco do lugar mesmo
   for (const [indice, item] of revisao.entries()) {
     const proposta = ajuste.saida[indice];
     if (estavel && !item.motivo && Math.max(Math.abs(proposta.a - item.evento.a * ajuste.escala - proposta.x),
@@ -1308,6 +1312,12 @@ async function acertar() {
     if (referencia.texto() === legenda.texto()) throw new Error('Os dois arquivos são a mesma legenda, então não tem o que acertar. No lugar do vídeo vai uma que já está no tempo.');
     const Z = referencia.eventos.filter(e => e.fala && e.b > e.a).map(e => [e.a, e.b]).sort((a, b) => a[0] - b[0]);
     if (Z.length < 5) throw new Error('A legenda de referência tem menos de 5 falas.');
+    if (mesmosTempos(ordem, Z)) {
+      if (!mkv) throw new Error('Essa legenda tem os mesmos tempos da sua, então ela não mostra o que está errado. Se a sua tradução saiu dela, use o vídeo com o chinês na tela.');
+      if (arquivoVideo?.name !== mkv.name || arquivoVideo.size !== mkv.size) porNoVideo(mkv);
+      document.querySelector('[name=modo][value=video]').checked = true;
+      throw new Error('A sua tradução tem os mesmos tempos da legenda de dentro desse MKV, então ela não mostra o que está errado. Troquei para o vídeo: veja se a faixa azul está no chinês e clique em Acertar o tempo.');
+    }
     r = { ...encaixar(ordem, Z), Z };
   }
   const antigos = ordem.map(e => e.a);
@@ -2085,13 +2095,14 @@ const comErro = f => async (...a) => { $('erro').textContent = ''; try { await f
 let bruto = null;
 $('legenda').onchange = comErro(async e => { legenda = null; bruto = e.target.files[0]; if (!bruto) return; if (/\.vtt$/i.test(bruto.name)) throw new Error('Aqui só serve .ass ou .srt. O .vtt só vale como a legenda que já está no tempo.'); legenda = await abrir(bruto); nome = bruto.name; });
 let mkv = null, faixasMKV = [], extraida = ''; // quando a legenda certa veio de dentro de um MKV
+const porNoVideo = arquivo => { const d = new DataTransfer(); d.items.add(arquivo); $('arquivoVideo').files = d.files; $('arquivoVideo').dispatchEvent(new Event('change')); };
 const eMKV = arquivo => /\.mkv$/i.test(arquivo?.name);
 $('referencia').onchange = comErro(async e => {
   const arquivo = e.target.files[0]; referencia = mkv = null; faixasMKV = []; lendo = false;
   if (!arquivo) return;
   if (!eMKV(arquivo)) { const lida = await abrir(arquivo); if ($('referencia').files[0] === arquivo) referencia = lida; return; }
   const faixas = await legendasDoMKV(arquivo).catch(erro => { // sem legenda dentro: já deixa o vídeo pronto para o outro modo
-    if ($('referencia').files[0] === arquivo) { const d = new DataTransfer(); d.items.add(arquivo); $('arquivoVideo').files = d.files; $('arquivoVideo').dispatchEvent(new Event('change')); }
+    if ($('referencia').files[0] === arquivo) porNoVideo(arquivo);
     throw erro;
   });
   if ($('referencia').files[0] !== arquivo) return;

@@ -17,6 +17,8 @@ Do lado aparece a lista do que vale conferir, com o número da linha no Aegisub.
 
 Clique em **Usar outra legenda** e solte o próprio .mkv ou uma legenda solta, de qualquer língua, que já esteja no tempo. Sai em segundos. Se o .mkv tiver mais de uma faixa, ele já escolhe a chinesa, que é a melhor guia, e **Baixar essa legenda** salva ela. Legenda em imagem (PGS) não serve.
 
+**Traduziu em cima da legenda em inglês?** Funciona normal: solte o vídeo com o chinês na tela e a sua tradução. Só não use como guia a própria legenda de onde ela saiu, porque os tempos são iguais. Se isso acontecer com a de dentro do .mkv, ele avisa e troca sozinho para o vídeo.
+
 ## O que ele conserta
 
 - Legenda atrasada ou adiantada, fps de outra versão e propaganda ou corte diferente no meio.
